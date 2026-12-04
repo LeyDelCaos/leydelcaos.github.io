@@ -59,32 +59,30 @@ document.getElementById('lang-toggle')?.addEventListener('click', () => {
 if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system language keeps deciding
 
 
-// ── Theme: system (default) → light → dark ──────────────
+// ── Theme: dark (default) ⇄ light ───────────────────────
 (() => {
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
-  const order = ['auto', 'light', 'dark'];
-  const current = () => document.documentElement.dataset.theme || 'auto';
+  const root = document.documentElement;
+  const current = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
   const label = () => { const l = t('theme_' + current()); btn.title = l; btn.setAttribute('aria-label', l); };
-  // Browser/system bars (theme-color): both tags start with their scheme's color
-  // (set in head.html); a picked theme paints both with that color
-  const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
-  const schemeOf = m => (m.media.includes('dark') ? 'dark' : 'light');
-  const bars = Object.fromEntries(metas.map(m => [schemeOf(m), m.content]));
-  const paintBars = () => metas.forEach(m => {
-    m.content = bars[current() === 'auto' ? schemeOf(m) : current()];
-  });
+  // Browser/system bar color (theme-color) follows the page background
+  const bar = document.querySelector('meta[name="theme-color"]');
+  const paintBar = () => { if (bar) bar.content = getComputedStyle(root).getPropertyValue('--bg').trim(); };
   btn.addEventListener('click', () => {
-    const next = order[(order.indexOf(current()) + 1) % order.length];
-    if (next === 'auto') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = next;
-    try { next === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', next); } catch {}
+    if (current() === 'dark') {
+      root.dataset.theme = 'light';
+      try { localStorage.setItem('theme', 'light'); } catch {}
+    } else {
+      delete root.dataset.theme;
+      try { localStorage.removeItem('theme'); } catch {}
+    }
     label();
-    paintBars();
+    paintBar();
   });
   document.getElementById('lang-toggle')?.addEventListener('click', label);
   label();
-  paintBars();
+  paintBar();
 })();
 
 // ── Mobile menu ─────────────────────────────────────────

@@ -26,7 +26,6 @@ en:
   nav_merch: Merch
   nav_contact: Contact
   nav_menu: Menu
-  theme_auto: "Theme: system"
   theme_light: "Theme: light"
   theme_dark: "Theme: dark"
   footer_made_by: Website by
@@ -50,7 +49,6 @@ es:
   nav_merch: Merch
   nav_contact: Contacto
   nav_menu: Menú
-  theme_auto: "Tema: sistema"
   theme_light: "Tema: claro"
   theme_dark: "Tema: oscuro"
   footer_made_by: Sitio hecho por
