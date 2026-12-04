@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 Ley del Caos
+# Copyright (C) 2006 - 2026 Ley del Caos
 # Website by Deivid Ignacio Parra (Deivid21)
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,7 +21,7 @@ description: Official website of Ley del Caos
 author: Ley del Caos
 copyright:
   name: Ley del Caos
-  since: 2026
+  since: 2006
 credits:
   name: Deivid21
   url: https://deivid21.github.io
