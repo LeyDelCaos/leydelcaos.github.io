@@ -1,0 +1,63 @@
+---
+layout: default
+permalink: /
+---
+{%- comment -%}
+  Copyright (C) 2026 Ley del Caos
+  Website by Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{% assign t = site.data.i18n.en %}
+<section class="hero hero-home">
+  <div class="container">
+    <img class="hero-logo" src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="240" height="240">
+    <p class="eyebrow"><span data-lang="en">Official website</span><span data-lang="es">Sitio oficial</span></p>
+    <h1>{{ site.title }}</h1>
+    <p class="lead">
+      <span data-lang="en">Short tagline about the band goes here.</span>
+      <span data-lang="es">Aquí va una frase corta sobre la banda.</span>
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ '/music/' | relative_url }}" data-i18n="btn_listen">{{ t.btn_listen }}</a>
+      <a class="btn btn-ghost" href="{{ '/shows/' | relative_url }}" data-i18n="btn_shows">{{ t.btn_shows }}</a>
+    </div>
+  </div>
+</section>
+
+{% assign latest = site.data.releases | first %}
+{% if latest %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2><span data-lang="en">Latest release</span><span data-lang="es">Último lanzamiento</span></h2>
+      <a href="{{ '/music/' | relative_url }}"><span data-lang="en">All music →</span><span data-lang="es">Toda la música →</span></a>
+    </div>
+    <div class="grid">{% include release-card.html release=latest %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-i18n="upcoming_shows">{{ t.upcoming_shows }}</h2>
+      <a href="{{ '/shows/' | relative_url }}"><span data-lang="en">All shows →</span><span data-lang="es">Todas las tocatas →</span></a>
+    </div>
+    {% assign shows = site.data.shows | sort: "date" %}
+    <ul class="shows" data-shows="upcoming" data-limit="3">
+      {% for s in shows %}{% include show-item.html show=s %}{% endfor %}
+    </ul>
+    <p class="empty" data-shows-empty hidden data-i18n="no_shows">{{ t.no_shows }}</p>
+  </div>
+</section>
