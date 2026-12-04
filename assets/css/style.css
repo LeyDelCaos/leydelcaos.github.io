@@ -36,6 +36,7 @@
   --body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   --grain-opacity: .06;
+  --logo-filter: invert(0);
   color-scheme: dark;
 }
 /* Light scheme: follows the system unless the theme toggle picked one (html[data-theme]) */
@@ -45,6 +46,7 @@
     --border: #cbbdba; --text: #1a1414; --muted: #5e5150;
     --accent: #b3121a; --accent-strong: #8f0d14; --accent-soft: rgba(179, 18, 26, .1);
     --grain-opacity: .04;
+    --logo-filter: invert(1);
     color-scheme: light;
   }
 }
@@ -53,6 +55,7 @@
   --border: #cbbdba; --text: #1a1414; --muted: #5e5150;
   --accent: #b3121a; --accent-strong: #8f0d14; --accent-soft: rgba(179, 18, 26, .1);
   --grain-opacity: .04;
+  --logo-filter: invert(1);
   color-scheme: light;
 }
 
@@ -148,8 +151,10 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
     var(--bg);
 }
 .hero-home { min-height: calc(100vh - 64px); display: grid; align-items: center; text-align: center; }
-.hero-home h1 { font-size: clamp(3.5rem, 14vw, 9rem); line-height: .9; margin-bottom: .2em; }
-.hero-logo { width: clamp(140px, 24vw, 240px); height: auto; margin: 0 auto 24px; }
+.hero-home h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: .95; margin-bottom: .2em; }
+/* Band logo (white artwork); inverted to black on the light theme */
+.hero-logo { width: min(720px, 100%); height: auto; margin: 0 auto 16px; filter: var(--logo-filter) drop-shadow(0 0 40px var(--accent-soft)); }
+.brand img { border-radius: 6px; }
 .eyebrow { font-weight: 700; text-transform: uppercase; letter-spacing: .2em; font-size: .78rem; margin: 0 0 12px; color: var(--accent); }
 .page-hero { padding: 72px 0 48px; margin-bottom: 48px; }
 .page-hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); }
