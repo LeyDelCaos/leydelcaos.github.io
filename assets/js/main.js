@@ -97,3 +97,26 @@ if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system
   links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
+
+// ── Shows: split upcoming and past by today's date ──────
+(() => {
+  const upcoming = document.querySelector('[data-shows="upcoming"]');
+  if (!upcoming) return;
+  const past = document.querySelector('[data-shows="past"]');
+  const today = new Date().toLocaleDateString('en-CA');  // YYYY-MM-DD in local time
+
+  [...upcoming.children].forEach(show => {
+    if (show.dataset.date >= today) return;
+    show.classList.add('past');
+    past ? past.prepend(show) : show.remove();  // newest past show first
+  });
+
+  const limit = Number(upcoming.dataset.limit) || Infinity;
+  [...upcoming.children].slice(limit).forEach(show => show.remove());
+
+  if (!upcoming.children.length) {
+    upcoming.hidden = true;
+    document.querySelector('[data-shows-empty]')?.removeAttribute('hidden');
+  }
+  if (past?.children.length) document.querySelector('[data-shows-past-section]')?.removeAttribute('hidden');
+})();
