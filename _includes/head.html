@@ -25,10 +25,12 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page.title | default: site.title }}">
 <meta property="og:description" content="{{ page_desc | strip | escape }}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{{ '/assets/img/icon-512.png' | absolute_url }}">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0d0b0b" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4efed" media="(prefers-color-scheme: light)">
-<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
