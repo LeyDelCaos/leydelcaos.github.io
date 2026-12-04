@@ -154,7 +154,7 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
 .hero-home h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: .95; margin-bottom: .2em; }
 /* Band logo (white artwork); inverted to black on the light theme */
 .hero-logo { width: min(720px, 100%); height: auto; margin: 0 auto 16px; filter: var(--logo-filter) drop-shadow(0 0 40px var(--accent-soft)); }
-.brand img { border-radius: 6px; }
+.brand img { filter: var(--logo-filter); }
 .eyebrow { font-weight: 700; text-transform: uppercase; letter-spacing: .2em; font-size: .78rem; margin: 0 0 12px; color: var(--accent); }
 .page-hero { padding: 72px 0 48px; margin-bottom: 48px; }
 .page-hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); }
