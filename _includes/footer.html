@@ -19,7 +19,7 @@
   <div class="container footer-inner">
     <div>
       <p class="footer-brand">{{ site.title }}</p>
-      <p class="muted small">© {{ site.copyright.since }}{% assign year = 'now' | date: '%Y' %}{% if year != site.copyright.since %}–{{ year }}{% endif %} {{ site.copyright.name }}. <span data-i18n="footer_rights">{{ t.footer_rights }}</span></p>
+      <p class="muted small">{% assign since = site.copyright.since | append: '' %}{% assign year = 'now' | date: '%Y' %}© {{ since }}{% if year != since %}–{{ year }}{% endif %} {{ site.copyright.name }}. <span data-i18n="footer_rights">{{ t.footer_rights }}</span></p>
       <p class="muted small"><span data-i18n="footer_made_by">{{ t.footer_made_by }}</span> <a href="{{ site.credits.url }}" target="_blank" rel="noopener">{{ site.credits.name }}</a></p>
     </div>
     {% include social-links.html %}
