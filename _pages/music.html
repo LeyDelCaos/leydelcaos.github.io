@@ -33,7 +33,7 @@ permalink: /music/
 
 <section class="container">
   {% if site.data.releases.size > 0 %}
-    <div class="grid">
+    <div class="grid grid-wide">
       {% for r in site.data.releases %}{% include release-card.html release=r %}{% endfor %}
     </div>
   {% else %}
