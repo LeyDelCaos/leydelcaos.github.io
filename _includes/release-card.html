@@ -40,9 +40,10 @@
     <p class="meta">{{ r.year }}</p>
     <div class="card-actions">
       {% if r.links.spotify != "" %}<a class="btn btn-sm" href="{{ r.links.spotify }}" target="_blank" rel="noopener">Spotify</a>{% endif %}
+      {% if r.links.youtube_music != "" %}<a class="btn btn-sm btn-ghost" href="{{ r.links.youtube_music }}" target="_blank" rel="noopener">YouTube Music</a>{% endif %}
       {% if r.links.youtube != "" %}<a class="btn btn-sm btn-ghost" href="{{ r.links.youtube }}" target="_blank" rel="noopener">YouTube</a>{% endif %}
       {% if r.links.bandcamp != "" %}<a class="btn btn-sm btn-ghost" href="{{ r.links.bandcamp }}" target="_blank" rel="noopener">Bandcamp</a>{% endif %}
-      {% if r.links.spotify == "" and r.links.youtube == "" and r.links.bandcamp == "" %}<span class="tag tag-plain" data-i18n="coming_soon">{{ t.coming_soon }}</span>{% endif %}
+      {% if r.links.spotify == "" and r.links.youtube_music == "" and r.links.youtube == "" and r.links.bandcamp == "" %}<span class="tag tag-plain" data-i18n="coming_soon">{{ t.coming_soon }}</span>{% endif %}
     </div>
   </div>
 </article>
