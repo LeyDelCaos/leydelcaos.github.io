@@ -52,7 +52,11 @@
     {% if s.sold_out %}
       <span class="tag tag-plain" data-i18n="sold_out">{{ t.sold_out }}</span>
     {% else %}
-      {% if s.tickets != "" %}
+      {% if s.tickets contains "passline.com" %}
+        <a class="btn-app btn-tickets" href="{{ s.tickets }}" target="_blank" rel="noopener" style="--brand: {{ site.data.platforms.passline.color }}">
+          {%- include icons/passline.svg -%}<span data-i18n="btn_tickets">{{ t.btn_tickets }}</span>
+        </a>
+      {% elsif s.tickets != "" %}
         <a class="btn btn-sm" href="{{ s.tickets }}" target="_blank" rel="noopener" data-i18n="btn_tickets">{{ t.btn_tickets }}</a>
       {% endif %}
       {% if s.whatsapp and s.whatsapp != "" %}

@@ -26,3 +26,4 @@ instagram:     { name: Instagram,     icon: instagram,    color: "#FF0069" }
 facebook:      { name: Facebook,      icon: facebook,     color: "#0866FF" }
 tiktok:        { name: TikTok,        icon: tiktok,       color: "currentColor" }
 whatsapp:      { name: WhatsApp,      icon: whatsapp,     color: "#25D366" }
+passline:      { name: Passline,      icon: passline,     color: "#F2B124" }
