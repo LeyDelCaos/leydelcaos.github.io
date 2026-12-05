@@ -23,14 +23,28 @@
 {% assign month = s.date | date: "%m" | plus: 0 | minus: 1 %}
 {% assign months_en = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
 {% assign months_es = "Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic" | split: "," %}
-<li class="show" data-date="{{ s.date | date: '%Y-%m-%d' }}">
+<li class="show{% if s.flyer and s.flyer != "" %} has-flyer{% endif %}" data-date="{{ s.date | date: '%Y-%m-%d' }}">
   <div class="show-date">
     <span class="day">{{ s.date | date: "%d" }}</span>
     <span class="month"><span data-lang="en">{{ months_en[month] }}</span><span data-lang="es">{{ months_es[month] }}</span> {{ s.date | date: "%Y" }}</span>
   </div>
+  {% if s.flyer and s.flyer != "" %}
+    {% assign flyer = '/assets/img/' | append: s.flyer %}
+    {% assign flyer_thumb = flyer | replace: '.webp', '-thumb.webp' %}
+    <a class="show-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener">
+      <img src="{{ flyer_thumb | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" width="72" height="93" loading="lazy">
+    </a>
+  {% endif %}
   <div class="show-info">
-    <h3>{{ s.venue }}</h3>
-    <p>{{ s.city }}</p>
+    <h3>{{ s.name | default: s.venue }}</h3>
+    <p>{% if s.name %}{{ s.venue }} · {% endif %}{% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}</p>
+    {% if s.time or s.presale or s.price %}
+    <p class="show-meta">
+      {% if s.time %}<span>{{ s.time }} hrs</span>{% endif %}
+      {% if s.presale %}<span><span data-i18n="presale">{{ t.presale }}</span> {{ s.presale }}</span>{% endif %}
+      {% if s.price %}<span><span data-i18n="general">{{ t.general }}</span> {{ s.price }}</span>{% endif %}
+    </p>
+    {% endif %}
   </div>
   <div class="show-action">
     {% if s.sold_out %}

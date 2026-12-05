@@ -17,6 +17,11 @@
 
 # Shows. Upcoming and past ones are split automatically by date.
 # date: YYYY-MM-DD
+# name: event name (optional; the venue is shown as the title when empty)
+# venue, address (optional), city
+# time: start time, 24h (optional), e.g. "16:00"
+# presale, price: ticket prices as shown, e.g. "$6.000 CLP" (optional)
+# flyer: image under /assets/img/shows/ (optional); needs a "-thumb.webp" copy
 # tickets: link to buy tickets (leave empty to hide the button)
 # sold_out: true to show "Sold out" instead of the tickets button
 

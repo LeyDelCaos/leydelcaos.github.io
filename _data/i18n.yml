@@ -40,6 +40,8 @@ en:
   no_shows: No shows announced yet. Follow us to be the first to know.
   past_shows: Past shows
   upcoming_shows: Upcoming shows
+  presale: Presale
+  general: General
 
 es:
   nav_band: Banda
@@ -63,3 +65,5 @@ es:
   no_shows: Aún no hay tocatas anunciadas. Síguenos para enterarte primero.
   past_shows: Tocatas pasadas
   upcoming_shows: Próximas tocatas
+  presale: Preventa
+  general: General
