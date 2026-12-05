@@ -26,7 +26,13 @@
 # sold_out: true to show "Sold out" instead of the tickets button
 
 - date: 2026-12-20
-  venue: Venue Name
-  city: City
-  tickets: ""
+  name: Surdeathcore OG Night
+  venue: Bar Óxido
+  address: Purísima 284, Recoleta
+  city: Santiago, RM, Chile
+  time: "16:00"
+  presale: "$6.000 CLP"
+  price: "$7.000 CLP"
+  flyer: shows/2026-12-20-surdeathcore-og-night.webp
+  tickets: "https://www.passline.com/eventos/surdeathcore-ognight"
   sold_out: false
