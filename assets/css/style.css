@@ -248,8 +248,15 @@ a.card:hover { transform: translateY(-2px); }
 .btn-whatsapp .wa-label { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
 .btn-whatsapp .wa-label strong { font-size: .85rem; }
 .btn-whatsapp .wa-label small { font-size: .7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.show-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px !important; font-size: .85rem; }
-.show-meta > span + span::before { content: "·"; margin-right: 14px; color: var(--border); }
+/* Time and prices as small chips, one per line, so every language lines up the same */
+.show-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px !important; }
+.meta-item {
+  display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;
+  padding: 3px 10px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); font-size: .82rem; line-height: 1.5;
+}
+.meta-item small { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.meta-item strong { font-weight: 600; color: var(--text); }
 .show.has-flyer { grid-template-columns: 96px 72px 1fr auto; }
 .show-flyer { display: block; width: 72px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
 .show-flyer img { width: 100%; height: auto; transition: transform .2s; }

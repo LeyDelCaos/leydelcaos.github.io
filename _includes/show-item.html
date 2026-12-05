@@ -41,10 +41,10 @@
     <p>{% if s.name %}{{ s.venue }} · {% endif %}{% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}</p>
     {% if s.time or s.presale or s.price %}
     <p class="show-meta">
-      {% if s.time %}<span>{{ s.time }} hrs</span>{% endif %}
-      {% if s.presale %}<span><span data-i18n="presale">{{ t.presale }}</span> {{ s.presale }}</span>{% endif %}
-      {% if s.price %}<span><span data-i18n="general">{{ t.general }}</span> {{ s.price }}</span>{% endif %}
-      {% if s.whatsapp_offer and s.whatsapp == "" %}<span><span data-i18n="whatsapp_offer">{{ t.whatsapp_offer }}</span> {{ s.whatsapp_offer }}</span>{% endif %}
+      {% if s.time %}<span class="meta-item"><strong>{{ s.time }}</strong> <small>hrs</small></span>{% endif %}
+      {% if s.presale %}<span class="meta-item"><small data-i18n="presale">{{ t.presale }}</small> <strong>{{ s.presale }}</strong></span>{% endif %}
+      {% if s.price %}<span class="meta-item"><small data-i18n="general">{{ t.general }}</small> <strong>{{ s.price }}</strong></span>{% endif %}
+      {% if s.whatsapp_offer and s.whatsapp == "" %}<span class="meta-item"><small data-i18n="whatsapp_offer">{{ t.whatsapp_offer }}</small> <strong>{{ s.whatsapp_offer }}</strong></span>{% endif %}
     </p>
     {% endif %}
   </div>
