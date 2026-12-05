@@ -17,6 +17,7 @@
 {%- comment -%} Links from site.social in _config.yml; empty ones are skipped {%- endcomment -%}
 <ul class="social-links">
   {% for link in site.social %}{% if link.url != "" %}
-  <li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.name }}</a></li>
+  {% assign platform = link.name | downcase | replace: " ", "_" %}
+  <li>{% include platform-link.html platform=platform url=link.url %}</li>
   {% endif %}{% endfor %}
 </ul>
