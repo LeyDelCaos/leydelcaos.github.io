@@ -38,7 +38,12 @@
   <div class="show-info">
     <h3>{{ s.name | default: s.venue }}</h3>
     {% if s.note %}<p class="show-note"><span data-lang="en">{{ s.note }}</span><span data-lang="es">{{ s.note_es | default: s.note }}</span></p>{% endif %}
-    <p>{% if s.name %}{{ s.venue }} · {% endif %}{% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}</p>
+    {% capture location %}{% if s.name %}{{ s.venue }} · {% endif %}{% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}{% endcapture %}
+    {% capture map_query %}{{ s.venue }}, {% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}{% endcapture %}
+    <p><a class="show-location" href="https://www.google.com/maps/search/?api=1&amp;query={{ map_query | url_encode }}" target="_blank" rel="noopener">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span>{{ location }}</span>
+    </a></p>
     {% if s.time or s.presale or s.price %}
     <p class="show-meta">
       {% if s.time %}<span class="meta-item"><strong>{{ s.time }}</strong> <small>hrs</small></span>{% endif %}
