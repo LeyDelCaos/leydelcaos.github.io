@@ -37,20 +37,33 @@
   {% endif %}
   <div class="show-info">
     <h3>{{ s.name | default: s.venue }}</h3>
+    {% if s.note %}<p class="show-note"><span data-lang="en">{{ s.note }}</span><span data-lang="es">{{ s.note_es | default: s.note }}</span></p>{% endif %}
     <p>{% if s.name %}{{ s.venue }} · {% endif %}{% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}</p>
     {% if s.time or s.presale or s.price %}
     <p class="show-meta">
       {% if s.time %}<span>{{ s.time }} hrs</span>{% endif %}
       {% if s.presale %}<span><span data-i18n="presale">{{ t.presale }}</span> {{ s.presale }}</span>{% endif %}
       {% if s.price %}<span><span data-i18n="general">{{ t.general }}</span> {{ s.price }}</span>{% endif %}
+      {% if s.whatsapp_offer %}<span><span data-i18n="whatsapp_offer">{{ t.whatsapp_offer }}</span> {{ s.whatsapp_offer }}</span>{% endif %}
     </p>
     {% endif %}
   </div>
   <div class="show-action">
     {% if s.sold_out %}
       <span class="tag tag-plain" data-i18n="sold_out">{{ t.sold_out }}</span>
-    {% elsif s.tickets != "" %}
-      <a class="btn btn-sm" href="{{ s.tickets }}" target="_blank" rel="noopener" data-i18n="btn_tickets">{{ t.btn_tickets }}</a>
+    {% else %}
+      {% if s.tickets != "" %}
+        <a class="btn btn-sm" href="{{ s.tickets }}" target="_blank" rel="noopener" data-i18n="btn_tickets">{{ t.btn_tickets }}</a>
+      {% endif %}
+      {% if s.whatsapp and s.whatsapp != "" %}
+        {% assign wa_number = s.whatsapp | remove: '+' | remove: ' ' %}
+        {% for lang in site.data.i18n %}
+          {% capture wa_text %}{{ lang[1].whatsapp_message }} {{ s.name | default: s.venue }}{% endcapture %}
+          <a class="btn-app" data-lang="{{ lang[0] }}" href="https://wa.me/{{ wa_number }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener" style="--brand: {{ site.data.platforms.whatsapp.color }}">
+            {%- include icons/whatsapp.svg -%}<span>WhatsApp</span>
+          </a>
+        {% endfor %}
+      {% endif %}
     {% endif %}
   </div>
 </li>
