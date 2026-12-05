@@ -40,3 +40,19 @@
   flyer: shows/2026-12-20-surdeathcore-og-night.webp
   tickets: "https://www.passline.com/eventos/surdeathcore-ognight"
   sold_out: false
+
+- date: 2027-01-22
+  name: Discopatia Fest
+  note: Benefit show for Rubén's spine surgery
+  note_es: Show a beneficio de Rubén y su operación de columna
+  venue: Bar Óxido
+  address: Purísima 284, Recoleta
+  city: Santiago, RM, Chile
+  time: "21:00"
+  presale: "$6.000 CLP"
+  price: "$8.000 CLP"
+  whatsapp_offer: "2 × $10.000 CLP"
+  whatsapp: "+56990606753"
+  flyer: shows/2027-01-22-discopatia-fest.webp
+  tickets: "https://www.passline.com/eventos/discopatia-fest"
+  sold_out: false
