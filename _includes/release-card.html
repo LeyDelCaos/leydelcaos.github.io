@@ -39,11 +39,13 @@
     <h3>{{ r.title }}</h3>
     <p class="meta">{{ r.year }}</p>
     <div class="card-actions">
-      {% if r.links.spotify != "" %}<a class="btn btn-sm" href="{{ r.links.spotify }}" target="_blank" rel="noopener">Spotify</a>{% endif %}
-      {% if r.links.youtube_music != "" %}<a class="btn btn-sm btn-ghost" href="{{ r.links.youtube_music }}" target="_blank" rel="noopener">YouTube Music</a>{% endif %}
-      {% if r.links.youtube != "" %}<a class="btn btn-sm btn-ghost" href="{{ r.links.youtube }}" target="_blank" rel="noopener">YouTube</a>{% endif %}
-      {% if r.links.bandcamp != "" %}<a class="btn btn-sm btn-ghost" href="{{ r.links.bandcamp }}" target="_blank" rel="noopener">Bandcamp</a>{% endif %}
-      {% if r.links.spotify == "" and r.links.youtube_music == "" and r.links.youtube == "" and r.links.bandcamp == "" %}<span class="tag tag-plain" data-i18n="coming_soon">{{ t.coming_soon }}</span>{% endif %}
+      {% assign has_links = false %}
+      {% for link in r.links %}{% if link[1] != "" %}
+        {% assign has_links = true %}
+        {% assign platform = link[0] %}{% assign url = link[1] %}
+        {% include platform-link.html platform=platform url=url %}
+      {% endif %}{% endfor %}
+      {% unless has_links %}<span class="tag tag-plain" data-i18n="coming_soon">{{ t.coming_soon }}</span>{% endunless %}
     </div>
   </div>
 </article>

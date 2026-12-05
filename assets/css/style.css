@@ -179,6 +179,17 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
 .btn-sm { padding: 8px 16px; font-size: .75rem; }
 .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 
+/* Platform buttons (Spotify, YouTube…): brand logo, no background */
+.btn-app {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px;
+  background: transparent; color: var(--text);
+  font-size: .8rem; font-weight: 600; letter-spacing: .02em;
+  transition: border-color .15s, color .15s;
+}
+.btn-app .icon { width: 18px; height: 18px; flex: none; fill: var(--brand, currentColor); }
+.btn-app:hover { border-color: var(--brand, var(--text)); color: var(--text); }
+
 .tag {
   display: inline-block; padding: 3px 10px; border-radius: 2px;
   font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
