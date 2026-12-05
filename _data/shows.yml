@@ -23,6 +23,10 @@
 # presale, price: ticket prices as shown, e.g. "$6.000 CLP" (optional)
 # flyer: image under /assets/img/shows/ (optional); needs a "-thumb.webp" copy
 # tickets: link to buy tickets (leave empty to hide the button)
+# whatsapp: number to buy tickets by WhatsApp, with country code (e.g. "56912345678");
+#           shows a WhatsApp button next to the tickets one (optional)
+# whatsapp_offer: deal only available by WhatsApp, e.g. "2 × $10.000 CLP" (optional)
+# note, note_es: short line under the event name, in English and Spanish (optional)
 # sold_out: true to show "Sold out" instead of the tickets button
 
 - date: 2026-12-20
