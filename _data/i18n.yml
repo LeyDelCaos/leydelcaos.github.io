@@ -44,6 +44,7 @@ en:
   general: General
   whatsapp_offer: "Via WhatsApp:"
   whatsapp_message: "Hi! I'd like tickets for"
+  whatsapp_via: via WhatsApp
 
 es:
   nav_band: Banda
@@ -71,3 +72,4 @@ es:
   general: General
   whatsapp_offer: "Por WhatsApp:"
   whatsapp_message: "¡Hola! Quiero entradas para"
+  whatsapp_via: por WhatsApp
