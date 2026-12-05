@@ -269,11 +269,6 @@ a.card:hover { transform: translateY(-2px); }
 .footer-inner p { margin: 0 0 4px; }
 .footer-brand { font-family: var(--display); font-size: 1.6rem; text-transform: uppercase; letter-spacing: .04em; }
 .social-links { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0; }
-.social-links a {
-  display: inline-block; padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius);
-  color: var(--text); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
-}
-.social-links a:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ── 404 ────────────────────────────────────────────── */
 .notfound { padding: 96px 0; text-align: center; }
