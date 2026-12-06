@@ -306,6 +306,15 @@ a.card:hover { transform: translateY(-2px); }
 .footer-brand { font-family: var(--display); font-size: 1.6rem; text-transform: uppercase; letter-spacing: .04em; }
 .social-links { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0; }
 
+/* ── Long text pages (Legal) ────────────────────────── */
+.prose { max-width: 72ch; }
+.prose h2 { font-size: 1.6rem; margin: 40px 0 12px; }
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li { color: var(--muted); }
+.prose ul { padding-left: 1.2em; }
+.prose li + li { margin-top: 6px; }
+.prose li::marker { color: var(--accent); }
+
 /* ── 404 ────────────────────────────────────────────── */
 .notfound { padding: 96px 0; text-align: center; }
 .notfound-code { font-family: var(--display); font-size: clamp(6rem, 25vw, 12rem); line-height: 1; margin: 0; color: var(--accent); }
