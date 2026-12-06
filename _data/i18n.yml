@@ -30,6 +30,7 @@ en:
   theme_dark: "Theme: dark"
   footer_made_by: Website by
   footer_rights: All rights reserved.
+  footer_legal: Legal
   btn_listen: Listen now
   btn_shows: Upcoming shows
   btn_contact: Get in touch
@@ -58,6 +59,7 @@ es:
   theme_dark: "Tema: oscuro"
   footer_made_by: Sitio hecho por
   footer_rights: Todos los derechos reservados.
+  footer_legal: Aviso legal
   btn_listen: Escuchar ahora
   btn_shows: Próximas tocatas
   btn_contact: Contáctanos
