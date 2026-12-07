@@ -28,7 +28,6 @@ links:
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_ni0ZRhaWV09FGu9WWo9eNT93GMXr9nJro"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_njd4fvgZNJS8zs2BglmSSWAdCrK4L-VZs"
 video: IM-RduRQ6Oc
-video_type: visual
 tracks:
   - title: Posesión Infernal
     spotify: "https://open.spotify.com/track/4RG2esLh0Zu3mQyPXOTg8H"
@@ -36,8 +35,8 @@ credits:
   - role: Recorded and mastered by
     role_es: Grabación y masterización
     name: Estudios Audiocustom · Cristian Olivares
-  - role: Visual effect video
-    role_es: Video visual
+  - role: Video
+    role_es: Video
     name: Eduardo Correa
 ---
 
@@ -49,7 +48,7 @@ It is the first song in our history written with the complete line-up, and the s
 
 The lyrics tell of demonic specters hunting people whose souls are good and free of sin, because their spirits are the closest to God: those with a strong faith in the church and in the God of the Bible. Dark energies cross the portal of hell so the specters can devour souls without end.
 
-We premiered it on YouTube in August 2022 as a visual effect video made by Eduardo Correa. The song was recorded and mastered at Audiocustom studios by Cristian Olivares, musician and producer.
+We premiered it on YouTube in August 2022 as an official video made by Eduardo Correa. The song was recorded and mastered at Audiocustom studios by Cristian Olivares, musician and producer.
 
 </div>
 
@@ -61,6 +60,6 @@ Es la primera canción creada en nuestra historia con la formación completa, y 
 
 La letra relata la existencia de espectros demoníacos que buscan a personas de alma buena y pura de pecado, porque sus espíritus son los más cercanos a Dios: los que tienen una fe muy fuerte en la iglesia y en el Dios de la Biblia. Energías oscuras atraviesan el portal del averno para que los espectros devoren almas sin parar.
 
-En agosto de 2022 la estrenamos en YouTube en formato visual effect, creado por Eduardo Correa. La canción fue grabada y masterizada en estudios Audiocustom por Cristian Olivares, músico y productor.
+En agosto de 2022 la estrenamos en YouTube con un video oficial creado por Eduardo Correa. La canción fue grabada y masterizada en estudios Audiocustom por Cristian Olivares, músico y productor.
 
 </div>
