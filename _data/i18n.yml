@@ -71,7 +71,7 @@ en:
 es:
   nav_band: Banda
   nav_music: Música
-  nav_shows: Tocatas
+  nav_shows: Eventos
   nav_gallery: Galería
   nav_merch: Merch
   nav_contact: Contacto
@@ -82,15 +82,15 @@ es:
   footer_rights: Todos los derechos reservados.
   footer_legal: Aviso legal
   btn_listen: Escuchar ahora
-  btn_shows: Próximas tocatas
+  btn_shows: Próximos eventos
   btn_contact: Contáctanos
   btn_buy: Comprar
   btn_tickets: Entradas
   coming_soon: Próximamente
   sold_out: Agotado
-  no_shows: Aún no hay tocatas anunciadas. Síguenos para enterarte primero.
-  past_shows: Tocatas pasadas
-  upcoming_shows: Próximas tocatas
+  no_shows: Aún no hay eventos anunciados. Síguenos para enterarte primero.
+  past_shows: Eventos pasados
+  upcoming_shows: Próximos eventos
   presale: Preventa
   general: General
   whatsapp_offer: "Por WhatsApp:"
