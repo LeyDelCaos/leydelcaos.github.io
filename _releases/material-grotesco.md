@@ -38,4 +38,7 @@ credits:
   - role: Editing and production
     role_es: Edición y producción
     name: Estudio Naturalaudio · Ley del Caos
+  - role: Cover art
+    role_es: Arte de portada
+    name: Diego Castillo
 ---
