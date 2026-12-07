@@ -20,6 +20,7 @@ title: Origen
 type: Single
 date: 2021-02-27
 description: Origen (2021), a single by Ley del Caos.
+album: /music/un-nuevo-origen/
 cover: releases/origen.webp
 cover_small: releases/origen-480.webp
 image: og/origen.jpg

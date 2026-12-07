@@ -19,6 +19,7 @@ title: Tierra Bendita
 type: Single
 date: 2021-06-19
 description: Tierra Bendita (2021), a single by Ley del Caos.
+album: /music/un-nuevo-origen/
 cover: releases/tierra-bendita.webp
 cover_small: releases/tierra-bendita-480.webp
 image: og/tierra-bendita.jpg
