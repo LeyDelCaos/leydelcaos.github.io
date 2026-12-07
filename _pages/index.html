@@ -60,6 +60,21 @@ description: "Official website of Ley del Caos, Chilean metal band since 2006: m
   </div>
 </section>
 
+{%- comment -%} Upcoming shows first: they are what changes most often {%- endcomment -%}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-i18n="upcoming_shows">{{ t.upcoming_shows }}</h2>
+      <a href="{{ '/shows/' | relative_url }}"><span data-lang="en">All shows →</span><span data-lang="es">Todos los eventos →</span></a>
+    </div>
+    {% assign shows = site.data.shows | sort: "date" %}
+    <ul class="shows" data-shows="upcoming" data-limit="3">
+      {% for s in shows %}{% include show-item.html show=s %}{% endfor %}
+    </ul>
+    <p class="empty" data-shows-empty hidden data-i18n="no_shows">{{ t.no_shows }}</p>
+  </div>
+</section>
+
 {%- comment -%} Discography: the newest release featured, then the rest, newest first {%- endcomment -%}
 {% assign releases = site.releases | sort: "date" | reverse %}
 {% assign latest = releases | first %}
@@ -105,17 +120,3 @@ description: "Official website of Ley del Caos, Chilean metal band since 2006: m
   </div>
 </section>
 {% endif %}
-
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-i18n="upcoming_shows">{{ t.upcoming_shows }}</h2>
-      <a href="{{ '/shows/' | relative_url }}"><span data-lang="en">All shows →</span><span data-lang="es">Todos los eventos →</span></a>
-    </div>
-    {% assign shows = site.data.shows | sort: "date" %}
-    <ul class="shows" data-shows="upcoming" data-limit="3">
-      {% for s in shows %}{% include show-item.html show=s %}{% endfor %}
-    </ul>
-    <p class="empty" data-shows-empty hidden data-i18n="no_shows">{{ t.no_shows }}</p>
-  </div>
-</section>
