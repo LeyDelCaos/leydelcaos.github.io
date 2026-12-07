@@ -92,6 +92,21 @@ layout: default
   </section>
   {% endif %}
 
+  {% if r.artwork %}
+  <section class="release-artwork">
+    <h2 class="release-h2" data-i18n="artwork">{{ t.artwork }}</h2>
+    <div class="artwork-grid">
+      {% for art in r.artwork %}
+        {% assign art_src = '/assets/img/' | append: art.image | relative_url %}
+        <figure>
+          <a href="{{ art_src }}" target="_blank" rel="noopener"><img src="{{ art_src }}" alt="{{ r.title }}: {{ art.caption }}" loading="lazy"></a>
+          <figcaption><span data-lang="en">{{ art.caption }}</span><span data-lang="es">{{ art.caption_es | default: art.caption }}</span></figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {% if r.credits %}
   <section class="release-credits">
     <h2 class="release-h2" data-i18n="credits">{{ t.credits }}</h2>

@@ -277,6 +277,12 @@ a.card:hover { transform: translateY(-2px); }
 .track-title a:hover { color: var(--accent); }
 .track-length { color: var(--muted); font-variant-numeric: tabular-nums; }
 .explicit { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 2px; background: var(--muted); color: var(--bg); font-size: .62rem; font-weight: 800; vertical-align: 2px; }
+.artwork-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 280px)); gap: 20px; }
+.artwork-grid figure { margin: 0; }
+.artwork-grid a { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.artwork-grid a:hover { border-color: var(--accent); }
+.artwork-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.artwork-grid figcaption { margin-top: 8px; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .release-credits dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 0; }
 .release-credits dl > div { padding: 14px 18px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
 .release-credits dt { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
