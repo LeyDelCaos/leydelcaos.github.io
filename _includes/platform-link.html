@@ -17,9 +17,11 @@
 {%- comment -%}
   Usage: {% include platform-link.html platform="spotify" url="https://…" %}
   Button with the platform's logo in its brand color (see _data/platforms.yml).
+  Pass icon_only=true for a round, logo-only button (the name stays as its label).
 {%- endcomment -%}
 {% assign p = site.data.platforms[include.platform] %}
-<a class="btn-app" href="{{ include.url }}" target="_blank" rel="noopener" style="--brand: {{ p.color | default: 'currentColor' }}">
+{% assign label = p.name | default: include.platform %}
+<a class="btn-app{% if include.icon_only %} btn-icon{% endif %}" href="{{ include.url }}" target="_blank" rel="noopener"{% if include.icon_only %} aria-label="{{ label }}" title="{{ label }}"{% endif %} style="--brand: {{ p.color | default: 'currentColor' }}">
   {%- if p.icon %}{% capture icon_path %}icons/{{ p.icon }}.svg{% endcapture %}{% include {{ icon_path }} %}{% endif -%}
-  <span>{{ p.name | default: include.platform }}</span>
+  {%- unless include.icon_only %}<span>{{ label }}</span>{% endunless %}
 </a>

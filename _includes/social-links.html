@@ -15,13 +15,13 @@
   limitations under the License.
 {%- endcomment -%}
 {%- comment -%}
-  Usage: {% include social-links.html links=site.streaming %}
+  Usage: {% include social-links.html links=site.streaming icon_only=true %}
   Links from _config.yml (site.social by default); empty ones are skipped.
 {%- endcomment -%}
 {% assign links = include.links | default: site.social %}
-<ul class="social-links">
+<ul class="social-links{% if include.icon_only %} social-icons{% endif %}">
   {% for link in links %}{% if link.url != "" %}
   {% assign platform = link.name | downcase | replace: " ", "_" %}
-  <li>{% include platform-link.html platform=platform url=link.url %}</li>
+  <li>{% include platform-link.html platform=platform url=link.url icon_only=include.icon_only %}</li>
   {% endif %}{% endfor %}
 </ul>

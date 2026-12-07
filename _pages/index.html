@@ -32,6 +32,9 @@ description: "Official website of Ley del Caos, Chilean metal band since 2006: m
       <a class="btn" href="{{ '/music/' | relative_url }}" data-i18n="btn_listen">{{ t.btn_listen }}</a>
       <a class="btn btn-ghost" href="{{ '/shows/' | relative_url }}" data-i18n="btn_shows">{{ t.btn_shows }}</a>
     </div>
+    {%- comment -%} Follow, listen and watch: logo-only, the full list is on the contact page {%- endcomment -%}
+    {% assign all_links = site.social | concat: site.streaming | concat: site.video %}
+    {% include social-links.html links=all_links icon_only=true %}
   </div>
 </section>
 

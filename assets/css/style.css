@@ -157,6 +157,8 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
 }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .hero-home .hero-actions { justify-content: center; }
+.hero-home .social-icons { justify-content: center; margin-top: 24px; }
+.hero-home .btn-icon { background: rgba(0, 0, 0, .45); backdrop-filter: blur(4px); }
 
 /* Band photo behind the logo: the members on top, fading into the dark at the edges.
    This hero stays dark on the light theme too, so the white logo reads over the photo. */
@@ -270,6 +272,8 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
 }
 .btn-app .icon { width: 18px; height: 18px; flex: none; fill: var(--brand, currentColor); }
 .btn-app:hover { border-color: var(--brand, var(--text)); color: var(--text); }
+.btn-icon { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.btn-icon .icon { width: 20px; height: 20px; }
 
 .tag {
   display: inline-block; padding: 3px 10px; border-radius: 2px;
