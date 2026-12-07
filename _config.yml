@@ -42,6 +42,7 @@ streaming:
   - { name: YouTube Music, url: "https://music.youtube.com/@leydelcaosmetal" }
 video:
   - { name: YouTube, url: "https://youtube.com/@leydelcaosmetal" }
+# Email shown on the contact page and in Legal
 contact:
   email: "leydelcaos7@gmail.com"
 
@@ -51,14 +52,14 @@ include:
 
 # Discography: one Markdown file per single, EP or album in _releases/, each with its
 # own page at /music/<file name>/. Front matter:
-#   title, type (Album, EP or Single), date (release date, YYYY-MM-DD), description
+#   title, type (LP, EP or Single), date (release date, YYYY-MM-DD), description
 #   cover: image under /assets/img/ (cover_small: smaller copy for the cards)
 #   image: 1200×630 banner under /assets/img/ shown when the page is shared (optional)
 #   remaster: year it was remastered (optional)
 #   links: spotify, youtube_music, youtube, bandcamp… (empty or missing links are hidden)
 #   video: YouTube video ID for a video section (optional)
 #   video_type: official (default), lyric, playthrough, live or visual; sets the section title
-#   videos: list of { id, title, type } for a "Videos" grid, for albums (optional)
+#   videos: list of { id, title, type } for a "Videos" grid (optional)
 #   panorama: list of images under /assets/img/ shown side by side at the top (optional)
 #   album: URL of the album page this single belongs to, e.g. /music/un-nuevo-origen/ (optional)
 #   lineup: list of { name, role, role_es } who recorded it (optional)
@@ -67,7 +68,7 @@ include:
 #   artwork: list of { image, caption, caption_es } shown under "Artwork" (optional)
 #   credits: list of { role, role_es, name } (optional)
 # The page body is the story, in English and Spanish (see _releases/beffect.md).
-# The newest release is shown on the home page.
+# The home page features the newest release, then lists the rest.
 collections:
   releases:
     output: true

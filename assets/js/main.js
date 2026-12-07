@@ -43,7 +43,6 @@ function applyLang(lang, remember = true) {
 
   // Interface strings from _data/i18n.yml
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
 
   // Per-item translations: data-es="…" (titles, notes, descriptions)
   document.querySelectorAll('[data-es]').forEach(el => {
@@ -131,19 +130,6 @@ document.addEventListener('click', e => {
   panel.closest('.show').querySelectorAll('[data-show-toggle]').forEach(el => el.setAttribute('aria-expanded', open));
 });
 
-// ── Copy link buttons (shows and release pages) ─────────
-document.addEventListener('click', e => {
-  const btn = e.target.closest('.copy-link');
-  if (!btn || !navigator.clipboard) return;
-  const url = new URL(btn.dataset.href, location.origin).href;
-  const label = btn.querySelector('.copy-tip');
-  navigator.clipboard.writeText(url).then(() => {
-    label.textContent = t('link_copied');
-    btn.classList.add('copied');
-    setTimeout(() => { label.textContent = t('copy_link'); btn.classList.remove('copied'); }, 1600);
-  }, () => {});
-});
-
 // ── Shows: a shared link (/shows/#show-…) opens and highlights that show ─
 (() => {
   const openFromHash = () => {
@@ -161,6 +147,19 @@ document.addEventListener('click', e => {
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
 })();
+
+// ── Copy link buttons (shows and release pages) ─────────
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.copy-link');
+  if (!btn || !navigator.clipboard) return;
+  const url = new URL(btn.dataset.href, location.origin).href;
+  const label = btn.querySelector('.copy-tip');
+  navigator.clipboard.writeText(url).then(() => {
+    label.textContent = t('link_copied');
+    btn.classList.add('copied');
+    setTimeout(() => { label.textContent = t('copy_link'); btn.classList.remove('copied'); }, 1600);
+  }, () => {});
+});
 
 // ── Contact: copy the email address ─────────────────────
 document.addEventListener('click', e => {

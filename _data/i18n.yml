@@ -34,7 +34,6 @@ en:
   footer_legal: Legal
   btn_listen: Listen now
   btn_shows: Upcoming shows
-  btn_contact: Get in touch
   btn_buy: Buy
   btn_tickets: Tickets
   coming_soon: Coming soon
@@ -87,7 +86,6 @@ es:
   footer_legal: Aviso legal
   btn_listen: Escuchar ahora
   btn_shows: Próximos eventos
-  btn_contact: Contáctanos
   btn_buy: Comprar
   btn_tickets: Entradas
   coming_soon: Próximamente

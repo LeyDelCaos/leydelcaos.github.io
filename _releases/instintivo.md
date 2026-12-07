@@ -28,7 +28,6 @@ links:
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_k8FudcZaQ8tURGqOdTktyJw0PUeV6jbRA"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_kBnZm3KQ6ckNdnFBsUXSUWWwza6i2JTNI"
 video: cJTcDLG7SxY
-video_type: official
 tracks:
   - title: Instintivo
     spotify: "https://open.spotify.com/track/05KTEyNzxYSIolePOwBLFa"
