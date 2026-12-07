@@ -29,6 +29,8 @@
 #                 shown on the WhatsApp button, or with the prices while there is no number
 # note, note_es: short line under the event name, in English and Spanish (optional)
 # sold_out: true to show "Sold out" instead of the tickets button
+# about, about_es: longer description for the "More info" panel, in English and Spanish (optional)
+# lineup: bands playing, in order (optional); each one with name, and note / note_es (optional)
 
 - date: 2026-12-20
   name: Surdeathcore OG Night
@@ -41,6 +43,27 @@
   flyer: shows/2026-12-20-surdeathcore-og-night.webp
   tickets: "https://www.passline.com/eventos/surdeathcore-ognight"
   sold_out: false
+  about: >-
+    A historic afternoon for Chilean deathcore. Bar Óxido hosts a gathering of brutality,
+    nostalgia and underground energy: a celebration of the old school and of the bands
+    that keep the essence of extreme music alive.
+  about_es: >-
+    ¡Una tarde histórica para el deathcore nacional! Bar Óxido será el punto de encuentro
+    para una jornada cargada de brutalidad, nostalgia y energía underground. Una celebración
+    de la vieja escuela y de las bandas que mantienen viva la esencia del sonido extremo.
+  lineup:
+    - name: Betrayal Devours Cowards
+      note: Celebrating 16 years, with all the brutality they're known for
+      note_es: Celebrando sus 16 años de trayectoria, con toda la brutalidad que los caracteriza
+    - name: Duciel
+      note: Special reunion show, a chance to hear them live once again
+      note_es: Regresa con un show especial de reunión, una oportunidad imperdible
+    - name: Ley del Caos
+      note: Playing our classic EP Beffect (2008) to bring back the rawness of an era
+      note_es: Interpretando nuestro clásico EP Beffect (2008) para revivir la crudeza de una época
+    - name: Neverending
+      note: New blood, proving underground death metal is more alive than ever
+      note_es: Nueva sangre, demostrando que el death metal under sigue más vivo que nunca
 
 - date: 2027-01-22
   name: Discopatia Fest
@@ -57,3 +80,17 @@
   flyer: shows/2027-01-22-discopatia-fest.webp
   tickets: "https://www.passline.com/eventos/discopatia-fest"
   sold_out: false
+  about: >-
+    The scene comes together for a great cause. We meet at the legendary Bar Óxido to support
+    our friend Rubén and raise funds for his spine surgery. Come headbang, support Chilean
+    metal and help Rubén get back on his feet!
+  about_es: >-
+    La escena se une por una gran causa. Nos reunimos en el mítico Bar Óxido para apoyar a
+    nuestro amigo Rubén y recaudar fondos para su operación de columna. ¡Ven a cabecear,
+    apoyar el metal nacional y aportar a que Rubén salga adelante!
+  lineup:
+    - name: Svplycivm
+    - name: Diametral
+    - name: Ley del Caos
+    - name: Resistencia Nu Hate
+    - name: Wretched Animals

@@ -118,3 +118,15 @@ if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system
   }
   if (past?.children.length) document.querySelector('[data-shows-past-section]')?.removeAttribute('hidden');
 })();
+
+// ── Shows: "More info" panel (button and flyer thumbnail) ─
+document.addEventListener('click', e => {
+  const toggle = e.target.closest('[data-show-toggle]');
+  if (!toggle) return;
+  const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+  if (!panel) return;
+  e.preventDefault();  // the thumbnail is a link to the flyer; open the panel instead
+  const open = panel.hidden;
+  panel.hidden = !open;
+  panel.closest('.show').querySelectorAll('[data-show-toggle]').forEach(el => el.setAttribute('aria-expanded', open));
+});

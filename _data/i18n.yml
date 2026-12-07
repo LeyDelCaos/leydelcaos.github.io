@@ -46,6 +46,9 @@ en:
   whatsapp_offer: "Via WhatsApp:"
   whatsapp_message: "Hi! I'd like tickets for"
   whatsapp_via: via WhatsApp
+  more_info: More info
+  lineup: Line-up
+  view_flyer: View full flyer
 
 es:
   nav_band: Banda
@@ -75,3 +78,6 @@ es:
   whatsapp_offer: "Por WhatsApp:"
   whatsapp_message: "¡Hola! Quiero entradas para"
   whatsapp_via: por WhatsApp
+  more_info: Más info
+  lineup: Line-up
+  view_flyer: Ver afiche completo

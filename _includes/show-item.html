@@ -23,15 +23,19 @@
 {% assign month = s.date | date: "%m" | plus: 0 | minus: 1 %}
 {% assign months_en = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
 {% assign months_es = "Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic" | split: "," %}
-<li class="show{% if s.flyer and s.flyer != "" %} has-flyer{% endif %}" data-date="{{ s.date | date: '%Y-%m-%d' }}">
+{% assign has_flyer = false %}{% if s.flyer and s.flyer != "" %}{% assign has_flyer = true %}{% endif %}
+{% assign has_details = false %}{% if has_flyer or s.about or s.lineup %}{% assign has_details = true %}{% endif %}
+{% capture details_id %}show-{{ s.date | date: '%Y%m%d' }}-{{ s.name | default: s.venue | slugify }}{% endcapture %}
+<li class="show{% if has_flyer %} has-flyer{% endif %}" data-date="{{ s.date | date: '%Y-%m-%d' }}">
   <div class="show-date">
     <span class="day">{{ s.date | date: "%d" }}</span>
     <span class="month"><span data-lang="en">{{ months_en[month] }}</span><span data-lang="es">{{ months_es[month] }}</span> {{ s.date | date: "%Y" }}</span>
   </div>
-  {% if s.flyer and s.flyer != "" %}
+  {% if has_flyer %}
     {% assign flyer = '/assets/img/' | append: s.flyer %}
     {% assign flyer_thumb = flyer | replace: '.webp', '-thumb.webp' %}
-    <a class="show-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener">
+    {%- comment -%} Opens the "More info" panel (main.js); without JS it opens the full flyer {%- endcomment %}
+    <a class="show-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener" data-show-toggle aria-controls="{{ details_id }}" aria-expanded="false">
       <img src="{{ flyer_thumb | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" width="72" height="93" loading="lazy">
     </a>
   {% endif %}
@@ -79,5 +83,37 @@
         {% endfor %}
       {% endif %}
     {% endif %}
+    {% if has_details %}
+      <button class="btn-app btn-more" type="button" data-show-toggle aria-controls="{{ details_id }}" aria-expanded="false">
+        <span data-i18n="more_info">{{ t.more_info }}</span>
+        <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    {% endif %}
   </div>
+  {% if has_details %}
+  <div class="show-details" id="{{ details_id }}" hidden>
+    {% if has_flyer %}
+      <a class="show-details-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener">
+        <img src="{{ flyer | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" loading="lazy">
+        <span class="flyer-caption" data-i18n="view_flyer">{{ t.view_flyer }}</span>
+      </a>
+    {% endif %}
+    <div class="show-details-body">
+      {% if s.about %}
+        <p class="show-about"><span data-lang="en">{{ s.about }}</span><span data-lang="es">{{ s.about_es | default: s.about }}</span></p>
+      {% endif %}
+      {% if s.lineup %}
+        <h4 data-i18n="lineup">{{ t.lineup }}</h4>
+        <ol class="lineup">
+          {% for band in s.lineup %}
+            <li{% if band.name == site.title %} class="is-us"{% endif %}>
+              <strong>{{ band.name }}</strong>
+              {% if band.note %}<small><span data-lang="en">{{ band.note }}</span><span data-lang="es">{{ band.note_es | default: band.note }}</span></small>{% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
 </li>

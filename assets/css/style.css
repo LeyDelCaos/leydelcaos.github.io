@@ -269,6 +269,31 @@ a.card:hover { transform: translateY(-2px); }
 .show-flyer:hover { border-color: var(--accent); }
 .show-flyer:hover img { transform: scale(1.05); }
 .show.past { opacity: .55; }
+/* "More info" panel: full flyer, description and line-up */
+.btn-more { justify-content: center; border-radius: var(--radius); min-height: 40px; text-transform: uppercase; letter-spacing: .08em; }
+.btn-more .chevron { fill: none; stroke: currentColor; transition: transform .2s; }
+.btn-more[aria-expanded="true"] { border-color: var(--accent); }
+.btn-more[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.show-details {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 28px; align-items: start;
+  padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  animation: details-in .2s ease-out;
+}
+.show-details[hidden] { display: none; }
+.show-details:not(:has(.show-details-flyer)) { grid-template-columns: 1fr; }
+@keyframes details-in { from { opacity: 0; transform: translateY(-6px); } }
+.show-details-flyer { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: var(--muted); }
+.show-details-flyer img { display: block; width: 100%; height: auto; }
+.flyer-caption { display: block; padding: 8px 10px; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; text-align: center; background: var(--surface-high); }
+.show-details-flyer:hover { border-color: var(--accent); color: var(--text); }
+.show-about { margin: 0 0 18px; color: var(--text); line-height: 1.6; }
+.show-details-body h4 { font-family: var(--display); font-weight: 400; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
+.lineup { list-style: none; margin: 0; padding: 0; counter-reset: band; }
+.lineup li { counter-increment: band; display: grid; grid-template-columns: 2.2em 1fr; padding: 8px 0; border-top: 1px solid var(--border); }
+.lineup li::before { content: counter(band, decimal-leading-zero); grid-row: span 2; font-family: var(--display); color: var(--muted); }
+.lineup strong { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.lineup small { color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.lineup li.is-us strong, .lineup li.is-us::before { color: var(--accent); }
 @media (max-width: 600px) {
   .show { grid-template-columns: 64px 1fr; gap: 16px; }
   .show-date .day { font-size: 2rem; }
@@ -277,6 +302,7 @@ a.card:hover { transform: translateY(-2px); }
   .show.has-flyer .show-info { grid-column: 2; grid-row: 1; }
   .show-action { grid-column: 2 / -1; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .show-action > * { flex: 1 1 180px; }
+  .show-details { grid-template-columns: 1fr; gap: 18px; padding: 14px; }
 }
 
 /* Gallery */
