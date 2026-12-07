@@ -46,6 +46,14 @@ contact:
 include:
   - _pages
 
+# Discography: one Markdown file per single, EP or album in _releases/.
+# Front matter: title, type (Album, EP or Single), date (release date, YYYY-MM-DD),
+# cover (image under /assets/img/) and links (spotify, youtube_music, youtube, bandcamp;
+# empty or missing links are hidden). The newest release is shown on the home page.
+collections:
+  releases:
+    output: false
+
 # Plugins supported by GitHub Pages
 plugins:
   - jekyll-sitemap

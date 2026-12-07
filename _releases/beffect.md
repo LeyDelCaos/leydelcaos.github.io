@@ -1,3 +1,4 @@
+---
 #
 # Copyright (C) 2006 - 2026 Ley del Caos
 # Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
@@ -15,18 +16,12 @@
 # limitations under the License.
 #
 
-# Discography, newest first. The first one is shown on the home page.
-# type: Album, EP or Single
-# cover: path under /assets/img/; not needed when spotify has an album or track link,
-#        since the Spotify player shows the cover
-# links: leave a link empty to hide its button
-
-- title: Beffect
-  type: EP
-  year: 2008
-  cover: ""
-  links:
-    spotify: "https://open.spotify.com/album/3CdsxJ0BN4HsH5eEbGZCUX"
-    youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_kuxArioPbtg1fLOfLupfIDztX0GlmRZM4"
-    youtube: "https://www.youtube.com/playlist?list=OLAK5uy_kqmAK3xH0qPGwLAHnzuyA15NSS2M0RsGM"
-    bandcamp: ""
+title: Beffect
+type: EP
+date: 2008-07-30
+cover: ""
+links:
+  spotify: "https://open.spotify.com/album/3CdsxJ0BN4HsH5eEbGZCUX"
+  youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_kuxArioPbtg1fLOfLupfIDztX0GlmRZM4"
+  youtube: "https://www.youtube.com/playlist?list=OLAK5uy_kqmAK3xH0qPGwLAHnzuyA15NSS2M0RsGM"
+---

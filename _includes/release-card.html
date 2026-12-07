@@ -37,7 +37,7 @@
   <div class="card-body">
     <span class="tag">{{ r.type }}</span>
     <h3>{{ r.title }}</h3>
-    <p class="meta">{{ r.year }}</p>
+    <p class="meta">{{ r.date | date: "%Y" }}</p>
     <div class="card-actions">
       {% assign has_links = false %}
       {% for link in r.links %}{% if link[1] != "" %}

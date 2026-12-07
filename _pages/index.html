@@ -54,7 +54,7 @@ permalink: /
   </div>
 </section>
 
-{% assign latest = site.data.releases | first %}
+{% assign latest = site.releases | sort: "date" | last %}
 {% if latest %}
 <section class="section">
   <div class="container">

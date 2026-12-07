@@ -32,9 +32,10 @@ permalink: /music/
 </section>
 
 <section class="container">
-  {% if site.data.releases.size > 0 %}
+  {% assign releases = site.releases | sort: "date" | reverse %}
+  {% if releases.size > 0 %}
     <div class="grid grid-wide">
-      {% for r in site.data.releases %}{% include release-card.html release=r %}{% endfor %}
+      {% for r in releases %}{% include release-card.html release=r %}{% endfor %}
     </div>
   {% else %}
     <p class="empty" data-i18n="coming_soon">{{ t.coming_soon }}</p>
