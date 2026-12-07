@@ -28,6 +28,8 @@ links:
   spotify: "https://open.spotify.com/album/3CdsxJ0BN4HsH5eEbGZCUX"
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_kuxArioPbtg1fLOfLupfIDztX0GlmRZM4"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_kqmAK3xH0qPGwLAHnzuyA15NSS2M0RsGM"
+videos:
+  - { id: t_KcCoGcRLY, title: Material Grotesco, type: official }
 tracks:
   - title: Apocalipsis776
   - title: Death Blast

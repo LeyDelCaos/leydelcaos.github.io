@@ -386,6 +386,7 @@ a.card:hover { transform: translateY(-2px); }
 .release-panorama img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
 .video-grid figure { margin: 0; }
+.video-grid:has(> figure:only-child) { grid-template-columns: 1fr; max-width: 900px; }
 .video-grid figcaption { margin-top: 8px; }
 .video-grid figcaption strong { font-family: var(--display); font-weight: 400; font-size: 1.25rem; text-transform: uppercase; }
 .song-notes { list-style: none; margin: 0; padding: 0; counter-reset: song; display: grid; gap: 4px; }
