@@ -86,6 +86,13 @@ layout: default
   </section>
   {% endif %}
 
+  {% if r.video %}
+  <section class="release-video">
+    <h2 class="release-h2" data-i18n="official_video">{{ t.official_video }}</h2>
+    <iframe class="embed embed-video" src="https://www.youtube-nocookie.com/embed/{{ r.video }}" title="{{ r.title }} · {{ t.official_video }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </section>
+  {% endif %}
+
   {% assign story = content | strip %}
   {% if story != "" %}
   <section class="release-story">

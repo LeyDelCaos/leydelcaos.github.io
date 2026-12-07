@@ -292,6 +292,7 @@ a.card:hover { transform: translateY(-2px); }
 .release-body { display: grid; gap: 56px; }
 .release-h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 18px; }
 .release-h2::after { content: ""; display: block; width: 48px; height: 4px; margin-top: 8px; background: var(--accent); }
+.release-video { max-width: 900px; }
 .release-listen { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
 .tracklist { list-style: none; margin: 0; padding: 0; counter-reset: track; }
 .tracklist li { counter-increment: track; display: grid; grid-template-columns: 2.4em 1fr auto; align-items: baseline; gap: 8px; padding: 12px 4px; border-top: 1px solid var(--border); }
@@ -314,7 +315,8 @@ a.card:hover { transform: translateY(-2px); }
 .release-credits dt { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 .release-credits dd { margin: 4px 0 0; font-weight: 600; }
 @media (max-width: 760px) {
-  .release-head, .release-listen { grid-template-columns: 1fr; }
+  .release-head, .release-video { max-width: 900px; }
+.release-listen { grid-template-columns: 1fr; }
   .release-head { gap: 24px; }
   .release-cover { max-width: 420px; }
 }
