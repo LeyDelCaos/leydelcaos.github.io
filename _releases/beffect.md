@@ -23,6 +23,7 @@ remaster: 2022
 description: Beffect (2008), the first EP by Ley del Caos, remastered in 2022.
 cover: releases/beffect.webp
 cover_small: releases/beffect-480.webp
+image: og/beffect.jpg
 links:
   spotify: "https://open.spotify.com/album/3CdsxJ0BN4HsH5eEbGZCUX"
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_kuxArioPbtg1fLOfLupfIDztX0GlmRZM4"

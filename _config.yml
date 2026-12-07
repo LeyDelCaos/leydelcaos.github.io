@@ -50,6 +50,7 @@ include:
 # own page at /music/<file name>/. Front matter:
 #   title, type (Album, EP or Single), date (release date, YYYY-MM-DD), description
 #   cover: image under /assets/img/ (cover_small: smaller copy for the cards)
+#   image: 1200×630 banner under /assets/img/ shown when the page is shared (optional)
 #   remaster: year it was remastered (optional)
 #   links: spotify, youtube_music, youtube, bandcamp… (empty or missing links are hidden)
 #   tracks: list of { title, length "m:ss", explicit: true, physical_only: true, spotify: track link } (optional)
