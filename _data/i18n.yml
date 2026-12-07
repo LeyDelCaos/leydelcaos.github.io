@@ -55,6 +55,8 @@ en:
   artwork: Artwork
   back_to_music: All music
   release_details: More about this release
+  copy_link: Copy link
+  link_copied: Link copied!
 
 es:
   nav_band: Banda
@@ -93,3 +95,5 @@ es:
   artwork: Portadas
   back_to_music: Toda la música
   release_details: Más sobre este lanzamiento
+  copy_link: Copiar enlace
+  link_copied: ¡Enlace copiado!

@@ -28,8 +28,9 @@
 {% assign days_es = "Domingo,Lunes,Martes,Miércoles,Jueves,Viernes,Sábado" | split: "," %}
 {% assign has_flyer = false %}{% if s.flyer and s.flyer != "" %}{% assign has_flyer = true %}{% endif %}
 {% assign has_details = false %}{% if has_flyer or s.about or s.lineup %}{% assign has_details = true %}{% endif %}
-{% capture details_id %}show-{{ s.date | date: '%Y%m%d' }}-{{ s.name | default: s.venue | slugify }}{% endcapture %}
-<li class="show{% if has_flyer %} has-flyer{% endif %}" data-date="{{ s.date | date: '%Y-%m-%d' }}">
+{% capture show_id %}show-{{ s.date | date: '%Y%m%d' }}-{{ s.name | default: s.venue | slugify }}{% endcapture %}
+{% assign details_id = show_id | append: '-info' %}
+<li class="show{% if has_flyer %} has-flyer{% endif %}" id="{{ show_id }}" data-date="{{ s.date | date: '%Y-%m-%d' }}">
   <div class="show-date">
     <span class="weekday">
       <span data-lang="en"><span class="wd-long">{{ days_en[weekday] }}</span><span class="wd-short">{{ days_en[weekday] | slice: 0, 3 }}</span></span>
@@ -47,7 +48,8 @@
     </a>
   {% endif %}
   <div class="show-info">
-    <h3>{{ s.name | default: s.venue }}</h3>
+    {% capture show_link %}/shows/#{{ show_id }}{% endcapture %}
+    <h3>{{ s.name | default: s.venue }} {% include copy-link.html href=show_link %}</h3>
     {% if s.note %}<p class="show-note"><span data-lang="en">{{ s.note }}</span><span data-lang="es">{{ s.note_es | default: s.note }}</span></p>{% endif %}
     {% capture location %}{% if s.name %}{{ s.venue }} · {% endif %}{% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}{% endcapture %}
     {% capture map_query %}{{ s.venue }}, {% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}{% endcapture %}

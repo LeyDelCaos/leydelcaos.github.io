@@ -50,6 +50,7 @@ layout: default
           {% assign platform = link[0] %}{% assign url = link[1] %}
           {% include platform-link.html platform=platform url=url %}
         {% endif %}{% endfor %}
+        {% include copy-link.html href=page.url %}
       </div>
     </div>
   </div>

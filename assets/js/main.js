@@ -130,3 +130,34 @@ document.addEventListener('click', e => {
   panel.hidden = !open;
   panel.closest('.show').querySelectorAll('[data-show-toggle]').forEach(el => el.setAttribute('aria-expanded', open));
 });
+
+// ── Copy link buttons (shows and release pages) ─────────
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.copy-link');
+  if (!btn || !navigator.clipboard) return;
+  const url = new URL(btn.dataset.href, location.origin).href;
+  const label = btn.querySelector('.copy-tip');
+  navigator.clipboard.writeText(url).then(() => {
+    label.textContent = t('link_copied');
+    btn.classList.add('copied');
+    setTimeout(() => { label.textContent = t('copy_link'); btn.classList.remove('copied'); }, 1600);
+  }, () => {});
+});
+
+// ── Shows: a shared link (/shows/#show-…) opens and highlights that show ─
+(() => {
+  const openFromHash = () => {
+    const show = location.hash.startsWith('#show-') && document.getElementById(location.hash.slice(1));
+    if (!show || !show.classList.contains('show')) return;
+    const panel = show.querySelector('.show-details');
+    if (panel) {
+      panel.hidden = false;
+      show.querySelectorAll('[data-show-toggle]').forEach(el => el.setAttribute('aria-expanded', true));
+    }
+    show.classList.add('show-target');
+    setTimeout(() => show.classList.remove('show-target'), 2400);
+    show.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();

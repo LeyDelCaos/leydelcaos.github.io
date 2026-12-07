@@ -258,6 +258,29 @@ a.card:hover { transform: translateY(-2px); }
 .release-more { margin-top: 14px; align-self: flex-start; }
 .embed-spotify { display: block; height: 352px; border-radius: 12px; }
 
+/* Copy link: small icon button; the label appears as a tooltip */
+.copy-link {
+  position: relative; display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  vertical-align: middle; background: none; border: 0; border-radius: 50%; color: var(--muted); opacity: .6; cursor: pointer;
+  transition: opacity .15s, color .15s, background .15s;
+}
+.copy-link .icon { width: 15px; height: 15px; }
+.copy-link .ic-done { display: none; }
+.copy-link:hover, .copy-link:focus-visible { opacity: 1; color: var(--text); background: var(--surface-high); }
+.copy-tip {
+  position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  padding: 3px 8px; border-radius: var(--radius); background: var(--surface-highest); color: var(--text);
+  font-family: var(--body); font-size: .7rem; font-weight: 600; letter-spacing: .02em; text-transform: none; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.copy-link:hover .copy-tip, .copy-link:focus-visible .copy-tip, .copy-link.copied .copy-tip { opacity: 1; }
+.copy-link.copied { opacity: 1; color: var(--ok); }
+.copy-link.copied .ic-link { display: none; }
+.copy-link.copied .ic-done { display: block; }
+/* A show opened from a shared link */
+.show { scroll-margin-top: 80px; }
+.show.show-target { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); transition: background .4s ease; }
+
 /* Release page */
 .release-head { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 40px; align-items: center; }
 .release-cover { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 60px -30px var(--accent); }
