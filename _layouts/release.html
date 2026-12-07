@@ -1,0 +1,107 @@
+---
+layout: default
+---
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{%- comment -%}
+  Release page (single, EP or album), from a file in _releases/.
+  The page body holds the story, in two blocks: <div data-lang="en" markdown="1"> and <div data-lang="es" markdown="1">.
+{%- endcomment -%}
+{% assign t = site.data.i18n.en %}
+{% assign r = page %}
+{% assign month = r.date | date: "%m" | plus: 0 | minus: 1 %}
+{% assign months_en = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}
+{% assign months_es = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
+{% assign day = r.date | date: "%-d" %}
+{% assign year = r.date | date: "%Y" %}
+
+<section class="hero page-hero release-hero">
+  <div class="container release-head">
+    {% if r.cover and r.cover != "" %}
+      <a class="release-cover" href="{{ '/assets/img/' | append: r.cover | relative_url }}" target="_blank" rel="noopener">
+        <img src="{{ '/assets/img/' | append: r.cover | relative_url }}" alt="{{ r.title }} cover" width="1000" height="1000">
+      </a>
+    {% endif %}
+    <div class="release-info">
+      <p class="eyebrow">{{ site.title }}</p>
+      <span class="tag">{{ r.type }}</span>
+      <h1>{{ r.title }}</h1>
+      <p class="release-meta">
+        <span data-lang="en">Released {{ months_en[month] }} {{ day }}, {{ year }}</span>
+        <span data-lang="es">Lanzado el {{ day }} de {{ months_es[month] }} de {{ year }}</span>
+        {% if r.remaster %} · <span data-lang="en">Remastered in {{ r.remaster }}</span><span data-lang="es">Remasterizado en {{ r.remaster }}</span>{% endif %}
+      </p>
+      <div class="card-actions">
+        {% for link in r.links %}{% if link[1] != "" %}
+          {% assign platform = link[0] %}{% assign url = link[1] %}
+          {% include platform-link.html platform=platform url=url %}
+        {% endif %}{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container release-body">
+  {% assign spotify_kind = "" %}
+  {% if r.links.spotify contains "/album/" %}{% assign spotify_kind = "album" %}{% elsif r.links.spotify contains "/track/" %}{% assign spotify_kind = "track" %}{% endif %}
+  {% if spotify_kind != "" or r.tracks %}
+  <section class="release-listen">
+    {% if spotify_kind != "" %}
+      {% capture spotify_split %}/{{ spotify_kind }}/{% endcapture %}
+      {% assign spotify_id = r.links.spotify | split: spotify_split | last | split: "?" | first %}
+      <iframe class="embed embed-spotify" src="https://open.spotify.com/embed/{{ spotify_kind }}/{{ spotify_id }}?utm_source=generator&amp;theme=0" title="{{ r.title }} on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    {% endif %}
+    {% if r.tracks %}
+      <div>
+        <h2 class="release-h2" data-i18n="tracklist">{{ t.tracklist }}</h2>
+        <ol class="tracklist">
+          {% for track in r.tracks %}
+            <li>
+              <span class="track-title">
+                {% if track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
+                {% if track.explicit %}<span class="explicit" title="Explicit">E</span>{% endif %}
+              </span>
+              {% if track.length %}<span class="track-length">{{ track.length }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% assign story = content | strip %}
+  {% if story != "" %}
+  <section class="release-story">
+    <h2 class="release-h2" data-i18n="story">{{ t.story }}</h2>
+    <div class="prose">{{ content }}</div>
+  </section>
+  {% endif %}
+
+  {% if r.credits %}
+  <section class="release-credits">
+    <h2 class="release-h2" data-i18n="credits">{{ t.credits }}</h2>
+    <dl>
+      {% for c in r.credits %}
+        <div><dt><span data-lang="en">{{ c.role }}</span><span data-lang="es">{{ c.role_es | default: c.role }}</span></dt><dd>{{ c.name }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  <p><a class="btn btn-ghost" href="{{ '/music/' | relative_url }}">← <span data-i18n="back_to_music">{{ t.back_to_music }}</span></a></p>
+</div>

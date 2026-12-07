@@ -49,6 +49,11 @@ en:
   more_info: More info
   lineup: Line-up
   view_flyer: View full flyer
+  tracklist: Tracklist
+  story: The story
+  credits: Credits
+  back_to_music: All music
+  release_details: More about this release
 
 es:
   nav_band: Banda
@@ -81,3 +86,8 @@ es:
   more_info: Más info
   lineup: Line-up
   view_flyer: Ver afiche completo
+  tracklist: Temas
+  story: La historia
+  credits: Créditos
+  back_to_music: Toda la música
+  release_details: Más sobre este lanzamiento

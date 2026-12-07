@@ -29,14 +29,15 @@
     <div class="release-player">
       <iframe class="embed embed-spotify" src="https://open.spotify.com/embed/{{ spotify_kind }}/{{ spotify_id }}?utm_source=generator&amp;theme=0" title="{{ r.title }} on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
-  {% elsif r.cover != "" %}
-    <img class="card-media" src="{{ '/assets/img/' | append: r.cover | relative_url }}" alt="{{ r.title }}" loading="lazy">
+  {% elsif r.cover and r.cover != "" %}
+    {% assign card_cover = r.cover_small | default: r.cover %}
+    <img class="card-media" src="{{ '/assets/img/' | append: card_cover | relative_url }}" alt="{{ r.title }}" loading="lazy">
   {% else %}
     <div class="placeholder" aria-hidden="true">{{ r.type }}</div>
   {% endif %}
   <div class="card-body">
     <span class="tag">{{ r.type }}</span>
-    <h3>{{ r.title }}</h3>
+    <h3>{% if r.url %}<a class="release-link" href="{{ r.url | relative_url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h3>
     <p class="meta">{{ r.date | date: "%Y" }}</p>
     <div class="card-actions">
       {% assign has_links = false %}
@@ -47,5 +48,6 @@
       {% endif %}{% endfor %}
       {% unless has_links %}<span class="tag tag-plain" data-i18n="coming_soon">{{ t.coming_soon }}</span>{% endunless %}
     </div>
+    {% if r.url %}<a class="btn btn-sm btn-ghost release-more" href="{{ r.url | relative_url }}"><span data-i18n="release_details">{{ t.release_details }}</span> →</a>{% endif %}
   </div>
 </article>

@@ -46,13 +46,24 @@ contact:
 include:
   - _pages
 
-# Discography: one Markdown file per single, EP or album in _releases/.
-# Front matter: title, type (Album, EP or Single), date (release date, YYYY-MM-DD),
-# cover (image under /assets/img/) and links (spotify, youtube_music, youtube, bandcamp;
-# empty or missing links are hidden). The newest release is shown on the home page.
+# Discography: one Markdown file per single, EP or album in _releases/, each with its
+# own page at /music/<file name>/. Front matter:
+#   title, type (Album, EP or Single), date (release date, YYYY-MM-DD), description
+#   cover: image under /assets/img/ (cover_small: smaller copy for the cards)
+#   remaster: year it was remastered (optional)
+#   links: spotify, youtube_music, youtube, bandcamp… (empty or missing links are hidden)
+#   tracks: list of { title, length "m:ss", explicit: true, spotify: track link } (optional)
+#   credits: list of { role, role_es, name } (optional)
+# The page body is the story, in English and Spanish (see _releases/beffect.md).
+# The newest release is shown on the home page.
 collections:
   releases:
-    output: false
+    output: true
+    permalink: /music/:name/
+
+defaults:
+  - scope: { path: "", type: releases }
+    values: { layout: release }
 
 # Plugins supported by GitHub Pages
 plugins:
