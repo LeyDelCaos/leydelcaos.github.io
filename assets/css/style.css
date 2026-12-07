@@ -158,6 +158,46 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .hero-home .hero-actions { justify-content: center; }
 
+/* Band photo behind the logo: the members on top, fading into the dark at the edges.
+   This hero stays dark on the light theme too, so the white logo reads over the photo. */
+.hero-home.has-photo {
+  --text: #f2eaea; --muted: #b9adad; --border: #3a2f2f; --surface-high: #201a1a; --logo-filter: invert(0);
+  color: var(--text); background: #0d0b0b;
+  /* Faces on top, logo over their chests (like the band's promo photo) */
+  align-items: end; padding-top: 63vw; padding-bottom: 64px;
+}
+.hero-photo {
+  position: absolute; z-index: 0; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; height: auto; aspect-ratio: 9 / 13; object-fit: cover; object-position: 50% 0;
+  filter: grayscale(.2) contrast(1.08) brightness(.8);
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 36%, #000 60%, transparent 100%);
+          mask-image: radial-gradient(ellipse 72% 78% at 50% 36%, #000 60%, transparent 100%);
+  animation: hero-drift 24s ease-in-out infinite alternate;
+}
+.hero-home.has-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(224, 38, 43, .06), transparent 70%),
+    linear-gradient(to bottom, transparent 55%, #0d0b0b 100%);
+}
+.hero-home.has-photo .container { position: relative; z-index: 1; }
+.hero-home.has-photo .hero-logo { width: min(600px, 100%); margin-bottom: 8px; filter: drop-shadow(0 0 24px rgba(0, 0, 0, .9)) drop-shadow(0 0 50px rgba(224, 38, 43, .35)); }
+.hero-home.has-photo h1, .hero-home.has-photo .tagline, .hero-home.has-photo .eyebrow { text-shadow: 0 2px 14px rgba(0, 0, 0, .9); }
+/* Wide screens: show the whole photo from the top, so the back row stays above the logo */
+@media (min-width: 700px) {
+  .hero-home.has-photo { padding-top: 40vh; }
+  .hero-photo {
+    width: auto; height: 92vh;
+    /* Soft fade on the sides and the bottom only, so every member stays clear */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, #000 62%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, #000 62%, transparent);
+            mask-composite: intersect;
+  }
+}
+@keyframes hero-drift { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
+
 /* ── Anniversary (home) ─────────────────────────────── */
 .anniversary {
   position: relative; overflow: hidden; padding: 72px 0;
