@@ -16,22 +16,24 @@
 {%- endcomment -%}
 {%- comment -%}
   Usage: {% include release-card.html release=r %}
-  A Spotify album or track link shows the Spotify player in place of the cover.
+  Shows the cover (linked to the release page); without a cover, the Spotify player.
 {%- endcomment -%}
 {% assign t = site.data.i18n.en %}
 {% assign r = include.release %}
 {% assign spotify_kind = "" %}
 {% if r.links.spotify contains "/album/" %}{% assign spotify_kind = "album" %}{% elsif r.links.spotify contains "/track/" %}{% assign spotify_kind = "track" %}{% endif %}
 <article class="card release">
-  {% if spotify_kind != "" %}
+  {% if r.cover and r.cover != "" %}
+    {% assign card_cover = r.cover_small | default: r.cover %}
+    {% if r.url %}<a class="release-card-cover" href="{{ r.url | relative_url }}">{% endif %}
+      <img class="card-media" src="{{ '/assets/img/' | append: card_cover | relative_url }}" alt="{{ r.title }} cover" width="480" height="480" loading="lazy">
+    {% if r.url %}</a>{% endif %}
+  {% elsif spotify_kind != "" %}
     {% capture spotify_split %}/{{ spotify_kind }}/{% endcapture %}
     {% assign spotify_id = r.links.spotify | split: spotify_split | last | split: "?" | first %}
     <div class="release-player">
       <iframe class="embed embed-spotify" src="https://open.spotify.com/embed/{{ spotify_kind }}/{{ spotify_id }}?utm_source=generator&amp;theme=0" title="{{ r.title }} on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
-  {% elsif r.cover and r.cover != "" %}
-    {% assign card_cover = r.cover_small | default: r.cover %}
-    <img class="card-media" src="{{ '/assets/img/' | append: card_cover | relative_url }}" alt="{{ r.title }}" loading="lazy">
   {% else %}
     <div class="placeholder" aria-hidden="true">{{ r.type }}</div>
   {% endif %}
