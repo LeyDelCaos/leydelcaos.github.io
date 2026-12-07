@@ -66,7 +66,7 @@ tracks:
     about_es: La canción que cierra el disco, basada en los hechos reales ocurridos el 19 de octubre de 2019 en Santiago de Chile.
 lineup:
   - { name: Misael Parra, role: Vocals, role_es: Voz }
-  - { name: Cristian Román, role: Guitar, role_es: Guitarra }
+  - { name: Christian Román, role: Guitar, role_es: Guitarra }
   - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
   - { name: Eduardo Correa, role: Bass, role_es: Bajo }
   - { name: Christopher Aguilera, role: Drums, role_es: Batería }
