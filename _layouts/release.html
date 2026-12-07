@@ -44,6 +44,7 @@ layout: default
         <span data-lang="en">Released {{ months_en[month] }} {{ day }}, {{ year }}</span>
         <span data-lang="es">Lanzado el {{ day }} de {{ months_es[month] }} de {{ year }}</span>
         {% if r.remaster %} · <span data-lang="en">Remastered in {{ r.remaster }}</span><span data-lang="es">Remasterizado en {{ r.remaster }}</span>{% endif %}
+        {% if r.album %}{% assign album = site.releases | where: "url", r.album | first %}{% if album %} · <span data-i18n="from_album">{{ t.from_album }}</span> <a href="{{ album.url | relative_url }}">{{ album.title }}</a>{% endif %}{% endif %}
       </p>
       <div class="card-actions">
         {% for link in r.links %}{% if link[1] != "" %}
@@ -57,6 +58,12 @@ layout: default
 </section>
 
 <div class="container release-body">
+  {% if r.panorama %}
+  <section class="release-panorama" aria-label="{{ r.title }}">
+    {% for img in r.panorama %}<img src="{{ '/assets/img/' | append: img | relative_url }}" alt="" width="1080" height="1080" loading="lazy">{% endfor %}
+  </section>
+  {% endif %}
+
   {% assign spotify_kind = "" %}
   {% if r.links.spotify contains "/album/" %}{% assign spotify_kind = "album" %}{% elsif r.links.spotify contains "/track/" %}{% assign spotify_kind = "track" %}{% endif %}
   {% if spotify_kind != "" or r.tracks %}
@@ -73,7 +80,7 @@ layout: default
           {% for track in r.tracks %}
             <li>
               <span class="track-title">
-                {% if track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
+                {% if track.page %}<a href="{{ track.page | relative_url }}">{{ track.title }}</a>{% elsif track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
                 {% if track.explicit %}<span class="explicit" title="Explicit">E</span>{% endif %}
                 {% if track.physical_only %}<span class="tag tag-plain track-tag" data-i18n="physical_only">{{ t.physical_only }}</span>{% endif %}
               </span>
@@ -94,11 +101,50 @@ layout: default
   </section>
   {% endif %}
 
+  {% if r.videos %}
+  <section class="release-videos">
+    <h2 class="release-h2" data-i18n="videos">{{ t.videos }}</h2>
+    <div class="video-grid">
+      {% for v in r.videos %}
+        {% capture v_key %}video_{{ v.type | default: 'official' }}{% endcapture %}
+        <figure>
+          <iframe class="embed embed-video" src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title }} · {{ t[v_key] }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <figcaption><strong>{{ v.title }}</strong></figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {% assign story = content | strip %}
   {% if story != "" %}
   <section class="release-story">
     <h2 class="release-h2" data-i18n="story">{{ t.story }}</h2>
     <div class="prose">{{ content }}</div>
+  </section>
+  {% endif %}
+
+  {% assign songs = r.tracks | where_exp: "x", "x.about" %}
+  {% if songs.size > 0 %}
+  <section class="release-songs">
+    <h2 class="release-h2" data-i18n="songs">{{ t.songs }}</h2>
+    <ol class="song-notes">
+      {% for track in r.tracks %}{% if track.about %}
+        <li>
+          <h3>{% if track.page %}<a class="release-link" href="{{ track.page | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}</h3>
+          <p><span data-lang="en">{{ track.about }}</span><span data-lang="es">{{ track.about_es | default: track.about }}</span></p>
+        </li>
+      {% endif %}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if r.lineup %}
+  <section class="release-lineup">
+    <h2 class="release-h2" data-i18n="recording_lineup">{{ t.recording_lineup }}</h2>
+    <div class="members">
+      {% for m in r.lineup %}{% include member-card.html member=m %}{% endfor %}
+    </div>
   </section>
   {% endif %}
 

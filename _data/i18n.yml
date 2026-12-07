@@ -63,6 +63,10 @@ en:
   video_playthrough: Official playthrough
   video_live: Live video
   video_visual: Official visual effect video
+  videos: Videos
+  songs: The songs
+  recording_lineup: Recording line-up
+  from_album: "From the album"
 
 es:
   nav_band: Banda
@@ -109,3 +113,7 @@ es:
   video_playthrough: Playthrough oficial
   video_live: Video en vivo
   video_visual: Video visual oficial
+  videos: Videos
+  songs: Las canciones
+  recording_lineup: Formación en la grabación
+  from_album: "Del disco"
