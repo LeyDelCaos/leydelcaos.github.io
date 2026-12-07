@@ -24,7 +24,7 @@
     </div>
     {%- comment -%} Not on the contact page itself {%- endcomment -%}
     {% unless page.url == '/contact/' %}
-    <a class="btn" href="{{ '/contact/' | relative_url }}"><span data-lang="en">Contact us</span><span data-lang="es">Contáctanos</span></a>
+    <a class="btn" href="{{ '/contact/' | relative_url }}" data-i18n="nav_contact">{{ t.nav_contact }}</a>
     {% endunless %}
   </div>
 </footer>

@@ -24,7 +24,8 @@ en:
   nav_shows: Shows
   nav_gallery: Gallery
   nav_merch: Merch
-  nav_contact: Contact
+  nav_contact: Contact us
+  nav_legal: Legal
   nav_menu: Menu
   theme_light: "Theme: light"
   theme_dark: "Theme: dark"
@@ -76,7 +77,8 @@ es:
   nav_shows: Eventos
   nav_gallery: Galería
   nav_merch: Merch
-  nav_contact: Contacto
+  nav_contact: Contáctanos
+  nav_legal: Aviso legal
   nav_menu: Menú
   theme_light: "Tema: claro"
   theme_dark: "Tema: oscuro"
