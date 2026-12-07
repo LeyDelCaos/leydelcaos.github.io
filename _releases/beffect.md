@@ -64,9 +64,9 @@ credits:
 
 In August 2007 we went into Estudios Backstage to record "Gore Orgasmo" with Roberto Pérez. It was the first single with the band's own sound and identity, and it was only shared on MySpace and as a free download.
 
-That was the starting point. On July 30, 2008 we went back to Estudios Backstage and Roberto Pérez to record **Beffect**. The name is short for *Butterfly Effect*, after the famous metaphor from chaos theory. The EP took shape with "Apocalipsis776", "Death Blast" and "Revenge of Hate", plus "Gore Orgasmo". Between the songs we recorded interludes with audio from the original film version of *IT*.
+That was the starting point. We went back to Estudios Backstage and Roberto Pérez to record **Beffect**, which we released on July 30, 2008. The name is short for *Butterfly Effect*, after the famous metaphor from chaos theory. The EP took shape with "Apocalipsis776", "Death Blast" and "Revenge of Hate", plus "Gore Orgasmo". Between the songs we recorded interludes with audio from the original film version of *IT*.
 
-Back then, our youth and musical inexperience kept us from the final goal: physical copies, a proper release and live shows to present it.
+Back then, our youth and musical inexperience kept us from the final goal: physical copies, a launch and live shows to present it.
 
 Years later, with all that experience behind us, we decided to bring it back. In 2022 we refreshed its image, replacing the original 2008 cover with new art by Eduardo Correa, and Daniel Soto, musician and sound engineer, remastered the songs and greatly improved their sound. The special physical edition adds "Material Grotesco", a 2014 single, also remastered and only available in that format.
 
@@ -78,7 +78,7 @@ Beffect is on streaming platforms with the songs only, without the interludes.
 
 En agosto de 2007 entramos a Estudios Backstage a grabar «Gore Orgasmo» con Roberto Pérez. Fue el primer single con contenido y esencia propia de la banda, y solo se distribuyó por MySpace y como descarga gratuita.
 
-Ese fue el punto de partida. El 30 de julio de 2008 volvimos a Estudios Backstage con Roberto Pérez para grabar **Beffect**. El nombre es la abreviación de *Butterfly Effect*, inspirado en el famoso «efecto mariposa», una metáfora de la teoría del caos. El EP tomó forma con «Apocalipsis776», «Death Blast» y «Revenge of Hate», y se sumó «Gore Orgasmo». Entre cada canción grabamos interludios con audios de la versión antigua de la película *IT*.
+Ese fue el punto de partida. Volvimos a Estudios Backstage con Roberto Pérez para grabar **Beffect**, que publicamos el 30 de julio de 2008. El nombre es la abreviación de *Butterfly Effect*, inspirado en el famoso «efecto mariposa», una metáfora de la teoría del caos. El EP tomó forma con «Apocalipsis776», «Death Blast» y «Revenge of Hate», y se sumó «Gore Orgasmo». Entre cada canción grabamos interludios con audios de la versión antigua de la película *IT*.
 
 En esos años, nuestra juventud e inmadurez musical no nos dejaron llegar al objetivo final: sacar copias físicas, hacer un lanzamiento y presentarlo en vivo.
 
