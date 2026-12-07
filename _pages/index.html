@@ -32,6 +32,28 @@ permalink: /
   </div>
 </section>
 
+{%- comment -%} Years since the band started; updates itself every January {%- endcomment -%}
+{% assign this_year = 'now' | date: '%Y' | plus: 0 %}
+{% assign band_years = this_year | minus: site.copyright.since %}
+<section class="anniversary">
+  <div class="container anniversary-inner">
+    <div class="anniversary-number" aria-hidden="true">{{ band_years }}</div>
+    <div class="anniversary-text">
+      <p class="eyebrow">{{ site.copyright.since }} — {{ this_year }}</p>
+      <h2>
+        <span class="sr-only">{{ band_years }}</span>
+        <span class="anniversary-word"><span data-lang="en">Years</span><span data-lang="es">Años</span></span>
+        <span class="anniversary-sub"><span data-lang="en">sowing chaos</span><span data-lang="es">sembrando el caos</span></span>
+      </h2>
+      <p class="lead">
+        <span data-lang="en">Since {{ site.copyright.since }}, making noise in the extreme scene: from the first gigs and Beffect to everything still to come.</span>
+        <span data-lang="es">Desde {{ site.copyright.since }} haciendo ruido en la escena extrema: de las primeras tocatas y Beffect a todo lo que viene.</span>
+      </p>
+      <a class="btn btn-ghost" href="{{ '/band/' | relative_url }}"><span data-lang="en">Our story</span><span data-lang="es">Nuestra historia</span></a>
+    </div>
+  </div>
+</section>
+
 {% assign latest = site.data.releases | first %}
 {% if latest %}
 <section class="section">

@@ -158,6 +158,36 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .hero-home .hero-actions { justify-content: center; }
 
+/* ── Anniversary (home) ─────────────────────────────── */
+.anniversary {
+  position: relative; overflow: hidden; padding: 72px 0;
+  border-bottom: 1px solid var(--border);
+  background:
+    linear-gradient(90deg, var(--accent-soft), transparent 60%),
+    repeating-linear-gradient(-45deg, transparent 0 22px, color-mix(in srgb, var(--accent) 6%, transparent) 22px 23px),
+    var(--surface);
+}
+.anniversary-inner { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 48px; }
+.anniversary-number {
+  font-family: var(--display); font-size: clamp(9rem, 22vw, 16rem); line-height: .8;
+  color: transparent; -webkit-text-stroke: 3px var(--accent);
+  text-shadow: 0 0 60px var(--accent-soft);
+  letter-spacing: -.02em; user-select: none;
+}
+.anniversary-text { display: flex; flex-direction: column; align-items: flex-start; }
+.anniversary-text h2 { font-size: clamp(2.6rem, 7vw, 4.4rem); margin: 0 0 14px; line-height: .95; }
+/* "Años / Years" in the slogan's blackletter */
+.anniversary-word { display: block; font-family: "UnifrakturMaguntia", "Old English Text MT", serif; text-transform: none; letter-spacing: 0; font-size: 1.15em; line-height: 1; }
+.anniversary-sub { display: block; font-size: .5em; color: var(--accent); letter-spacing: .06em; margin-top: 6px; }
+.anniversary .lead { margin: 0 0 24px; }
+@media (max-width: 720px) {
+  .anniversary { padding: 56px 0; text-align: center; }
+  .anniversary-inner { grid-template-columns: 1fr; gap: 12px; }
+  .anniversary-text { align-items: center; }
+  .anniversary-text h2 { order: -1; }  /* "20 / AÑOS" reads together; the years go below */
+  .anniversary .lead { margin-inline: auto; }
+}
+
 /* ── Sections ───────────────────────────────────────── */
 .section { padding: 64px 0; }
 .section + .section { border-top: 1px solid var(--border); }
