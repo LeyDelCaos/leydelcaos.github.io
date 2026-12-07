@@ -18,7 +18,7 @@
 title: Posesión Infernal
 type: Single
 date: 2022-08-11
-description: Posesión Infernal (2022), a single by Ley del Caos and the first from the album Un Nuevo Origen.
+description: Posesión Infernal (2022), a single by Ley del Caos and the third from the album Un Nuevo Origen.
 album: /music/un-nuevo-origen/
 cover: releases/posesion-infernal.webp
 cover_small: releases/posesion-infernal-480.webp
@@ -42,7 +42,7 @@ credits:
 
 <div data-lang="en" markdown="1">
 
-Dark and demonic, **Posesión Infernal** is the first single from our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
+Dark and demonic, **Posesión Infernal** is the third single from our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
 
 It is the first song in our history written with the complete line-up, and the start of the writing of our album. Throughout the song the guitars and bass bring dark, shifting tones, with brutal and heavy riffs and melodies. The drums are the perfect match, with drastic rhythm changes and twists drawn from groove and the most extreme death metal, while guttural vocals and high screams set the atmosphere to tell its story.
 
@@ -54,7 +54,7 @@ We premiered it on YouTube in August 2022 as an official video made by Eduardo C
 
 <div data-lang="es" markdown="1">
 
-Oscuro y demoníaco, **Posesión Infernal** es el primer single de nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
+Oscuro y demoníaco, **Posesión Infernal** es el tercer single de nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
 
 Es la primera canción creada en nuestra historia con la formación completa, y el gran comienzo de la composición de nuestro disco. A lo largo de la canción, las guitarras y el bajo reflejan tonos oscuros y cambiantes, con riffs de melodías muy brutales y pesadas. La batería es el mejor complemento, con drásticos cambios de ritmo y giros compositivos que vienen del groove y del death metal más extremo, y las voces guturales y los screams agudos dan la ambientación necesaria para relatar su historia.
 

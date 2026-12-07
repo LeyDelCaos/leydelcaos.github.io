@@ -18,7 +18,7 @@
 title: Instintivo
 type: Single
 date: 2023-02-24
-description: Instintivo (2023), a single by Ley del Caos and the second from the album Un Nuevo Origen.
+description: Instintivo (2023), a single by Ley del Caos and the fourth from the album Un Nuevo Origen.
 album: /music/un-nuevo-origen/
 cover: releases/instintivo.webp
 cover_small: releases/instintivo-480.webp
@@ -48,7 +48,7 @@ credits:
 
 **Instintivo** carries a powerful message for everyone: don't follow the same steps as today's era of mankind, an era that has wiped out the flora and fauna of cities and countries through political decisions and technological inventions that destroyed much of our world. We just have to find another path and create a new era.
 
-It is the second single from our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}). The song was written around powerful riffs, with heavy and shifting rhythms and guitar solos full of feeling and passion. The bass hits hard together with the kick and snare in every melody, and the drums are the powerful, brutal base that marks every change through the song. Above it all, the strength of the guttural vocals carries the message of the song.
+It is the fourth single from our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}). The song was written around powerful riffs, with heavy and shifting rhythms and guitar solos full of feeling and passion. The bass hits hard together with the kick and snare in every melody, and the drums are the powerful, brutal base that marks every change through the song. Above it all, the strength of the guttural vocals carries the message of the song.
 
 The official video premiered on YouTube on Friday, February 24, 2023. It was filmed at Club Ámbar in Barrio Bellavista, directed by Eduardo Correa with camera by Eduardo Gonzales. The song was recorded and mastered at Audiocustom studios by Cristian Olivares, musician and producer.
 
@@ -58,7 +58,7 @@ The official video premiered on YouTube on Friday, February 24, 2023. It was fil
 
 **Instintivo** lleva un mensaje poderoso para todas las personas: no seguir los mismos pasos de la era actual del hombre, una era que ha acabado con la flora y la fauna de ciudades y países por decisiones políticas e invenciones tecnológicas que han destruido gran parte de nuestro mundo. Solo debemos buscar otro camino y crear una nueva era.
 
-Es el segundo single de nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}). La composición se basa en riffs potentes, con ritmos pesados y cambiantes y solos de guitarra con sentimiento y pasión. El bajo marca con fuerza el bombo y la caja en cada melodía, y la batería es la base potente y brutal que marca cada cambio a lo largo de la canción. Sobre todo eso destacan la fuerza y el poder de las voces guturales, que relatan el mensaje del tema.
+Es el cuarto single de nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}). La composición se basa en riffs potentes, con ritmos pesados y cambiantes y solos de guitarra con sentimiento y pasión. El bajo marca con fuerza el bombo y la caja en cada melodía, y la batería es la base potente y brutal que marca cada cambio a lo largo de la canción. Sobre todo eso destacan la fuerza y el poder de las voces guturales, que relatan el mensaje del tema.
 
 El video oficial se estrenó en YouTube el viernes 24 de febrero de 2023. Fue grabado en Club Ámbar, en Barrio Bellavista, con dirección de Eduardo Correa y cámara de Eduardo Gonzales. La canción fue grabada y masterizada en estudios Audiocustom por Cristian Olivares, músico y productor.
 
