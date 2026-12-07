@@ -304,6 +304,7 @@ a.card:hover { transform: translateY(-2px); }
 .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 
 /* Band page */
+.prose .band-next { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; color: var(--accent); margin-top: 28px; }
 .band-body { display: grid; gap: 56px; }
 .band-photo { margin: 0 auto; max-width: 460px; }
 .band-photo img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 24px 60px -30px var(--accent); }
