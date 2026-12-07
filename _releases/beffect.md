@@ -20,7 +20,7 @@ title: Beffect
 type: EP
 date: 2008-07-30
 remaster: 2022
-description: Beffect (2008), the first EP by Ley del Caos, remastered in 2022.
+description: Beffect (2008), an EP by Ley del Caos, remastered in 2022.
 cover: releases/beffect.webp
 cover_small: releases/beffect-480.webp
 image: og/beffect.jpg
