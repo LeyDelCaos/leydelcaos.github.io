@@ -57,15 +57,48 @@ description: "Official website of Ley del Caos, Chilean metal band since 2006: m
   </div>
 </section>
 
-{% assign latest = site.releases | sort: "date" | last %}
+{%- comment -%} Discography: the newest release featured, then the rest, newest first {%- endcomment -%}
+{% assign releases = site.releases | sort: "date" | reverse %}
+{% assign latest = releases | first %}
 {% if latest %}
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <h2><span data-lang="en">Latest release</span><span data-lang="es">Último lanzamiento</span></h2>
+      <h2><span data-lang="en">Discography</span><span data-lang="es">Discografía</span></h2>
       <a href="{{ '/music/' | relative_url }}"><span data-lang="en">All music →</span><span data-lang="es">Toda la música →</span></a>
     </div>
-    <div class="grid grid-wide">{% include release-card.html release=latest %}</div>
+
+    <article class="release-featured">
+      <a class="release-featured-cover" href="{{ latest.url | relative_url }}">
+        <img src="{{ '/assets/img/' | append: latest.cover | relative_url }}" alt="{{ latest.title }} cover" width="1000" height="1000" loading="lazy">
+      </a>
+      <div class="release-featured-body">
+        <span class="tag"><span data-lang="en">Latest release</span><span data-lang="es">Último lanzamiento</span></span>
+        <h3><a class="release-link" href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h3>
+        <p class="release-meta">{{ latest.type }} · {{ latest.date | date: "%Y" }}</p>
+        <div class="card-actions">
+          {% for link in latest.links %}{% if link[1] != "" %}
+            {% assign platform = link[0] %}{% assign url = link[1] %}
+            {% include platform-link.html platform=platform url=url %}
+          {% endif %}{% endfor %}
+        </div>
+        <a class="btn btn-sm btn-ghost release-more" href="{{ latest.url | relative_url }}"><span data-i18n="release_details">{{ t.release_details }}</span> →</a>
+      </div>
+    </article>
+
+    {% if releases.size > 1 %}
+    <p class="discography-label"><span data-lang="en">Earlier releases</span><span data-lang="es">Lanzamientos anteriores</span></p>
+    <div class="discography">
+      {% for r in releases offset: 1 limit: 6 %}
+        {% assign r_cover = r.cover_small | default: r.cover %}
+        <a class="disc-item" href="{{ r.url | relative_url }}">
+          <img src="{{ '/assets/img/' | append: r_cover | relative_url }}" alt="{{ r.title }} cover" width="480" height="480" loading="lazy">
+          <span class="disc-title">{{ r.title }}</span>
+          <span class="disc-meta">{{ r.type }} · {{ r.date | date: "%Y" }}</span>
+        </a>
+      {% endfor %}
+    </div>
+    {% endif %}
   </div>
 </section>
 {% endif %}
