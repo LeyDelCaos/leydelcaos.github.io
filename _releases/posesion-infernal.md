@@ -1,0 +1,65 @@
+---
+#
+# Copyright (C) 2006 - 2026 Ley del Caos
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+title: Posesión Infernal
+type: Single
+date: 2022-08-11
+description: Posesión Infernal (2022), a single by Ley del Caos and the first from the band's upcoming full-length.
+cover: releases/posesion-infernal.webp
+cover_small: releases/posesion-infernal-480.webp
+image: og/posesion-infernal.jpg
+links:
+  spotify: "https://open.spotify.com/album/7x98dI11LBLCcAyacLaqye"
+  youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_ni0ZRhaWV09FGu9WWo9eNT93GMXr9nJro"
+  youtube: "https://www.youtube.com/playlist?list=OLAK5uy_njd4fvgZNJS8zs2BglmSSWAdCrK4L-VZs"
+video: IM-RduRQ6Oc
+video_type: visual
+tracks:
+  - title: Posesión Infernal
+    spotify: "https://open.spotify.com/track/4RG2esLh0Zu3mQyPXOTg8H"
+credits:
+  - role: Recorded and mastered by
+    role_es: Grabación y masterización
+    name: Estudios Audiocustom · Cristian Olivares
+  - role: Visual effect video
+    role_es: Video visual
+    name: Eduardo Correa
+---
+
+<div data-lang="en" markdown="1">
+
+Dark and demonic, **Posesión Infernal** is the first single from our upcoming full-length.
+
+It is the first song in our history written with the complete line-up, and the start of the writing of our album. Throughout the song the guitars and bass bring dark, shifting tones, with brutal and heavy riffs and melodies. The drums are the perfect match, with drastic rhythm changes and twists drawn from groove and the most extreme death metal, while guttural vocals and high screams set the atmosphere to tell its story.
+
+The lyrics tell of demonic specters hunting people whose souls are good and free of sin, because their spirits are the closest to God: those with a strong faith in the church and in the God of the Bible. Dark energies cross the portal of hell so the specters can devour souls without end.
+
+We premiered it on YouTube in August 2022 as a visual effect video made by Eduardo Correa. The song was recorded and mastered at Audiocustom studios by Cristian Olivares, musician and producer.
+
+</div>
+
+<div data-lang="es" markdown="1">
+
+Oscuro y demoníaco, **Posesión Infernal** es el primer single de nuestro próximo LP.
+
+Es la primera canción creada en nuestra historia con la formación completa, y el gran comienzo de la composición de nuestro disco. A lo largo de la canción, las guitarras y el bajo reflejan tonos oscuros y cambiantes, con riffs de melodías muy brutales y pesadas. La batería es el mejor complemento, con drásticos cambios de ritmo y giros compositivos que vienen del groove y del death metal más extremo, y las voces guturales y los screams agudos dan la ambientación necesaria para relatar su historia.
+
+La letra relata la existencia de espectros demoníacos que buscan a personas de alma buena y pura de pecado, porque sus espíritus son los más cercanos a Dios: los que tienen una fe muy fuerte en la iglesia y en el Dios de la Biblia. Energías oscuras atraviesan el portal del averno para que los espectros devoren almas sin parar.
+
+En agosto de 2022 la estrenamos en YouTube en formato visual effect, creado por Eduardo Correa. La canción fue grabada y masterizada en estudios Audiocustom por Cristian Olivares, músico y productor.
+
+</div>
