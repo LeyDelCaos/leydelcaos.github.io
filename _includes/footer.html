@@ -22,5 +22,9 @@
       <p class="muted small">{% assign since = site.copyright.since | append: '' %}{% assign year = 'now' | date: '%Y' %}© {{ since }}{% if year != since %}–{{ year }}{% endif %} {{ site.copyright.name }}. <span data-i18n="footer_rights">{{ t.footer_rights }}</span></p>
       <p class="muted small"><span data-i18n="footer_made_by">{{ t.footer_made_by }}</span> <a href="{{ site.credits.url }}" target="_blank" rel="noopener">{{ site.credits.name }}</a> · <a href="{{ '/legal/' | relative_url }}" data-i18n="footer_legal">{{ t.footer_legal }}</a></p>
     </div>
+    {%- comment -%} Not on the contact page itself {%- endcomment -%}
+    {% unless page.url == '/contact/' %}
+    <a class="btn" href="{{ '/contact/' | relative_url }}"><span data-lang="en">Contact us</span><span data-lang="es">Contáctanos</span></a>
+    {% endunless %}
   </div>
 </footer>

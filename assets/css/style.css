@@ -539,7 +539,7 @@ a.card:hover { transform: translateY(-2px); }
 
 /* ── Footer ─────────────────────────────────────────── */
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 40px 0; }
-.footer-inner { display: flex; justify-content: space-between; align-items: start; gap: 24px; flex-wrap: wrap; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .footer-inner p { margin: 0 0 4px; }
 .footer-brand { font-family: var(--display); font-size: 1.6rem; text-transform: uppercase; letter-spacing: .04em; }
 .social-links { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0; }
