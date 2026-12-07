@@ -75,6 +75,7 @@ layout: default
               <span class="track-title">
                 {% if track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
                 {% if track.explicit %}<span class="explicit" title="Explicit">E</span>{% endif %}
+                {% if track.physical_only %}<span class="tag tag-plain track-tag" data-i18n="physical_only">{{ t.physical_only }}</span>{% endif %}
               </span>
               {% if track.length %}<span class="track-length">{{ track.length }}</span>{% endif %}
             </li>

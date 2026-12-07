@@ -53,6 +53,7 @@ en:
   story: The story
   credits: Credits
   artwork: Artwork
+  physical_only: Physical edition only
   back_to_music: All music
   release_details: More about this release
   copy_link: Copy link
@@ -93,6 +94,7 @@ es:
   story: La historia
   credits: Créditos
   artwork: Portadas
+  physical_only: Solo en formato físico
   back_to_music: Toda la música
   release_details: Más sobre este lanzamiento
   copy_link: Copiar enlace

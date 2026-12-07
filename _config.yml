@@ -52,7 +52,7 @@ include:
 #   cover: image under /assets/img/ (cover_small: smaller copy for the cards)
 #   remaster: year it was remastered (optional)
 #   links: spotify, youtube_music, youtube, bandcamp… (empty or missing links are hidden)
-#   tracks: list of { title, length "m:ss", explicit: true, spotify: track link } (optional)
+#   tracks: list of { title, length "m:ss", explicit: true, physical_only: true, spotify: track link } (optional)
 #   artwork: list of { image, caption, caption_es } shown under "Artwork" (optional)
 #   credits: list of { role, role_es, name } (optional)
 # The page body is the story, in English and Spanish (see _releases/beffect.md).
