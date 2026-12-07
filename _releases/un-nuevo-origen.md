@@ -87,7 +87,7 @@ credits:
 
 **Our powerful and brutal essence, the one that makes up Ley del Caos today.**
 
-After years of searching and creating extreme music, we found the right line-up to bring to life, and set down forever, an album that will change our lives. Eight songs that carry countless hours and years of rehearsals, years with gigs and without them, years of mistakes, arguments, failures and joys, and above all years of unity and perseverance. Today this line-up is our strongest pillar to keep going for a long time. We found a brutal sound that fits us, a new stage presence, a better version of each of us, new air and new influences: hence the title of our first full-length, **Un Nuevo Origen** (*A New Origin*).
+After years of searching and creating extreme music, we found the right line-up to bring to life, and set down forever, an album that changed our lives. Eight songs that carry countless hours and years of rehearsals, years with gigs and without them, years of mistakes, arguments, failures and joys, and above all years of unity and perseverance. That line-up was the pillar that got us here. We found a brutal sound that fits us, a new stage presence, a better version of each of us, new air and new influences: hence the title of our first full-length, **Un Nuevo Origen** (*A New Origin*).
 
 Musically, the bass brings dark and shifting tones, each guitar's riffs carry brutal and heavy melodies, and the drums are the perfect match, with drastic rhythm changes and twists drawn from groove and the most extreme death metal. Guttural vocals and high screams set the atmosphere to tell the story of each song.
 
@@ -101,7 +101,7 @@ Un Nuevo Origen was recorded by musician and producer Cristian Olivares at Audio
 
 **Nuestra potente y brutal esencia, la que hoy forma a Ley del Caos.**
 
-Después de varios años buscando y creando música extrema, encontramos la formación de personas correctas para dar vida y plasmar eternamente un disco que cambiará nuestras vidas. Ocho canciones que llevan muchas horas y años de ensayo, años con y sin eventos, años de errores, de discusiones, de fracasos y alegrías, y por sobre todo años de unión y perseverancia. Hoy esta formación es nuestro mejor pilar para seguir por mucho tiempo más. Encontramos un sonido brutal que nos acomoda, una nueva puesta en escena, una mejor reinvención de cada uno, otros aires y otras influencias: de ahí el título de nuestro primer LP, **Un Nuevo Origen**.
+Después de varios años buscando y creando música extrema, encontramos la formación de personas correctas para dar vida y plasmar eternamente un disco que cambió nuestras vidas. Ocho canciones que llevan muchas horas y años de ensayo, años con y sin eventos, años de errores, de discusiones, de fracasos y alegrías, y por sobre todo años de unión y perseverancia. Esa formación fue el pilar que nos trajo hasta aquí. Encontramos un sonido brutal que nos acomoda, una nueva puesta en escena, una mejor reinvención de cada uno, otros aires y otras influencias: de ahí el título de nuestro primer LP, **Un Nuevo Origen**.
 
 Musicalmente, el bajo refleja tonos oscuros y cambiantes, los riffs de cada guitarra llevan melodías brutales y pesadas, y la batería es el mejor complemento, con drásticos cambios de ritmo y giros compositivos que vienen del groove y del death metal más extremo. Las voces guturales y los screams agudos dan la ambientación necesaria para relatar la historia de cada canción.
 
