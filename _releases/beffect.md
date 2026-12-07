@@ -19,9 +19,56 @@
 title: Beffect
 type: EP
 date: 2008-07-30
-cover: ""
+remaster: 2022
+description: Beffect (2008), the first EP by Ley del Caos, remastered in 2022.
+cover: releases/beffect.webp
+cover_small: releases/beffect-480.webp
 links:
   spotify: "https://open.spotify.com/album/3CdsxJ0BN4HsH5eEbGZCUX"
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_kuxArioPbtg1fLOfLupfIDztX0GlmRZM4"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_kqmAK3xH0qPGwLAHnzuyA15NSS2M0RsGM"
+tracks:
+  - title: Apocalipsis776
+  - title: Death Blast
+  - title: Revenge of Hate
+    explicit: true
+  - title: Gore Orgasmo
+credits:
+  - role: Recorded by
+    role_es: Grabación
+    name: Roberto Pérez · Estudios Backstage
+  - role: Remastered by (2022)
+    role_es: Remasterización (2022)
+    name: Daniel Soto
+  - role: Cover art
+    role_es: Arte de portada
+    name: Eduardo Correa
 ---
+
+<div data-lang="en" markdown="1">
+
+In August 2007 we went into Estudios Backstage to record "Gore Orgasmo" with Roberto Pérez. It was the first single with the band's own sound and identity, and it was only shared on MySpace and as a free download.
+
+That was the starting point. On July 30, 2008 we went back to Estudios Backstage and Roberto Pérez to record **Beffect**. The name is short for *Butterfly Effect*, after the famous metaphor from chaos theory. The EP took shape with "Apocalipsis776", "Death Blast" and "Revenge of Hate", plus "Gore Orgasmo". Between the songs we recorded interludes with audio from the original film version of *IT*.
+
+Back then, our youth and musical inexperience kept us from the final goal: physical copies, a proper release and live shows to present it.
+
+Years later, with all that experience behind us, we decided to bring it back. In 2022 we refreshed its image with new cover art by Eduardo Correa, and Daniel Soto, musician and sound engineer, remastered the songs and greatly improved their sound. For the special physical edition we added "Material Grotesco", a 2014 single, also remastered.
+
+Beffect is on streaming platforms with the songs only, without the interludes.
+
+</div>
+
+<div data-lang="es" markdown="1">
+
+En agosto de 2007 entramos a Estudios Backstage a grabar «Gore Orgasmo» con Roberto Pérez. Fue el primer single con contenido y esencia propia de la banda, y solo se distribuyó por MySpace y como descarga gratuita.
+
+Ese fue el punto de partida. El 30 de julio de 2008 volvimos a Estudios Backstage con Roberto Pérez para grabar **Beffect**. El nombre es la abreviación de *Butterfly Effect*, inspirado en el famoso «efecto mariposa», una metáfora de la teoría del caos. El EP tomó forma con «Apocalipsis776», «Death Blast» y «Revenge of Hate», y se sumó «Gore Orgasmo». Entre cada canción grabamos interludios con audios de la versión antigua de la película *IT*.
+
+En esos años, nuestra juventud e inmadurez musical no nos dejaron llegar al objetivo final: sacar copias físicas, hacer un lanzamiento y presentarlo en vivo.
+
+Hoy, con la experiencia de todos estos años, quisimos revivirlo. En 2022 refrescamos su imagen con una nueva portada, arte de Eduardo Correa, y Daniel Soto, músico e ingeniero en sonido, remasterizó las canciones mejorando ampliamente su sonido. Para la edición física especial sumamos «Material Grotesco», single de 2014, también remasterizado.
+
+Beffect está en las plataformas de streaming solo con las canciones, sin los interludios.
+
+</div>
