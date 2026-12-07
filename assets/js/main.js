@@ -161,3 +161,15 @@ document.addEventListener('click', e => {
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
 })();
+
+// ── Contact: copy the email address ─────────────────────
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.copy-email');
+  if (!btn || !navigator.clipboard) return;
+  const label = btn.querySelector('[data-i18n]');
+  navigator.clipboard.writeText(btn.dataset.email).then(() => {
+    label.textContent = t('email_copied');
+    btn.classList.add('copied');
+    setTimeout(() => { label.textContent = t('copy_email'); btn.classList.remove('copied'); }, 1600);
+  }, () => {});
+});

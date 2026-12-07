@@ -67,6 +67,8 @@ en:
   songs: The songs
   recording_lineup: Recording line-up
   from_album: "From the album"
+  copy_email: Copy email
+  email_copied: Email copied!
 
 es:
   nav_band: Banda
@@ -117,3 +119,5 @@ es:
   songs: Las canciones
   recording_lineup: Formación en la grabación
   from_album: "Del disco"
+  copy_email: Copiar correo
+  email_copied: ¡Correo copiado!

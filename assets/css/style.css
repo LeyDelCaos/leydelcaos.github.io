@@ -510,9 +510,22 @@ a.card:hover { transform: translateY(-2px); }
 .merch .price { font-family: var(--display); font-size: 1.4rem; color: var(--accent); }
 
 /* Contact */
-.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-.contact-list li { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 16px 20px; }
-.contact-list strong { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.contact-body { display: grid; gap: 48px; }
+.contact-card {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px;
+  padding: 24px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius);
+}
+.contact-icon { width: 40px; height: 40px; color: var(--accent); }
+.contact-main p { margin: 0; }
+.contact-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.contact-email { display: inline-block; margin: 2px 0 4px; font-family: var(--display); font-size: clamp(1.3rem, 4vw, 1.8rem); letter-spacing: .02em; color: var(--text); word-break: break-all; }
+.contact-email:hover { color: var(--accent); }
+.contact-actions { display: flex; flex-direction: column; gap: 8px; }
+.copy-email.copied { border-color: var(--ok); color: var(--ok); }
+@media (max-width: 640px) {
+  .contact-card { grid-template-columns: 1fr; text-align: left; }
+  .contact-actions { flex-direction: row; flex-wrap: wrap; }
+}
 
 /* Empty state (no data yet) */
 .empty { padding: 48px 24px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }

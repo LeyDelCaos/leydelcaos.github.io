@@ -22,28 +22,40 @@ description: "Booking, press and contact for Ley del Caos."
 {%- endcomment -%}
 {% assign t = site.data.i18n.en %}
 <section class="hero page-hero">
-  <div class="container">
+  <div class="container narrow">
     <p class="eyebrow">{{ site.title }}</p>
-    <h1 data-i18n="nav_contact">{{ t.nav_contact }}</h1>
-    <p class="lead">
-      <span data-lang="en">Booking, press or just to say hi.</span>
-      <span data-lang="es">Booking, prensa o solo para saludar.</span>
-    </p>
+    <h1><span data-lang="en">Contact us</span><span data-lang="es">Contáctanos</span></h1>
   </div>
 </section>
 
-<section class="container narrow">
-  <ul class="contact-list">
-    {% if site.contact.email != "" %}
-    <li><strong>Email</strong><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
-    {% endif %}
-    {% if site.contact.booking != "" %}
-    <li><strong>Booking</strong><a href="mailto:{{ site.contact.booking }}">{{ site.contact.booking }}</a></li>
-    {% endif %}
-    {% if site.contact.email == "" and site.contact.booking == "" %}
-    <li class="muted" data-i18n="coming_soon">{{ t.coming_soon }}</li>
-    {% endif %}
-  </ul>
-  <div class="section-head" style="margin-top: 48px"><h2><span data-lang="en">Follow us</span><span data-lang="es">Síguenos</span></h2></div>
-  {% include social-links.html %}
-</section>
+<div class="container narrow contact-body">
+  {% if site.contact.email != "" %}
+  <section class="contact-card">
+    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <div class="contact-main">
+      <p class="contact-label">Email</p>
+      <a class="contact-email" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+      <p class="muted small"><span data-lang="en">Booking, events, press and collaborations.</span><span data-lang="es">Booking, eventos, prensa y colaboraciones.</span></p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-sm" href="mailto:{{ site.contact.email }}"><span data-lang="en">Write to us</span><span data-lang="es">Escríbenos</span></a>
+      <button class="btn btn-sm btn-ghost copy-email" type="button" data-email="{{ site.contact.email }}"><span data-i18n="copy_email">{{ t.copy_email }}</span></button>
+    </div>
+  </section>
+  {% endif %}
+
+  <section>
+    <div class="section-head"><h2><span data-lang="en">Follow us</span><span data-lang="es">Síguenos</span></h2></div>
+    {% include social-links.html links=site.social %}
+  </section>
+
+  <section>
+    <div class="section-head"><h2><span data-lang="en">Listen on</span><span data-lang="es">Escúchanos en</span></h2></div>
+    {% include social-links.html links=site.streaming %}
+  </section>
+
+  <section>
+    <div class="section-head"><h2><span data-lang="en">Watch us on</span><span data-lang="es">Venos en</span></h2></div>
+    {% include social-links.html links=site.video %}
+  </section>
+</div>

@@ -31,17 +31,19 @@ lang: en
 
 # ── Links ────────────────────────────────────────────
 # Leave a link empty ("") to hide it everywhere on the site
+# social: "Follow us" · streaming: "Listen on" · video: "Watch us on"
 social:
   - { name: Instagram, url: "https://www.instagram.com/leydelcaosmetal" }
   - { name: Facebook, url: "https://www.facebook.com/share/19wKpuECUV/" }
   - { name: TikTok, url: "https://www.tiktok.com/@leydelcaosmetal" }
   - { name: X, url: "https://x.com/LeydelCaosmetal" }
-  - { name: YouTube, url: "https://youtube.com/@leydelcaosmetal" }
-  - { name: YouTube Music, url: "https://music.youtube.com/@leydelcaosmetal" }
+streaming:
   - { name: Spotify, url: "https://open.spotify.com/artist/5algZd7iPvV5tMiRJqfQiX" }
+  - { name: YouTube Music, url: "https://music.youtube.com/@leydelcaosmetal" }
+video:
+  - { name: YouTube, url: "https://youtube.com/@leydelcaosmetal" }
 contact:
-  email: ""
-  booking: ""
+  email: "leydelcaos7@gmail.com"
 
 # Site pages live in _pages/ (each one sets its own permalink)
 include:
