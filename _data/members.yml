@@ -15,23 +15,27 @@
 # limitations under the License.
 #
 
-# Band members, in the order they appear on /band/.
-# photo: path under /assets/img/ (leave empty to show a placeholder)
+# Current line-up, in the order they appear on /band/.
+# photo: path under /assets/img/ (optional; without it the card shows name and role only)
 # role_es: Spanish role (optional; falls back to role)
 
-- name: Member One
+- name: Misael Parra
   role: Vocals
   role_es: Voz
   photo: ""
-- name: Member Two
+- name: Christian Román
   role: Guitar
   role_es: Guitarra
   photo: ""
-- name: Member Three
+- name: Daniel Soto
+  role: Guitar
+  role_es: Guitarra
+  photo: ""
+- name: Eduardo Correa
   role: Bass
   role_es: Bajo
   photo: ""
-- name: Member Four
+- name: Nikolas Guzmán
   role: Drums
   role_es: Batería
   photo: ""

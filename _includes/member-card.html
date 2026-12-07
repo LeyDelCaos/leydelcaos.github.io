@@ -16,14 +16,12 @@
 {%- endcomment -%}
 {%- comment -%} Usage: {% include member-card.html member=m %} {%- endcomment -%}
 {% assign m = include.member %}
-<article class="card member">
-  {% if m.photo != "" %}
+<article class="card member{% unless m.photo and m.photo != "" %} member-plain{% endunless %}">
+  {% if m.photo and m.photo != "" %}
     <img class="card-media" src="{{ '/assets/img/' | append: m.photo | relative_url }}" alt="{{ m.name }}" loading="lazy">
-  {% else %}
-    <div class="placeholder" aria-hidden="true">{{ m.name | slice: 0 }}</div>
   {% endif %}
   <div class="card-body">
-    <h3>{{ m.name }}</h3>
     <p class="role"><span data-lang="en">{{ m.role }}</span><span data-lang="es">{{ m.role_es | default: m.role }}</span></p>
+    <h3>{{ m.name }}</h3>
   </div>
 </article>

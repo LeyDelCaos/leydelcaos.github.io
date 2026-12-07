@@ -298,7 +298,15 @@ a.card:hover { transform: translateY(-2px); }
 .card-actions { margin-top: auto; padding-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* Members */
-.member .role { color: var(--accent); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; }
+.member .role { margin: 0; color: var(--accent); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }
+.member .card-body h3 { font-size: 1.6rem; }
+.member-plain { border-left: 4px solid var(--accent); }
+.members { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+
+/* Band page */
+.band-body { display: grid; gap: 56px; }
+.band-photo { margin: 0 auto; max-width: 460px; }
+.band-photo img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 24px 60px -30px var(--accent); }
 
 /* Releases */
 .release .meta { color: var(--muted); font-size: .85rem; }
