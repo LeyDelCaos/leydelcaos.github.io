@@ -232,6 +232,8 @@ a.card:hover { transform: translateY(-2px); }
   padding: 20px 4px; border-bottom: 1px solid var(--border);
 }
 .show-date { font-family: var(--display); text-transform: uppercase; text-align: center; line-height: 1; }
+.show-date .weekday { display: block; margin-bottom: 6px; font-family: var(--body); font-size: .68rem; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
+.show-date .wd-short { display: none; }
 .show-date .day { display: block; font-size: 2.6rem; color: var(--accent); }
 .show-date .month { display: block; font-size: 1rem; letter-spacing: .1em; }
 .show-info h3 { font-size: 1.4rem; margin: 0 0 4px; }
@@ -297,6 +299,8 @@ a.card:hover { transform: translateY(-2px); }
 @media (max-width: 600px) {
   .show { grid-template-columns: 64px 1fr; gap: 16px; }
   .show-date .day { font-size: 2rem; }
+  .show-date .wd-long { display: none; }
+  .show-date .wd-short { display: inline; }
   .show.has-flyer { grid-template-columns: 64px 1fr 56px; }
   .show.has-flyer .show-flyer { grid-column: 3; grid-row: 1; width: 56px; }
   .show.has-flyer .show-info { grid-column: 2; grid-row: 1; }

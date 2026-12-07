@@ -23,11 +23,18 @@
 {% assign month = s.date | date: "%m" | plus: 0 | minus: 1 %}
 {% assign months_en = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
 {% assign months_es = "Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic" | split: "," %}
+{% assign weekday = s.date | date: "%w" | plus: 0 %}
+{% assign days_en = "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday" | split: "," %}
+{% assign days_es = "Domingo,Lunes,Martes,Miércoles,Jueves,Viernes,Sábado" | split: "," %}
 {% assign has_flyer = false %}{% if s.flyer and s.flyer != "" %}{% assign has_flyer = true %}{% endif %}
 {% assign has_details = false %}{% if has_flyer or s.about or s.lineup %}{% assign has_details = true %}{% endif %}
 {% capture details_id %}show-{{ s.date | date: '%Y%m%d' }}-{{ s.name | default: s.venue | slugify }}{% endcapture %}
 <li class="show{% if has_flyer %} has-flyer{% endif %}" data-date="{{ s.date | date: '%Y-%m-%d' }}">
   <div class="show-date">
+    <span class="weekday">
+      <span data-lang="en"><span class="wd-long">{{ days_en[weekday] }}</span><span class="wd-short">{{ days_en[weekday] | slice: 0, 3 }}</span></span>
+      <span data-lang="es"><span class="wd-long">{{ days_es[weekday] }}</span><span class="wd-short">{{ days_es[weekday] | slice: 0, 3 }}</span></span>
+    </span>
     <span class="day">{{ s.date | date: "%d" }}</span>
     <span class="month"><span data-lang="en">{{ months_en[month] }}</span><span data-lang="es">{{ months_es[month] }}</span> {{ s.date | date: "%Y" }}</span>
   </div>
