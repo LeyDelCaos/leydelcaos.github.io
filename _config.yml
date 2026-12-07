@@ -37,9 +37,13 @@ social:
   - { name: Facebook, url: "https://www.facebook.com/share/19wKpuECUV/" }
   - { name: TikTok, url: "https://www.tiktok.com/@leydelcaosmetal" }
   - { name: X, url: "https://x.com/LeydelCaosmetal" }
+  - { name: Threads, url: "https://www.threads.com/@leydelcaosmetal" }
 streaming:
   - { name: Spotify, url: "https://open.spotify.com/artist/5algZd7iPvV5tMiRJqfQiX" }
   - { name: YouTube Music, url: "https://music.youtube.com/@leydelcaosmetal" }
+  - { name: Apple Music, url: "https://music.apple.com/cl/artist/ley-del-caos/1504697258" }
+  - { name: Amazon Music, url: "https://music.amazon.com/artists/B0868WXRKW/ley-del-caos" }
+  - { name: Deezer, url: "https://www.deezer.com/artist/89128942" }
 video:
   - { name: YouTube, url: "https://youtube.com/@leydelcaosmetal" }
 # Email shown on the contact page and in Legal
