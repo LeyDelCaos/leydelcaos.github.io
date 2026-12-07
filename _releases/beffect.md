@@ -33,6 +33,13 @@ tracks:
   - title: Revenge of Hate
     explicit: true
   - title: Gore Orgasmo
+artwork:
+  - image: releases/beffect.webp
+    caption: Remaster cover (2022)
+    caption_es: Portada del remaster (2022)
+  - image: releases/beffect-2008.webp
+    caption: Original cover (2008)
+    caption_es: Portada original (2008)
 credits:
   - role: Recorded by
     role_es: Grabación
@@ -40,8 +47,8 @@ credits:
   - role: Remastered by (2022)
     role_es: Remasterización (2022)
     name: Daniel Soto
-  - role: Cover art
-    role_es: Arte de portada
+  - role: Cover art (2022)
+    role_es: Arte de portada (2022)
     name: Eduardo Correa
 ---
 
@@ -53,7 +60,7 @@ That was the starting point. On July 30, 2008 we went back to Estudios Backstage
 
 Back then, our youth and musical inexperience kept us from the final goal: physical copies, a proper release and live shows to present it.
 
-Years later, with all that experience behind us, we decided to bring it back. In 2022 we refreshed its image with new cover art by Eduardo Correa, and Daniel Soto, musician and sound engineer, remastered the songs and greatly improved their sound. For the special physical edition we added "Material Grotesco", a 2014 single, also remastered.
+Years later, with all that experience behind us, we decided to bring it back. In 2022 we refreshed its image, replacing the original 2008 cover with new art by Eduardo Correa, and Daniel Soto, musician and sound engineer, remastered the songs and greatly improved their sound. For the special physical edition we added "Material Grotesco", a 2014 single, also remastered.
 
 Beffect is on streaming platforms with the songs only, without the interludes.
 
@@ -67,7 +74,7 @@ Ese fue el punto de partida. El 30 de julio de 2008 volvimos a Estudios Backstag
 
 En esos años, nuestra juventud e inmadurez musical no nos dejaron llegar al objetivo final: sacar copias físicas, hacer un lanzamiento y presentarlo en vivo.
 
-Hoy, con la experiencia de todos estos años, quisimos revivirlo. En 2022 refrescamos su imagen con una nueva portada, arte de Eduardo Correa, y Daniel Soto, músico e ingeniero en sonido, remasterizó las canciones mejorando ampliamente su sonido. Para la edición física especial sumamos «Material Grotesco», single de 2014, también remasterizado.
+Hoy, con la experiencia de todos estos años, quisimos revivirlo. En 2022 refrescamos su imagen y reemplazamos la portada original de 2008 por un arte nuevo de Eduardo Correa, y Daniel Soto, músico e ingeniero en sonido, remasterizó las canciones mejorando ampliamente su sonido. Para la edición física especial sumamos «Material Grotesco», single de 2014, también remasterizado.
 
 Beffect está en las plataformas de streaming solo con las canciones, sin los interludios.
 
