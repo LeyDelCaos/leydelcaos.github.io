@@ -58,7 +58,11 @@ en:
   release_details: More about this release
   copy_link: Copy link
   link_copied: Link copied!
-  official_video: Official video
+  video_official: Official video
+  video_lyric: Official lyric video
+  video_playthrough: Official playthrough
+  video_live: Live video
+  video_visual: Official visual effect video
 
 es:
   nav_band: Banda
@@ -100,4 +104,8 @@ es:
   release_details: Más sobre este lanzamiento
   copy_link: Copiar enlace
   link_copied: ¡Enlace copiado!
-  official_video: Video oficial
+  video_official: Video oficial
+  video_lyric: Lyric video oficial
+  video_playthrough: Playthrough oficial
+  video_live: Video en vivo
+  video_visual: Video visual oficial

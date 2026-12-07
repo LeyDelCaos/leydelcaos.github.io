@@ -88,8 +88,9 @@ layout: default
 
   {% if r.video %}
   <section class="release-video">
-    <h2 class="release-h2" data-i18n="official_video">{{ t.official_video }}</h2>
-    <iframe class="embed embed-video" src="https://www.youtube-nocookie.com/embed/{{ r.video }}" title="{{ r.title }} · {{ t.official_video }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    {% capture video_key %}video_{{ r.video_type | default: 'official' }}{% endcapture %}
+    <h2 class="release-h2" data-i18n="{{ video_key }}">{{ t[video_key] }}</h2>
+    <iframe class="embed embed-video" src="https://www.youtube-nocookie.com/embed/{{ r.video }}" title="{{ r.title }} · {{ t[video_key] }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
   </section>
   {% endif %}
 

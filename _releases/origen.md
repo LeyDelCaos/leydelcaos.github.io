@@ -28,6 +28,7 @@ links:
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_m_XIras_CZ1k_772EJKy-UEcSfQCUxfpQ"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_kjOn3c8CuVAIqwEor5NG03lNzF6ATmGEc"
 video: Oaz9bmAwlIo
+video_type: playthrough
 tracks:
   - title: Origen
     spotify: "https://open.spotify.com/track/6FDIziEkw7zYNsRertO5Ek"
