@@ -18,7 +18,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <p class="footer-brand">{{ site.title }}</p>
+      <img class="footer-logo" src="{{ '/assets/img/logo-original.webp' | relative_url }}" alt="{{ site.title }}" width="1000" height="390" loading="lazy">
       <p class="muted small">{% assign since = site.copyright.since | append: '' %}{% assign year = 'now' | date: '%Y' %}© {{ since }}{% if year != since %}–{{ year }}{% endif %} {{ site.copyright.name }}. <span data-i18n="footer_rights">{{ t.footer_rights }}</span></p>
       <p class="muted small"><span data-i18n="footer_made_by">{{ t.footer_made_by }}</span> <a href="{{ site.credits.url }}" target="_blank" rel="noopener">{{ site.credits.name }}</a> · <a href="{{ '/legal/' | relative_url }}" data-i18n="footer_legal">{{ t.footer_legal }}</a></p>
     </div>
