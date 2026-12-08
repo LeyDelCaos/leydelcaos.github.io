@@ -148,6 +148,19 @@ document.addEventListener('click', e => {
   window.addEventListener('hashchange', openFromHash);
 })();
 
+// ── Gallery videos: swap the thumbnail for the player on click
+document.querySelectorAll('[data-youtube]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.className = 'embed embed-video';
+    frame.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.youtube}?autoplay=1`;
+    frame.title = btn.getAttribute('aria-label').replace(/^▶ /, '');
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    frame.allowFullscreen = true;
+    btn.replaceWith(frame);
+  });
+});
+
 // ── Copy link buttons (shows and release pages) ─────────
 document.addEventListener('click', e => {
   const btn = e.target.closest('.copy-link');

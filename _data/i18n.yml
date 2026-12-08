@@ -64,6 +64,14 @@ en:
   video_live: Live video
   video_visual: Official visual effect video
   video_studio: Studio report
+  video_audio: Official audio
+  video_teaser: Teaser
+  video_release: See release
+  photos: Photos
+  videos_music: Music videos
+  videos_live: Live
+  videos_studio: In the studio
+  videos_teasers: Teasers
   videos: Videos
   songs: The songs
   recording_lineup: Recording line-up
@@ -117,6 +125,14 @@ es:
   video_live: Video en vivo
   video_visual: Video visual oficial
   video_studio: En el estudio
+  video_audio: Audio oficial
+  video_teaser: Teaser
+  video_release: Ver lanzamiento
+  photos: Fotos
+  videos_music: Videos musicales
+  videos_live: En vivo
+  videos_studio: En el estudio
+  videos_teasers: Teasers
   videos: Videos
   songs: Las canciones
   recording_lineup: Formación en la grabación

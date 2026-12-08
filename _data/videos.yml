@@ -1,0 +1,46 @@
+#
+# Copyright (C) 2006 - 2026 Ley del Caos
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Videos from the band's YouTube channel, shown in the gallery by group, newest first.
+#   id: YouTube video ID · title / title_es: caption (title_es is optional)
+#   type: official, lyric, playthrough, visual, audio, live, studio or teaser (sets the label)
+#   year: when it was published, or when the show took place for live videos
+#   release: slug of the release page it belongs to, e.g. origen (optional, adds a link)
+music:
+  - { id: cCm7oaCr158, title: Psicosis, type: lyric, year: 2024, release: un-nuevo-origen }
+  - { id: cJTcDLG7SxY, title: Instintivo, type: official, year: 2023, release: instintivo }
+  - { id: IM-RduRQ6Oc, title: Posesión Infernal, type: official, year: 2022, release: posesion-infernal }
+  - { id: svN_PVg2WaA, title: Posesión Infernal, type: visual, year: 2022, release: posesion-infernal }
+  - { id: hDaSYXmFdC0, title: Tierra Bendita, type: lyric, year: 2021, release: tierra-bendita }
+  - { id: yQ_sHVXskRs, title: Origen, type: audio, year: 2021, release: origen }
+  - { id: Oaz9bmAwlIo, title: Origen, type: playthrough, year: 2021, release: origen }
+  - { id: t_KcCoGcRLY, title: Material Grotesco, type: official, year: 2015, release: material-grotesco }
+  - { id: rAjGm2a-sEM, title: Material Grotesco, type: audio, year: 2014, release: material-grotesco }
+live:
+  - { id: xbTq2fg6u7M, title: "Material Grotesco · Un Nuevo Origen launch, ft. Karol Araya and Nikolas Guzmán", title_es: "Material Grotesco · Lanzamiento de Un Nuevo Origen, ft. Karol Araya y Nikolas Guzmán", type: live, year: 2023, release: material-grotesco }
+  - { id: shXnkGulYMk, title: "Toque de Queda · Un Nuevo Origen launch, ft. Juan Vejar", title_es: "Toque de Queda · Lanzamiento de Un Nuevo Origen, ft. Juan Vejar", type: live, year: 2023, release: un-nuevo-origen }
+  - { id: WLp7RqpgGOQ, title: "Toque de Queda · BTFU Show Road to X", type: live, year: 2023, release: un-nuevo-origen }
+  - { id: d_rQliNafDg, title: "Posesión Infernal · Back The Fuck Up 7", type: live, year: 2016, release: posesion-infernal }
+studio:
+  - { id: LYV_cPNadGA, title: "Recording Un Nuevo Origen · Final chapter: vocals, bass and guitars", title_es: "Grabación de Un Nuevo Origen · Capítulo final: voces, bajos y guitarras", type: studio, year: 2023, release: un-nuevo-origen }
+  - { id: SM-rfn7m2r8, title: "Recording Un Nuevo Origen · Chapter 1: drums", title_es: "Grabación de Un Nuevo Origen · Capítulo 1: batería", type: studio, year: 2022, release: un-nuevo-origen }
+  - { id: pX3s45h0NOI, title: "Bass recording preview", title_es: "Adelanto de la grabación de bajos", type: studio, year: 2022, release: un-nuevo-origen }
+  - { id: wW8NFZek_xQ, title: "Drums recording preview", title_es: "Adelanto de la grabación de batería", type: studio, year: 2022, release: un-nuevo-origen }
+  - { id: q68X-0rCIw4, title: "Guitars recording preview", title_es: "Adelanto de la grabación de guitarras", type: studio, year: 2022, release: un-nuevo-origen }
+teasers:
+  - { id: naAo9MsiwAk, title: Posesión Infernal, type: teaser, year: 2022, release: posesion-infernal }
+  - { id: ibFUl6EiGMM, title: Tierra Bendita, type: teaser, year: 2021, release: tierra-bendita }
+  - { id: Kkhx8sf7NUs, title: Origen, type: teaser, year: 2021, release: origen }

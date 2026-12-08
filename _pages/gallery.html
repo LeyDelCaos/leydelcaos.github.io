@@ -26,13 +26,14 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
     <p class="eyebrow">{{ site.title }}</p>
     <h1 data-i18n="nav_gallery">{{ t.nav_gallery }}</h1>
     <p class="lead">
-      <span data-lang="en">Photos from our story: line-ups, live shows and behind the scenes.</span>
-      <span data-lang="es">Fotos de nuestra historia: formaciones, eventos y detrás de escena.</span>
+      <span data-lang="en">Photos and videos from our story: line-ups, live shows and behind the scenes.</span>
+      <span data-lang="es">Fotos y videos de nuestra historia: formaciones, eventos y detrás de escena.</span>
     </p>
   </div>
 </section>
 
-<section class="container">
+<section class="section container">
+  <div class="section-head"><h2 data-i18n="photos">{{ t.photos }}</h2></div>
   {% if site.data.gallery.size > 0 %}
     <div class="gallery">
       {% for p in site.data.gallery %}
@@ -51,3 +52,31 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
     <p class="empty" data-i18n="coming_soon">{{ t.coming_soon }}</p>
   {% endif %}
 </section>
+
+{%- comment -%} Videos: a thumbnail that turns into the player on click, so YouTube only loads when wanted {%- endcomment -%}
+{% assign groups = "music,live,studio,teasers" | split: "," %}
+{% for group in groups %}
+  {% assign videos = site.data.videos[group] %}
+  {% if videos.size > 0 %}
+  <section class="section container">
+    {% capture group_key %}videos_{{ group }}{% endcapture %}
+    <div class="section-head"><h2 data-i18n="{{ group_key }}">{{ t[group_key] }}</h2></div>
+    <div class="video-gallery">
+      {% for v in videos %}
+        {% capture v_key %}video_{{ v.type | default: 'official' }}{% endcapture %}
+        <figure>
+          <button class="video-thumb" type="button" data-youtube="{{ v.id }}" aria-label="▶ {{ v.title }} · {{ t[v_key] }}">
+            <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <figcaption>
+            <strong{% if v.title_es %} data-es="{{ v.title_es | escape }}"{% endif %}>{{ v.title }}</strong>
+            <span class="video-meta"><span data-i18n="{{ v_key }}">{{ t[v_key] }}</span>{% if v.year %} · {{ v.year }}{% endif %}
+            {%- if v.release %} · <a href="{{ '/music/' | append: v.release | append: '/' | relative_url }}" data-i18n="video_release">{{ t.video_release }}</a>{% endif %}</span>
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}
