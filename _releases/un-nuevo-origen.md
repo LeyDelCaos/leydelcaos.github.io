@@ -93,7 +93,7 @@ Musically, the bass brings dark and shifting tones, each guitar's riffs carry br
 
 The artwork is by Eduardo Correa, designer and our bassist, who captured the album's main idea: an earth titan wiping out the cancer that destroys it day by day, humanity and everything our kind has created, to begin a new origin for the planet.
 
-Un Nuevo Origen was recorded by musician and producer Cristian Olivares at Audiocustom studios, between November 2021 and June 2022, in Santiago, Chile.
+Un Nuevo Origen was recorded by musician and producer Cristian Olivares at Audiocustom studios, between November 2021 and June 2022, in Santiago, Chile. It came out in March 2023 and is available on every streaming platform worldwide.
 
 </div>
 
@@ -107,6 +107,6 @@ Musicalmente, el bajo refleja tonos oscuros y cambiantes, los riffs de cada guit
 
 El arte es de Eduardo Correa, diseñador y nuestro bajista, que plasmó la idea principal del disco: un titán de la tierra que arrasa con el cáncer que lo destruye día a día, la humanidad y todo lo que ha creado nuestra raza, para así comenzar un nuevo origen del planeta.
 
-Un Nuevo Origen fue grabado por el músico y productor Cristian Olivares en estudios Audiocustom, entre noviembre de 2021 y junio de 2022, en Santiago de Chile.
+Un Nuevo Origen fue grabado por el músico y productor Cristian Olivares en estudios Audiocustom, entre noviembre de 2021 y junio de 2022, en Santiago de Chile. Salió en marzo de 2023 y está disponible en todas las plataformas de streaming a nivel mundial.
 
 </div>

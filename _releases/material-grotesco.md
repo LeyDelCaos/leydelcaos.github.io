@@ -31,6 +31,12 @@ video: t_KcCoGcRLY
 tracks:
   - title: Material Grotesco
     spotify: "https://open.spotify.com/track/7t7iaFOofqvn4dqyRCvjyk"
+lineup:
+  - { name: Misael Parra, role: Vocals, role_es: Voz }
+  - { name: Christian Román, role: Guitar, role_es: Guitarra }
+  - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
+  - { name: Diego Castillo, role: Bass, role_es: Bajo }
+  - { name: Nikolas Guzmán, role: Drums, role_es: Batería }
 credits:
   - role: Original recordings
     role_es: Grabaciones originales
@@ -42,3 +48,13 @@ credits:
     role_es: Arte de portada
     name: Diego Castillo
 ---
+<div data-lang="en" markdown="1">
+In 2014 we presented **Material Grotesco**, a song that marked an evolution in our sound and a new direction toward more extreme and heavier music. By then we were already preparing our first full-length album.
+
+Pablo Herrera Navarro made the original recordings, the band edited and produced it at Estudio Naturalaudio, and the cover art is by Diego Castillo, our bassist at the time. In 2022 it was remastered and added to the special physical edition of [Beffect]({{ '/music/beffect/' | relative_url }}).
+</div>
+<div data-lang="es" markdown="1">
+En 2014 presentamos **Material Grotesco**, una composición que marcó una evolución en nuestro sonido y una nueva dirección hacia una música más extrema y pesada. Por esos años ya estábamos preparando nuestro primer disco de larga duración.
+
+Pablo Herrera Navarro hizo las grabaciones originales, la banda lo editó y produjo en Estudio Naturalaudio, y el arte de portada es de Diego Castillo, nuestro bajista de esa época. En 2022 fue remasterizado y sumado a la edición física especial de [Beffect]({{ '/music/beffect/' | relative_url }}).
+</div>
