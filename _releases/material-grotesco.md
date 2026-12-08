@@ -28,6 +28,8 @@ links:
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_mzMNPRhlf2wh9L_Vns7kJ_t-WL0cnFR04"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_lt844eNHPxzCfdWCXlQQa7O7jwpgWQJFY"
 video: t_KcCoGcRLY
+videos:
+  - { id: xbTq2fg6u7M, title: "Live at the Un Nuevo Origen launch (2023), ft. Karol Araya and Nikolas Guzmán", title_es: "En vivo en el lanzamiento de Un Nuevo Origen (2023), ft. Karol Araya y Nikolas Guzmán", type: live }
 tracks:
   - title: Material Grotesco
     spotify: "https://open.spotify.com/track/7t7iaFOofqvn4dqyRCvjyk"
@@ -47,14 +49,17 @@ credits:
   - role: Cover art
     role_es: Arte de portada
     name: Diego Castillo
+  - role: Official video (2015)
+    role_es: Video oficial (2015)
+    name: Sonido Negro · Eduardo Gonzales Montes · Daniel Loyola López
 ---
 <div data-lang="en" markdown="1">
-In 2014 we presented **Material Grotesco**, a song that marked an evolution in our sound and a new direction toward more extreme and heavier music. By then we were already preparing our first full-length album.
+In 2014 we presented **Material Grotesco**, a song that marked an evolution in our sound and a new direction toward more extreme and heavier music. It came out on January 19, 2014, after six years without releasing music, and by then we were already preparing our first full-length album. In November 2015 came its official video, recorded, edited and produced by Eduardo Gonzales Montes and Daniel Loyola López for the show Sonido Negro.
 
 Pablo Herrera Navarro made the original recordings, the band edited and produced it at Estudio Naturalaudio, and the cover art is by Diego Castillo, our bassist at the time. In 2022 it was remastered and added to the special physical edition of [Beffect]({{ '/music/beffect/' | relative_url }}).
 </div>
 <div data-lang="es" markdown="1">
-En 2014 presentamos **Material Grotesco**, una composición que marcó una evolución en nuestro sonido y una nueva dirección hacia una música más extrema y pesada. Por esos años ya estábamos preparando nuestro primer disco de larga duración.
+En 2014 presentamos **Material Grotesco**, una composición que marcó una evolución en nuestro sonido y una nueva dirección hacia una música más extrema y pesada. Salió el 19 de enero de 2014, después de seis años sin publicar material, y por esos años ya estábamos preparando nuestro primer disco de larga duración. En noviembre de 2015 llegó su video oficial, grabado, editado y producido por Eduardo Gonzales Montes y Daniel Loyola López para el programa Sonido Negro.
 
 Pablo Herrera Navarro hizo las grabaciones originales, la banda lo editó y produjo en Estudio Naturalaudio, y el arte de portada es de Diego Castillo, nuestro bajista de esa época. En 2022 fue remasterizado y sumado a la edición física especial de [Beffect]({{ '/music/beffect/' | relative_url }}).
 </div>
