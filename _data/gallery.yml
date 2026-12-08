@@ -15,9 +15,26 @@
 # limitations under the License.
 #
 
-# Gallery photos. src: path under /assets/img/gallery/
-# alt: short description of the photo (for accessibility)
-
-# - src: gallery/photo-01.jpg
-#   alt: Live at Venue Name, 2026
-[]
+# Gallery photos, newest first. Files live in /assets/img/gallery/:
+#   src: the full photo (opens when clicked) · thumb: square 600×600 crop for the grid
+#   caption / caption_es: what the photo shows (also its alt text) · year: optional
+- src: gallery/2026-band.webp
+  thumb: gallery/2026-band-thumb.webp
+  caption: Line-up 2026
+  caption_es: Formación 2026
+  year: 2026
+- src: gallery/2023-band.webp
+  thumb: gallery/2023-band-thumb.webp
+  caption: Line-up 2023
+  caption_es: Formación 2023
+  year: 2023
+- src: gallery/2009-rock-guitarras-misael.webp
+  thumb: gallery/2009-rock-guitarras-misael-thumb.webp
+  caption: Misael Parra live at Escudo Power Party Vol. 20, Rock Guitarras
+  caption_es: Misael Parra en vivo en Escudo Power Party Vol. 20, Rock Guitarras
+  year: 2009
+- src: gallery/2009-rock-guitarras-nikolas.webp
+  thumb: gallery/2009-rock-guitarras-nikolas-thumb.webp
+  caption: Nikolas Guzmán live at Escudo Power Party Vol. 20, Rock Guitarras
+  caption_es: Nikolas Guzmán en vivo en Escudo Power Party Vol. 20, Rock Guitarras
+  year: 2009

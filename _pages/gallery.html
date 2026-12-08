@@ -26,8 +26,8 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
     <p class="eyebrow">{{ site.title }}</p>
     <h1 data-i18n="nav_gallery">{{ t.nav_gallery }}</h1>
     <p class="lead">
-      <span data-lang="en">Live shows, rehearsals and behind the scenes.</span>
-      <span data-lang="es">Eventos, ensayos y detrás de escena.</span>
+      <span data-lang="en">Photos from our story: line-ups, live shows and behind the scenes.</span>
+      <span data-lang="es">Fotos de nuestra historia: formaciones, eventos y detrás de escena.</span>
     </p>
   </div>
 </section>
@@ -37,7 +37,14 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
     <div class="gallery">
       {% for p in site.data.gallery %}
         {% assign src = '/assets/img/' | append: p.src | relative_url %}
-        <a href="{{ src }}" target="_blank" rel="noopener"><img src="{{ src }}" alt="{{ p.alt }}" loading="lazy"></a>
+        {% assign thumb = p.thumb | default: p.src %}
+        <figure>
+          <a href="{{ src }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption }}" width="600" height="600" loading="lazy"></a>
+          <figcaption>
+            <span data-es="{{ p.caption_es | default: p.caption | escape }}">{{ p.caption }}</span>
+            {%- if p.year %} <span class="gallery-year">{{ p.year }}</span>{% endif %}
+          </figcaption>
+        </figure>
       {% endfor %}
     </div>
   {% else %}
