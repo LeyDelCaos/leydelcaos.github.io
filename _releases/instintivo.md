@@ -44,6 +44,12 @@ credits:
   - role: Lighting
     role_es: Luces
     name: Deivid Ignacio Parra (Deivid21)
+lineup:
+  - { name: Misael Parra, role: Vocals, role_es: Voz }
+  - { name: Christian Román, role: Guitar, role_es: Guitarra }
+  - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
+  - { name: Eduardo Correa, role: Bass, role_es: Bajo }
+  - { name: Christopher Aguilera, role: Drums, role_es: Batería }
 ---
 
 <div data-lang="en" markdown="1">
