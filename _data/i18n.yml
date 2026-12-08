@@ -63,6 +63,7 @@ en:
   video_playthrough: Official playthrough
   video_live: Live video
   video_visual: Official visual effect video
+  video_studio: Studio report
   videos: Videos
   songs: The songs
   recording_lineup: Recording line-up
@@ -115,6 +116,7 @@ es:
   video_playthrough: Playthrough oficial
   video_live: Video en vivo
   video_visual: Video visual oficial
+  video_studio: En el estudio
   videos: Videos
   songs: Las canciones
   recording_lineup: Formación en la grabación

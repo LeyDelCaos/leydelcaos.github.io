@@ -109,7 +109,7 @@ layout: default
         {% capture v_key %}video_{{ v.type | default: 'official' }}{% endcapture %}
         <figure>
           <iframe class="embed embed-video" src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title }} · {{ t[v_key] }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          <figcaption><strong>{{ v.title }}</strong></figcaption>
+          <figcaption><strong{% if v.title_es %} data-es="{{ v.title_es | escape }}"{% endif %}>{{ v.title }}</strong></figcaption>
         </figure>
       {% endfor %}
     </div>
