@@ -41,6 +41,9 @@ credits:
   - role: Camera
     role_es: Cámara
     name: Eduardo Gonzales
+  - role: Lighting
+    role_es: Luces
+    name: Deivid Ignacio Parra (Deivid21)
 ---
 
 <div data-lang="en" markdown="1">
@@ -49,7 +52,7 @@ credits:
 
 It is the fourth single from our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}). The song was written around powerful riffs, with heavy and shifting rhythms and guitar solos full of feeling and passion. The bass hits hard together with the kick and snare in every melody, and the drums are the powerful, brutal base that marks every change through the song. Above it all, the strength of the guttural vocals carries the message of the song.
 
-The official video premiered on YouTube on Friday, February 24, 2023. It was filmed at Club Ámbar in Barrio Bellavista, directed by Eduardo Correa with camera by Eduardo Gonzales. The song was recorded and mastered at Audiocustom studios by Cristian Olivares, musician and producer.
+The official video premiered on YouTube on Friday, February 24, 2023. It was filmed at Club Ámbar in Barrio Bellavista, directed by Eduardo Correa, with camera by Eduardo Gonzales and lighting by Deivid Ignacio Parra (Deivid21). The song was recorded and mastered at Audiocustom studios by Cristian Olivares, musician and producer.
 
 </div>
 
@@ -59,6 +62,6 @@ The official video premiered on YouTube on Friday, February 24, 2023. It was fil
 
 Es el cuarto single de nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}). La composición se basa en riffs potentes, con ritmos pesados y cambiantes y solos de guitarra con sentimiento y pasión. El bajo marca con fuerza el bombo y la caja en cada melodía, y la batería es la base potente y brutal que marca cada cambio a lo largo de la canción. Sobre todo eso destacan la fuerza y el poder de las voces guturales, que relatan el mensaje del tema.
 
-El video oficial se estrenó en YouTube el viernes 24 de febrero de 2023. Fue grabado en Club Ámbar, en Barrio Bellavista, con dirección de Eduardo Correa y cámara de Eduardo Gonzales. La canción fue grabada y masterizada en estudios Audiocustom por Cristian Olivares, músico y productor.
+El video oficial se estrenó en YouTube el viernes 24 de febrero de 2023. Fue grabado en Club Ámbar, en Barrio Bellavista, con dirección de Eduardo Correa, cámara de Eduardo Gonzales y luces de Deivid Ignacio Parra (Deivid21). La canción fue grabada y masterizada en estudios Audiocustom por Cristian Olivares, músico y productor.
 
 </div>
