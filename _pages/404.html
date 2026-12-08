@@ -23,6 +23,8 @@ sitemap: false
 {% assign t = site.data.i18n.en %}
 <section class="notfound">
   <div class="container narrow">
+    {%- comment -%} The band's original logo (white artwork, inverted on the light theme) {%- endcomment -%}
+    <img class="notfound-logo" src="{{ '/assets/img/logo-original.webp' | relative_url }}" alt="Ley del Caos" width="1000" height="390">
     <p class="notfound-code">404</p>
     <h1><span data-lang="en">Lost in the chaos</span><span data-lang="es">Perdido en el caos</span></h1>
     <p class="lead" style="margin-inline: auto">

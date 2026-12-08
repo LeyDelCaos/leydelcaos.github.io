@@ -556,5 +556,6 @@ a.card:hover { transform: translateY(-2px); }
 
 /* ── 404 ────────────────────────────────────────────── */
 .notfound { padding: 96px 0; text-align: center; }
+.notfound-logo { display: block; width: min(520px, 100%); height: auto; margin: 0 auto 24px; filter: var(--logo-filter); }
 .notfound-code { font-family: var(--display); font-size: clamp(6rem, 25vw, 12rem); line-height: 1; margin: 0; color: var(--accent); }
 .notfound .hero-actions { justify-content: center; }
