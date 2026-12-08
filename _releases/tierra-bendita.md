@@ -36,16 +36,29 @@ lineup:
   - { name: Misael Parra, role: Vocals, role_es: Voz }
   - { name: Christian Román, role: Guitar, role_es: Guitarra }
   - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
-  - { name: Eduardo Correa, role: Bass, role_es: Bajo }
+  - { name: Diego Castillo, role: Bass, role_es: Bajo }
   - { name: Christopher Aguilera, role: Drums, role_es: Batería }
+credits:
+  - role: Recorded at
+    role_es: Grabación
+    name: Caverna Estudios · Mauricio Navarrete
+  - role: Mixed and mastered by
+    role_es: Mezcla y masterización
+    name: Estudio Arrebol · Felipe Cuevas
+  - role: Produced by
+    role_es: Producción
+    name: Ley del Caos
+  - role: Video
+    role_es: Video
+    name: Eduardo Correa
 ---
 <div data-lang="en" markdown="1">
 **Tierra Bendita** is about one of the theories of human extinction: our planet wipes out everything in its path and becomes uninhabitable, through climate and geological changes caused by the damage humankind has done.
 
-We recorded it in 2020 with a renewed line-up, together with [Origen]({{ '/music/origen/' | relative_url }}). It came out on June 19, 2021, with an official lyric video, as the second single from what would become our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
+We recorded it in 2020, together with [Origen]({{ '/music/origen/' | relative_url }}), at Caverna Estudios with Mauricio Navarrete, with our former bassist Diego Castillo on bass; Felipe Cuevas mixed and mastered it at Estudio Arrebol, and the production is our own. It came out on June 19, 2021, with an official lyric video created and edited by Eduardo Correa, as our second single of 2021 and from what would become our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
 </div>
 <div data-lang="es" markdown="1">
 **Tierra Bendita** relata una de las teorías existentes sobre el exterminio humano: nuestro planeta acaba con todo a su paso y se vuelve un lugar inhabitable, con cambios climáticos y terrestres causados por el daño que ha hecho la humanidad.
 
-La grabamos en 2020 con una formación renovada, junto a [Origen]({{ '/music/origen/' | relative_url }}). Salió el 19 de junio de 2021, con un lyric video oficial, como el segundo single de lo que sería nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
+La grabamos en 2020, junto a [Origen]({{ '/music/origen/' | relative_url }}), en Caverna Estudios con Mauricio Navarrete, con nuestro ex bajista Diego Castillo en el bajo; Felipe Cuevas la mezcló y masterizó en Estudio Arrebol, y la producción es nuestra. Salió el 19 de junio de 2021, con un lyric video oficial creado y editado por Eduardo Correa, como nuestro segundo single de 2021 y de lo que sería nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
 </div>
