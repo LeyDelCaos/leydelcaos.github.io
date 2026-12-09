@@ -17,11 +17,13 @@
 
 # Shows. Upcoming and past ones are split automatically by date.
 # date: YYYY-MM-DD
+# date_precision: year, when only the year is known (use YYYY-01-01 as date; optional)
 # name: event name (optional; the venue is shown as the title when empty)
 # venue, address (optional), city
 # time: start time, 24h (optional), e.g. "16:00"
 # presale, price: ticket prices as shown, e.g. "$6.000 CLP" (optional)
 # flyer: image under /assets/img/shows/ (optional); needs a "-thumb.webp" copy
+# flyer_credit, flyer_credit_es: short credit shown under the flyer, in English and Spanish (optional)
 # tickets: link to buy tickets (leave empty to hide the button)
 # whatsapp: number to buy tickets by WhatsApp, with country code (e.g. "56912345678");
 #           shows a WhatsApp button next to the tickets one (optional)
@@ -32,6 +34,39 @@
 # about, about_es: longer description for the "More info" panel, in English and Spanish (optional)
 # lineup: bands playing, in order (optional); each one with name, and note / note_es (optional)
 
+
+- date: 2009-01-01
+  date_precision: year
+  name: Escudo Power Party Vol. 20
+  note: "\"Gore Orgasmo\" was included on the compilation CD"
+  note_es: "«Gore Orgasmo» fue parte del CD recopilatorio"
+  venue: Rock Guitarras
+  city: Santiago, Chile
+  flyer: shows/2009-escudo-power-party-vol20.webp
+  flyer_credit: Compilation CD cover by Escudo · image upscaled with AI
+  flyer_credit_es: Portada del CD recopilatorio, de Escudo · imagen reescalada con IA
+  tickets: ""
+  about: >-
+    In 2009 we played Escudo Power Party Vol. 20 at Rock Guitarras, and "Gore Orgasmo" was
+    included on its compilation CD, alongside bands like Denisse Malebrán, La Mala Senda and
+    Bestia. Photos from that night are in the gallery.
+  about_es: >-
+    En 2009 tocamos en Escudo Power Party Vol. 20 en Rock Guitarras, y «Gore Orgasmo» fue
+    parte de su CD recopilatorio, junto a bandas como Denisse Malebrán, La Mala Senda y
+    Bestia. Las fotos de esa noche están en la galería.
+  lineup:
+    - name: "Silvestre"
+    - name: "Denisse Malebrán"
+    - name: "Troy"
+    - name: "Dior"
+    - name: "La Mala Senda"
+    - name: "Rosewell"
+    - name: "562"
+    - name: "Eje Central"
+    - name: "Aurora"
+    - name: "Bestia"
+    - name: "Andragon"
+    - name: "Ley del Caos"
 - date: 2026-12-20
   name: Surdeathcore OG Night
   venue: Bar Óxido

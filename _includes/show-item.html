@@ -32,12 +32,16 @@
 {% assign details_id = show_id | append: '-info' %}
 <li class="show{% if has_flyer %} has-flyer{% endif %}" id="{{ show_id }}" data-date="{{ s.date | date: '%Y-%m-%d' }}">
   <div class="show-date">
+    {%- if s.date_precision == "year" %}
+    <span class="day year">{{ s.date | date: "%Y" }}</span>
+    {%- else %}
     <span class="weekday">
       <span data-lang="en"><span class="wd-long">{{ days_en[weekday] }}</span><span class="wd-short">{{ days_en[weekday] | slice: 0, 3 }}</span></span>
       <span data-lang="es"><span class="wd-long">{{ days_es[weekday] }}</span><span class="wd-short">{{ days_es[weekday] | slice: 0, 3 }}</span></span>
     </span>
     <span class="day">{{ s.date | date: "%d" }}</span>
     <span class="month"><span data-lang="en">{{ months_en[month] }}</span><span data-lang="es">{{ months_es[month] }}</span> {{ s.date | date: "%Y" }}</span>
+    {%- endif %}
   </div>
   {% if has_flyer %}
     {% assign flyer = '/assets/img/' | append: s.flyer %}
@@ -102,10 +106,13 @@
   {% if has_details %}
   <div class="show-details" id="{{ details_id }}" hidden>
     {% if has_flyer %}
+      <div>
       <a class="show-details-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener">
         <img src="{{ flyer | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" loading="lazy">
         <span class="flyer-caption" data-i18n="view_flyer">{{ t.view_flyer }}</span>
       </a>
+      {% if s.flyer_credit %}<p class="flyer-credit"><span data-lang="en">{{ s.flyer_credit }}</span><span data-lang="es">{{ s.flyer_credit_es | default: s.flyer_credit }}</span></p>{% endif %}
+      </div>
     {% endif %}
     <div class="show-details-body">
       {% if s.about %}
