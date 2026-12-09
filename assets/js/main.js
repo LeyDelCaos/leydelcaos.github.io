@@ -148,18 +148,94 @@ document.addEventListener('click', e => {
   window.addEventListener('hashchange', openFromHash);
 })();
 
-// ── Gallery videos: swap the thumbnail for the player on click
-document.querySelectorAll('[data-youtube]').forEach(btn => {
-  btn.addEventListener('click', () => {
+// ── Viewer: images, albums and videos open in a pop-up (see _includes/lightbox.html)
+(() => {
+  const box = document.querySelector('.lightbox');
+  if (!box) return;
+  const img = box.querySelector('img');
+  const video = box.querySelector('.lightbox-video');
+  const caption = box.querySelector('.lightbox-caption');
+  const counter = box.querySelector('.lightbox-counter');
+  let items = [], index = 0;
+
+  // Visible caption text of a figure (skips the hidden language)
+  const captionOf = link => {
+    if (link.dataset.caption) return document.documentElement.lang === 'es' && link.dataset.captionEs || link.dataset.caption;
+    const cap = link.closest('figure')?.querySelector('figcaption');
+    const text = cap ? [...cap.children].filter(el => el.getClientRects().length)  // rendered only
+      .map(el => el.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' · ') : '';
+    return text || link.querySelector('img')?.alt || '';
+  };
+
+  const show = i => {
+    index = (i + items.length) % items.length;
+    img.src = items[index].src;
+    img.alt = items[index].alt || '';
+    caption.textContent = items[index].caption;
+    counter.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : '';
+    box.classList.toggle('single', items.length < 2);
+  };
+
+  const open = (list, start = 0) => {
+    items = list;
+    img.hidden = false; video.hidden = true; video.replaceChildren();
+    show(start);
+    box.showModal();
+  };
+
+  // Albums: data-lightbox="url|url|…"
+  document.querySelectorAll('[data-lightbox]').forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    const cap = captionOf(link), alt = link.querySelector('img')?.alt;
+    open(link.dataset.lightbox.split('|').map(src => ({ src, caption: cap, alt })));
+  }));
+
+  // Groups: every link with the same data-lightbox-group, starting at the one clicked
+  document.querySelectorAll('[data-lightbox-group]').forEach(link => link.addEventListener('click', e => {
+    e.preventDefault();
+    const group = [...document.querySelectorAll(`[data-lightbox-group="${link.dataset.lightboxGroup}"]`)]
+      .filter(l => !l.hasAttribute('data-lightbox-skip'));  // an album's opener isn't an image of its own
+    open(group.map(l => ({ src: l.href, caption: captionOf(l), alt: l.querySelector('img')?.alt || captionOf(l) })),
+      Math.max(group.indexOf(link), 0));
+  }));
+
+  // Videos: data-youtube="ID" plays in the viewer
+  document.querySelectorAll('[data-youtube]').forEach(btn => btn.addEventListener('click', () => {
     const frame = document.createElement('iframe');
     frame.className = 'embed embed-video';
     frame.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.youtube}?autoplay=1`;
     frame.title = btn.getAttribute('aria-label').replace(/^▶ /, '');
     frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     frame.allowFullscreen = true;
-    btn.replaceWith(frame);
+    items = [];
+    img.hidden = true; img.removeAttribute('src');
+    video.replaceChildren(frame); video.hidden = false;
+    caption.textContent = captionOf(btn); counter.textContent = '';
+    box.classList.add('single');
+    box.showModal();
+  }));
+
+  box.addEventListener('close', () => video.replaceChildren());  // stops the video
+  box.querySelectorAll('[data-lightbox-step]').forEach(btn =>
+    btn.addEventListener('click', () => show(index + Number(btn.dataset.lightboxStep))));
+  box.querySelector('[data-lightbox-close]').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });  // click outside
+  box.addEventListener('keydown', e => {
+    if (items.length < 2) return;
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
   });
-});
+
+  // Swipe on touch screens
+  let startX = null;
+  box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (startX === null || items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+})();
 
 // ── Copy link buttons (shows and release pages) ─────────
 document.addEventListener('click', e => {

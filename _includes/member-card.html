@@ -18,7 +18,8 @@
 {% assign m = include.member %}
 <article class="card member{% unless m.photo and m.photo != "" %} member-plain{% endunless %}">
   {% if m.photo and m.photo != "" %}
-    <img class="card-media" src="{{ '/assets/img/' | append: m.photo | relative_url }}" alt="{{ m.name }}" loading="lazy">
+    {% assign m_photo = '/assets/img/' | append: m.photo | relative_url %}
+    <a href="{{ m_photo }}" target="_blank" rel="noopener" data-lightbox-group="members" data-caption="{{ m.name }} · {{ m.role }}" data-caption-es="{{ m.name }} · {{ m.role_es | default: m.role }}"><img class="card-media" src="{{ m_photo }}" alt="{{ m.name }}" loading="lazy"></a>
   {% endif %}
   <div class="card-body">
     <p class="role"><span data-lang="en">{{ m.role }}</span><span data-lang="es">{{ m.role_es | default: m.role }}</span></p>

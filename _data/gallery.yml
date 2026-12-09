@@ -19,6 +19,9 @@
 #   src: the full photo (opens when clicked) · thumb: square 600×600 crop for the grid
 #   caption / caption_es: what the photo shows (also its alt text) · year: optional
 #   credit / credit_es: who made the image, shown under the caption (optional)
+#   images: for an album, the list of its images (src is then the first one); they open
+#           together in the viewer (optional)
+#   discography: true makes it an album of every release's covers, built from _releases (optional)
 - src: gallery/2026-band.webp
   thumb: gallery/2026-band-thumb.webp
   caption: Line-up 2026
@@ -29,6 +32,22 @@
   caption: Line-up 2023
   caption_es: Formación 2023
   year: 2023
+- src: releases/un-nuevo-origen-art-1.webp
+  thumb: releases/un-nuevo-origen-art-2-thumb.webp
+  images:
+    - releases/un-nuevo-origen-art-1.webp
+    - releases/un-nuevo-origen-art-2.webp
+    - releases/un-nuevo-origen-art-3.webp
+    - releases/un-nuevo-origen-art-4.webp
+  caption: Un Nuevo Origen artworks
+  caption_es: Artes de Un Nuevo Origen
+  credit: By Misael Parra
+  credit_es: De Misael Parra
+- src: releases/un-nuevo-origen.webp
+  thumb: releases/un-nuevo-origen-480.webp
+  discography: true
+  caption: Discography covers
+  caption_es: Portadas de la discografía
 - src: gallery/2009-escudo-power-party-vol20.webp
   thumb: gallery/2009-escudo-power-party-vol20-thumb.webp
   caption: "Escudo Power Party Vol. 20 compilation CD, with \"Gore Orgasmo\""

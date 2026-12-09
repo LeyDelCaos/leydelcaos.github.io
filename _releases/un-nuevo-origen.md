@@ -84,6 +84,7 @@ artwork:
   - image: releases/un-nuevo-origen.webp
     caption: Album cover
     caption_es: Portada del disco
+other_artwork:
   - image: releases/un-nuevo-origen-art-1.webp
     thumb: releases/un-nuevo-origen-art-1-thumb.webp
     caption: Artwork by Misael Parra

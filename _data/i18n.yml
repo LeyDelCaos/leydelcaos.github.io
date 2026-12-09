@@ -53,6 +53,8 @@ en:
   story: The story
   credits: Credits
   artwork: Artwork
+  cover_art: Cover
+  other_artwork: Other artworks
   physical_only: Physical edition only
   back_to_music: All music
   release_details: More about this release
@@ -73,6 +75,9 @@ en:
   videos_studio: In the studio
   videos_teasers: Teasers
   making_of: How it was recorded
+  lightbox_close: Close
+  lightbox_prev: Previous image
+  lightbox_next: Next image
   videos: Videos
   songs: The songs
   recording_lineup: Recording line-up
@@ -115,6 +120,8 @@ es:
   story: La historia
   credits: Créditos
   artwork: Portadas
+  cover_art: Portada
+  other_artwork: Otros artes
   physical_only: Solo en formato físico
   back_to_music: Toda la música
   release_details: Más sobre este lanzamiento
@@ -135,6 +142,9 @@ es:
   videos_studio: En el estudio
   videos_teasers: Teasers
   making_of: Así se grabó
+  lightbox_close: Cerrar
+  lightbox_prev: Imagen anterior
+  lightbox_next: Imagen siguiente
   videos: Videos
   songs: Las canciones
   recording_lineup: Formación en la grabación

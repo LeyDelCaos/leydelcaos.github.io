@@ -107,7 +107,7 @@
   <div class="show-details" id="{{ details_id }}" hidden>
     {% if has_flyer %}
       <div>
-      <a class="show-details-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener">
+      <a class="show-details-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ show_id }}">
         <img src="{{ flyer | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" loading="lazy">
         <span class="flyer-caption" data-i18n="view_flyer">{{ t.view_flyer }}</span>
       </a>

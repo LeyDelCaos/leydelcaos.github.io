@@ -1,0 +1,25 @@
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Usage: {% include artwork-figure.html release=r image="releases/x.webp" thumb="…" caption="…" caption_es="…" %}
+  One artwork of a release page; it opens in the pop-up viewer, together with the page's other artworks.
+{%- endcomment -%}
+{% assign art_src = '/assets/img/' | append: include.image | relative_url %}
+{% assign art_thumb = include.thumb | default: include.image %}
+<figure>
+  <a href="{{ art_src }}" target="_blank" rel="noopener" data-lightbox-group="artwork"><img src="{{ '/assets/img/' | append: art_thumb | relative_url }}" alt="{{ include.release.title }}: {{ include.caption | escape }}" loading="lazy"></a>
+  <figcaption><span data-lang="en">{{ include.caption }}</span><span data-lang="es">{{ include.caption_es | default: include.caption }}</span></figcaption>
+</figure>

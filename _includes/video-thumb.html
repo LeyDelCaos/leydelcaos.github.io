@@ -15,21 +15,37 @@
   limitations under the License.
 
   Usage: {% include video-thumb.html video=v %}
-  A YouTube video as its thumbnail; main.js swaps in the player on click.
+  A YouTube video as its thumbnail; main.js plays it in the pop-up viewer on click.
   video: { id, title, title_es (optional), type, year (optional), release (optional) }
   no_release=true hides the link to the release (on its own page)
+  Or, without a video hash: id=…, title=…, type=…
+  large=true: a big thumbnail (maxres, falling back to hq)
+  The year (and Spanish title) are looked up in _data/videos.yml when not given.
 {%- endcomment -%}
 {% assign t = site.data.i18n.en %}
 {% assign v = include.video %}
-{% capture v_key %}video_{{ v.type | default: 'official' }}{% endcapture %}
-<figure>
-  <button class="video-thumb" type="button" data-youtube="{{ v.id }}" aria-label="▶ {{ v.title }} · {{ t[v_key] }}">
-    <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+{% assign v_id = include.id | default: v.id %}
+{% assign v_title = include.title | default: v.title %}
+{% assign v_type = include.type | default: v.type | default: 'official' %}
+{% assign v_year = v.year %}{% assign v_title_es = v.title_es %}
+{% for group in site.data.videos %}{% for known in group[1] %}{% if known.id == v_id %}
+  {% unless v_year %}{% assign v_year = known.year %}{% endunless %}
+  {% unless v_title_es or include.title %}{% assign v_title_es = known.title_es %}{% endunless %}
+{% endif %}{% endfor %}{% endfor %}
+{% capture v_key %}video_{{ v_type }}{% endcapture %}
+{% assign hq = 'https://i.ytimg.com/vi/' | append: v_id | append: '/hqdefault.jpg' %}
+<figure{% if include.large %} class="video-large"{% endif %}>
+  <button class="video-thumb" type="button" data-youtube="{{ v_id }}" aria-label="▶ {{ v_title }} · {{ t[v_key] }}">
+    {%- if include.large %}
+    <img src="https://i.ytimg.com/vi/{{ v_id }}/maxresdefault.jpg" onerror="this.onerror=null;this.src='{{ hq }}'" alt="" width="1280" height="720" loading="lazy">
+    {%- else %}
+    <img src="{{ hq }}" alt="" width="480" height="360" loading="lazy">
+    {%- endif %}
     <span class="video-play" aria-hidden="true"></span>
   </button>
   <figcaption>
-    <strong{% if v.title_es %} data-es="{{ v.title_es | escape }}"{% endif %}>{{ v.title }}</strong>
-    <span class="video-meta"><span data-i18n="{{ v_key }}">{{ t[v_key] }}</span>{% if v.year %} · {{ v.year }}{% endif %}
+    <strong{% if v_title_es %} data-es="{{ v_title_es | escape }}"{% endif %}>{{ v_title }}</strong>
+    <span class="video-meta"><span data-i18n="{{ v_key }}">{{ t[v_key] }}</span>{% if v_year %} · {{ v_year }}{% endif %}
     {%- if v.release and include.no_release != true %} · <a href="{{ '/music/' | append: v.release | append: '/' | relative_url }}" data-i18n="video_release">{{ t.video_release }}</a>{% endif %}</span>
   </figcaption>
 </figure>

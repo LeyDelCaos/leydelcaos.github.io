@@ -32,7 +32,7 @@ layout: default
 <section class="hero page-hero release-hero">
   <div class="container release-head">
     {% if r.cover and r.cover != "" %}
-      <a class="release-cover" href="{{ '/assets/img/' | append: r.cover | relative_url }}" target="_blank" rel="noopener">
+      <a class="release-cover" href="{{ '/assets/img/' | append: r.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="cover">
         <img src="{{ '/assets/img/' | append: r.cover | relative_url }}" alt="{{ r.title }} cover" width="1000" height="1000">
       </a>
     {% endif %}
@@ -60,7 +60,7 @@ layout: default
 <div class="container release-body">
   {% if r.panorama %}
   <section class="release-panorama" aria-label="{{ r.title }}">
-    {% for img in r.panorama %}<img src="{{ '/assets/img/' | append: img | relative_url }}" alt="" width="1080" height="1080" loading="lazy">{% endfor %}
+    {% for img in r.panorama %}{% assign pano = '/assets/img/' | append: img | relative_url %}<a href="{{ pano }}" target="_blank" rel="noopener" data-lightbox-group="panorama"><img src="{{ pano }}" alt="{{ r.title }} ({{ forloop.index }}/{{ forloop.length }})" width="1080" height="1080" loading="lazy"></a>{% endfor %}
   </section>
   {% endif %}
 
@@ -97,21 +97,15 @@ layout: default
   <section class="release-video">
     {% capture video_key %}video_{{ r.video_type | default: 'official' }}{% endcapture %}
     <h2 class="release-h2" data-i18n="{{ video_key }}">{{ t[video_key] }}</h2>
-    <iframe class="embed embed-video" src="https://www.youtube-nocookie.com/embed/{{ r.video }}" title="{{ r.title }} · {{ t[video_key] }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    {% include video-thumb.html id=r.video title=r.title type=r.video_type large=true %}
   </section>
   {% endif %}
 
   {% if r.videos %}
   <section class="release-videos">
     <h2 class="release-h2" data-i18n="videos">{{ t.videos }}</h2>
-    <div class="video-grid">
-      {% for v in r.videos %}
-        {% capture v_key %}video_{{ v.type | default: 'official' }}{% endcapture %}
-        <figure>
-          <iframe class="embed embed-video" src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title }} · {{ t[v_key] }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          <figcaption><strong{% if v.title_es %} data-es="{{ v.title_es | escape }}"{% endif %}>{{ v.title }}</strong></figcaption>
-        </figure>
-      {% endfor %}
+    <div class="video-gallery">
+      {% for v in r.videos %}{% include video-thumb.html video=v no_release=true %}{% endfor %}
     </div>
   </section>
   {% else %}
@@ -171,21 +165,30 @@ layout: default
   </section>
   {% endif %}
 
-  {% if r.artwork %}
+  {%- comment -%}
+    Covers under "Artwork", titled "Cover" when there is only the cover or other artworks too.
+    Without an artwork list, the release's cover is shown on its own.
+  {%- endcomment -%}
+  {% assign art_sections = "artwork,other_artwork" | split: "," %}
+  {% for key in art_sections %}
+  {% assign arts = r[key] %}
+  {% assign cover_only = false %}
+  {% if key == "artwork" and arts == nil and r.cover and r.cover != "" %}{% assign cover_only = true %}{% endif %}
+  {% if arts or cover_only %}
+  {% assign art_title = key %}
+  {% if key == "artwork" %}{% if r.other_artwork or cover_only or arts.size == 1 %}{% assign art_title = "cover_art" %}{% endif %}{% endif %}
   <section class="release-artwork">
-    <h2 class="release-h2" data-i18n="artwork">{{ t.artwork }}</h2>
+    <h2 class="release-h2" data-i18n="{{ art_title }}">{{ t[art_title] }}</h2>
     <div class="artwork-grid">
-      {% for art in r.artwork %}
-        {% assign art_src = '/assets/img/' | append: art.image | relative_url %}
-        <figure>
-          {% assign art_thumb = art.thumb | default: art.image %}
-          <a href="{{ art_src }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/' | append: art_thumb | relative_url }}" alt="{{ r.title }}: {{ art.caption | escape }}" loading="lazy"></a>
-          <figcaption><span data-lang="en">{{ art.caption }}</span><span data-lang="es">{{ art.caption_es | default: art.caption }}</span></figcaption>
-        </figure>
-      {% endfor %}
+      {% if cover_only %}
+        {% include artwork-figure.html release=r image=r.cover caption="Cover" caption_es="Portada" %}
+      {% else %}
+        {% for art in arts %}{% include artwork-figure.html release=r image=art.image thumb=art.thumb caption=art.caption caption_es=art.caption_es %}{% endfor %}
+      {% endif %}
     </div>
   </section>
   {% endif %}
+  {% endfor %}
 
   {% if r.credits %}
   <section class="release-credits">

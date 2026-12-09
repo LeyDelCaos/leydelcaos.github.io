@@ -39,8 +39,40 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
       {% for p in site.data.gallery %}
         {% assign src = '/assets/img/' | append: p.src | relative_url %}
         {% assign thumb = p.thumb | default: p.src %}
+        {% assign images = p.images %}{% unless images %}{% assign images = p.src | split: "|" %}{% endunless %}
+        {% capture image_urls %}{% for i in images %}{{ '/assets/img/' | append: i | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
+        {%- if p.discography -%}
+          {%- comment -%} Every release's covers, newest first, each with its own caption {%- endcomment -%}
+          {% assign group_id = 'gallery-' | append: forloop.index %}
+          {% assign releases = site.releases | sort: "date" | reverse %}
+          {% assign cover_count = 0 %}
+          {% capture cover_links %}
+            {%- for r in releases -%}
+              {%- assign r_year = r.date | date: "%Y" -%}
+              {%- for art in r.artwork -%}
+                {%- assign cover_count = cover_count | plus: 1 -%}
+                <a hidden href="{{ '/assets/img/' | append: art.image | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ r.title }} ({{ r_year }}) · {{ art.caption }}" data-caption-es="{{ r.title }} ({{ r_year }}) · {{ art.caption_es | default: art.caption }}"></a>
+              {%- else -%}
+                {%- assign cover_count = cover_count | plus: 1 -%}
+                <a hidden href="{{ '/assets/img/' | append: r.cover | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ r.title }} ({{ r_year }})"></a>
+              {%- endfor -%}
+            {%- endfor -%}
+          {% endcapture %}
+          {% assign first = releases | first %}
         <figure>
-          <a href="{{ src }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption | escape }}" width="600" height="600" loading="lazy"></a>
+          <a href="{{ '/assets/img/' | append: first.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ group_id }}" data-lightbox-skip>
+            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption | escape }}" width="600" height="600" loading="lazy">
+            <span class="gallery-count" aria-hidden="true">{{ cover_count }}</span>
+          </a>
+          {{ cover_links }}
+        {%- else %}
+        <figure>
+          {%- comment -%} Opens the viewer (main.js); without JS it opens the first image {%- endcomment %}
+          <a href="{{ src }}" target="_blank" rel="noopener" data-lightbox="{{ image_urls }}">
+            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption | escape }}" width="600" height="600" loading="lazy">
+            {%- if p.images.size > 1 %}<span class="gallery-count" aria-hidden="true">{{ p.images.size }}</span>{% endif %}
+          </a>
+        {%- endif %}
           <figcaption>
             <span data-es="{{ p.caption_es | default: p.caption | escape }}">{{ p.caption }}</span>
             {%- if p.year %} <span class="gallery-year">{{ p.year }}</span>{% endif %}
@@ -54,7 +86,7 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
   {% endif %}
 </section>
 
-{%- comment -%} Videos: a thumbnail that turns into the player on click, so YouTube only loads when wanted {%- endcomment -%}
+{%- comment -%} Videos: a thumbnail that plays in the pop-up viewer on click, so YouTube only loads when wanted {%- endcomment -%}
 {% assign groups = "music,live,studio,teasers" | split: "," %}
 {% for group in groups %}
   {% assign videos = site.data.videos[group] %}
