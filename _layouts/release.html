@@ -178,7 +178,8 @@ layout: default
       {% for art in r.artwork %}
         {% assign art_src = '/assets/img/' | append: art.image | relative_url %}
         <figure>
-          <a href="{{ art_src }}" target="_blank" rel="noopener"><img src="{{ art_src }}" alt="{{ r.title }}: {{ art.caption }}" loading="lazy"></a>
+          {% assign art_thumb = art.thumb | default: art.image %}
+          <a href="{{ art_src }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/' | append: art_thumb | relative_url }}" alt="{{ r.title }}: {{ art.caption | escape }}" loading="lazy"></a>
           <figcaption><span data-lang="en">{{ art.caption }}</span><span data-lang="es">{{ art.caption_es | default: art.caption }}</span></figcaption>
         </figure>
       {% endfor %}

@@ -84,6 +84,22 @@ artwork:
   - image: releases/un-nuevo-origen.webp
     caption: Album cover
     caption_es: Portada del disco
+  - image: releases/un-nuevo-origen-art-1.webp
+    thumb: releases/un-nuevo-origen-art-1-thumb.webp
+    caption: Artwork by Misael Parra
+    caption_es: Arte de Misael Parra
+  - image: releases/un-nuevo-origen-art-2.webp
+    thumb: releases/un-nuevo-origen-art-2-thumb.webp
+    caption: Artwork by Misael Parra
+    caption_es: Arte de Misael Parra
+  - image: releases/un-nuevo-origen-art-3.webp
+    thumb: releases/un-nuevo-origen-art-3-thumb.webp
+    caption: Artwork by Misael Parra
+    caption_es: Arte de Misael Parra
+  - image: releases/un-nuevo-origen-art-4.webp
+    thumb: releases/un-nuevo-origen-art-4-thumb.webp
+    caption: Artwork by Misael Parra
+    caption_es: Arte de Misael Parra
 credits:
   - role: Recorded, mixed and mastered by (Nov 2021 – Jun 2022)
     role_es: Grabación, mezcla y masterización (nov 2021 – jun 2022)
@@ -106,6 +122,9 @@ credits:
   - role: Cover art
     role_es: Arte de portada
     name: Eduardo Correa
+  - role: Additional artwork
+    role_es: Artes adicionales
+    name: Misael Parra
   - role: Psicosis lyric video
     role_es: Lyric video de Psicosis
     name: Marcelo Silva (Blasfemia Art)
@@ -122,7 +141,7 @@ After years of searching and creating extreme music, we found the right line-up 
 
 Musically, the bass brings dark and shifting tones, each guitar's riffs carry brutal and heavy melodies, and the drums are the perfect match, with drastic rhythm changes and twists drawn from groove and the most extreme death metal. Guttural vocals and high screams set the atmosphere to tell the story of each song.
 
-The artwork is by Eduardo Correa, designer and our bassist, who captured the album's main idea: an earth titan wiping out the cancer that destroys it day by day, humanity and everything our kind has created, to begin a new origin for the planet.
+The artwork is by Eduardo Correa, designer and our bassist, who captured the album's main idea: an earth titan wiping out the cancer that destroys it day by day, humanity and everything our kind has created, to begin a new origin for the planet. Misael Parra, our vocalist, later brought that titan to life in new artworks, which you can see below.
 
 Un Nuevo Origen was recorded by musician and producer Cristian Olivares at Audiocustom studios, between November 2021 and June 2022, in Santiago, Chile. It came out in March 2023 and is available on every streaming platform worldwide. Juan Vejar joined us as second voice on "Toque de Queda", and the whole recording was documented on video, filmed by Eduardo Correa and edited by Daniel Soto: between September 2022 and June 2023 we shared previews of the guitar, drum and bass sessions and a two-chapter look at the recording process, which you can watch on this page.
 
@@ -138,7 +157,7 @@ Después de varios años buscando y creando música extrema, encontramos la form
 
 Musicalmente, el bajo refleja tonos oscuros y cambiantes, los riffs de cada guitarra llevan melodías brutales y pesadas, y la batería es el mejor complemento, con drásticos cambios de ritmo y giros compositivos que vienen del groove y del death metal más extremo. Las voces guturales y los screams agudos dan la ambientación necesaria para relatar la historia de cada canción.
 
-El arte es de Eduardo Correa, diseñador y nuestro bajista, que plasmó la idea principal del disco: un titán de la tierra que arrasa con el cáncer que lo destruye día a día, la humanidad y todo lo que ha creado nuestra raza, para así comenzar un nuevo origen del planeta.
+El arte es de Eduardo Correa, diseñador y nuestro bajista, que plasmó la idea principal del disco: un titán de la tierra que arrasa con el cáncer que lo destruye día a día, la humanidad y todo lo que ha creado nuestra raza, para así comenzar un nuevo origen del planeta. Más tarde Misael Parra, nuestro vocalista, le dio vida a ese titán en nuevas artes, que puedes ver más abajo.
 
 Un Nuevo Origen fue grabado por el músico y productor Cristian Olivares en estudios Audiocustom, entre noviembre de 2021 y junio de 2022, en Santiago de Chile. Salió en marzo de 2023 y está disponible en todas las plataformas de streaming a nivel mundial. Juan Vejar nos acompañó como segunda voz en «Toque de Queda», y toda la grabación quedó registrada en video, con cámaras de Eduardo Correa y edición de Daniel Soto: entre septiembre de 2022 y junio de 2023 compartimos adelantos de las sesiones de guitarras, batería y bajo, y dos capítulos del proceso de grabación, que puedes ver en esta página.
 
