@@ -67,6 +67,24 @@
     - name: "Bestia"
     - name: "Andragon"
     - name: "Ley del Caos"
+- date: 2026-11-27
+  venue: Sala FAQ Record
+  address: San Diego 1663
+  city: Santiago, RM, Chile
+  time: "19:30"
+  flyer: shows/2026-11-27-sala-faq-record.webp
+  tickets: ""
+  about: >-
+    Sala FAQ Record and Modern Metal Prod presented a night full of brutality and extreme
+    sounds.
+  about_es: >-
+    Sala FAQ Record y Modern Metal Prod presentaron una noche cargada de brutalidad y sonidos
+    extremos.
+  lineup:
+    - name: Incorporeo
+    - name: Northgarden
+    - name: Chromalyth
+    - name: Ley del Caos
 - date: 2026-12-20
   name: Surdeathcore OG Night
   venue: Bar Óxido
