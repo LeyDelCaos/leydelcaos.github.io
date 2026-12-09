@@ -47,6 +47,9 @@ streaming:
 video:
   - { name: YouTube, url: "https://youtube.com/@leydelcaosmetal" }
 # Email shown on the contact page and in Legal
+# Instagram account that takes merch orders by direct message
+merch_instagram: leydelcaosmetal
+
 contact:
   email: "leydelcaos7@gmail.com"
 

@@ -591,6 +591,8 @@ a.card:hover { transform: translateY(-2px); }
 
 /* Merch */
 .merch .price { font-family: var(--display); font-size: 1.4rem; color: var(--accent); }
+.merch-size { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.merch-size select { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius); font: inherit; color: var(--text); background: var(--surface); }
 
 /* Contact */
 .contact-body { display: grid; gap: 48px; }

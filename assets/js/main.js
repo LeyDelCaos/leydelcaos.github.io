@@ -269,3 +269,16 @@ document.addEventListener('click', e => {
     setTimeout(() => { label.textContent = t('copy_email'); btn.classList.remove('copied'); }, 1600);
   }, () => {});
 });
+
+// ── Merch: Instagram can't prefill a message, so copy the order and open the chat
+document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListener('click', () => {
+  const es = document.documentElement.lang === 'es';
+  const size = btn.closest('.card-body')?.querySelector('[data-merch-size]')?.value;
+  const item = (es ? btn.dataset.nameEs : btn.dataset.name) + (size ? ` (${t('size')} ${size})` : '');
+  const text = `${t('order_message')}: ${item}, ${btn.dataset.price}`;
+  navigator.clipboard?.writeText(text).catch(() => {});
+  const label = btn.querySelector('span');
+  label.textContent = t('order_copied');
+  setTimeout(() => { label.textContent = t('buy_instagram'); }, 4000);
+}));
+

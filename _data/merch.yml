@@ -15,12 +15,37 @@
 # limitations under the License.
 #
 
-# Merch items. price is shown as written (e.g. "$15.000 CLP").
+# Merch items, sold by direct message on Instagram (site.merch_instagram in _config.yml).
+# name / name_es · price: shown as written (e.g. "$6.000 CLP")
 # image: path under /assets/img/ (leave empty to show a placeholder)
-# link: where to buy (leave empty to show "Coming soon")
-
-- name: Band T-Shirt
-  name_es: Polera de la banda
+# sizes: list of sizes to choose from (optional) · size: the one selected by default
+# sizes_soon: sizes shown as "Coming soon", not selectable yet (optional)
+# available: false shows "Coming soon" instead of the buy button
+- name: Un Nuevo Origen (CD)
+  name_es: Un Nuevo Origen (CD)
+  price: "$6.000 CLP"
+  image: merch/cd-un-nuevo-origen.webp
+  available: true
+- name: Un Nuevo Origen T-shirt
+  name_es: Polera Un Nuevo Origen
+  price: "$12.000 CLP"
+  image: merch/polera-un-nuevo-origen.webp
+  sizes: [S, M, L]
+  size: M
+  sizes_soon: [XL]
+  available: true
+- name: Posesión Infernal T-shirt
+  name_es: Polera Posesión Infernal
   price: ""
-  image: ""
-  link: ""
+  image: merch/polera-posesion-infernal.webp
+  available: false
+- name: Posesión Infernal T-shirt 2
+  name_es: Polera Posesión Infernal 2
+  price: ""
+  image: merch/polera-posesion-infernal-2.webp
+  available: false
+- name: Ley del Caos T-shirt
+  name_es: Polera Ley del Caos
+  price: ""
+  image: merch/polera-ley-del-caos.webp
+  available: false

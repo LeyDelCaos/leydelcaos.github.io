@@ -38,16 +38,30 @@ description: "Official Ley del Caos merch."
       {% for item in site.data.merch %}
       <article class="card merch">
         {% if item.image != "" %}
-          <img class="card-media" src="{{ '/assets/img/' | append: item.image | relative_url }}" alt="{{ item.name }}" loading="lazy">
+          {% assign item_img = '/assets/img/' | append: item.image | relative_url %}
+          <a href="{{ item_img }}" target="_blank" rel="noopener" data-lightbox-group="merch"><img class="card-media" src="{{ item_img }}" alt="{{ item.name }}" loading="lazy"></a>
         {% else %}
           <div class="placeholder" aria-hidden="true">Merch</div>
         {% endif %}
         <div class="card-body">
           <h3><span data-lang="en">{{ item.name }}</span><span data-lang="es">{{ item.name_es | default: item.name }}</span></h3>
           {% if item.price != "" %}<p class="price">{{ item.price }}</p>{% endif %}
+          {% if item.sizes %}
+          <label class="merch-size"><span data-i18n="size">{{ t.size }}</span>
+            <select data-merch-size>
+              {%- for size in item.sizes %}<option{% if size == item.size %} selected{% endif %}>{{ size }}</option>{% endfor %}
+              {%- for size in item.sizes_soon %}<option disabled data-es="{{ size }} · {{ site.data.i18n.es.coming_soon }}">{{ size }} · {{ t.coming_soon }}</option>{% endfor -%}
+            </select>
+          </label>
+          {% endif %}
           <div class="card-actions">
-            {% if item.link != "" %}
-              <a class="btn btn-sm" href="{{ item.link }}" target="_blank" rel="noopener" data-i18n="btn_buy">{{ t.btn_buy }}</a>
+            {% if item.available %}
+              {%- comment -%} main.js copies an order message and opens the Instagram chat {%- endcomment %}
+              <a class="btn-app btn-instagram" href="https://ig.me/m/{{ site.merch_instagram }}" target="_blank" rel="noopener"
+                 data-merch-order data-name="{{ item.name }}" data-name-es="{{ item.name_es | default: item.name }}" data-price="{{ item.price }}"
+                 style="--brand: {{ site.data.platforms.instagram.color }}">
+                {%- include icons/instagram.svg -%}<span data-i18n="buy_instagram">{{ t.buy_instagram }}</span>
+              </a>
             {% else %}
               <span class="tag tag-plain" data-i18n="coming_soon">{{ t.coming_soon }}</span>
             {% endif %}
