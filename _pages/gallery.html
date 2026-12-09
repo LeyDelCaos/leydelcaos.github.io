@@ -76,6 +76,11 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
           <figcaption>
             <span data-es="{{ p.caption_es | default: p.caption | escape }}">{{ p.caption }}</span>
             {%- if p.year %} <span class="gallery-year">{{ p.year }}</span>{% endif %}
+            {%- if p.lineup %}
+            <ul class="gallery-lineup">
+              {%- for m in p.lineup %}<li><span data-lang="en">{{ m.role }}</span><span data-lang="es">{{ m.role_es | default: m.role }}</span>: {{ m.names }}</li>{% endfor -%}
+            </ul>
+            {%- endif %}
             {%- if p.credit %}<small class="gallery-credit" data-es="{{ p.credit_es | default: p.credit | escape }}">{{ p.credit }}</small>{% endif %}
           </figcaption>
         </figure>

@@ -19,6 +19,7 @@
 #   src: the full photo (opens when clicked) · thumb: square 600×600 crop for the grid
 #   caption / caption_es: what the photo shows (also its alt text) · year: optional
 #   credit / credit_es: who made the image, shown under the caption (optional)
+#   lineup: for line-up photos, who plays what: list of { role, role_es, names } (optional)
 #   images: for an album, the list of its images (src is then the first one); they open
 #           together in the viewer (optional)
 #   discography: true makes it an album of every release's covers, built from _releases (optional)
@@ -27,11 +28,21 @@
   caption: Line-up 2026
   caption_es: Formación 2026
   year: 2026
-- src: gallery/2023-band.webp
+  lineup:
+    - { role: Vocals, role_es: Voz, names: Misael Parra }
+    - { role: Guitars, role_es: Guitarras, names: Christian Román · Daniel Soto }
+    - { role: Bass, role_es: Bajo, names: Eduardo Correa }
+    - { role: Drums, role_es: Batería, names: Nikolas Guzmán }
+- src: gallery/2023-un-nuevo-origen-launch.webp
   thumb: gallery/2023-band-thumb.webp
   caption: Line-up 2023
   caption_es: Formación 2023
   year: 2023
+  lineup:
+    - { role: Vocals, role_es: Voz, names: Misael Parra }
+    - { role: Guitars, role_es: Guitarras, names: Christian Román · Daniel Soto }
+    - { role: Bass, role_es: Bajo, names: Eduardo Correa }
+    - { role: Drums, role_es: Batería, names: Christopher Aguilera }
 - src: releases/un-nuevo-origen-art-1.webp
   thumb: releases/un-nuevo-origen-art-2-thumb.webp
   images:

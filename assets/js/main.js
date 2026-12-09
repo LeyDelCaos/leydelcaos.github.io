@@ -162,9 +162,17 @@ document.addEventListener('click', e => {
   const captionOf = link => {
     if (link.dataset.caption) return document.documentElement.lang === 'es' && link.dataset.captionEs || link.dataset.caption;
     const cap = link.closest('figure')?.querySelector('figcaption');
-    const text = cap ? [...cap.children].filter(el => el.getClientRects().length)  // rendered only
-      .map(el => el.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' · ') : '';
-    return text || link.querySelector('img')?.alt || '';
+    if (!cap) return link.querySelector('img')?.alt || '';
+    // A copy in the current language, without links; also shows what the grid hides
+    const lang = document.documentElement.lang;
+    const copy = cap.cloneNode(true);
+    copy.querySelectorAll(`[data-lang]:not([data-lang="${lang}"]), a`).forEach(el => el.remove());
+    const clean = el => el.textContent.replace(/\s+/g, ' ').replace(/ ·\s*$/, '').trim();
+    const parts = [...copy.children];
+    const lines = [parts.filter(el => !el.matches('ul, small')).map(clean).filter(Boolean).join(' · ')];
+    parts.filter(el => el.matches('ul')).forEach(ul => lines.push(...[...ul.children].map(clean)));  // line-up
+    parts.filter(el => el.matches('small')).forEach(el => lines.push(clean(el)));                     // credit
+    return lines.filter(Boolean).join('\n') || link.querySelector('img')?.alt || '';
   };
 
   const show = i => {
