@@ -35,7 +35,7 @@ lineup:
   - { name: Misael Parra, role: Vocals, role_es: Voz }
   - { name: Christian Román, role: Guitar, role_es: Guitarra }
   - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
-  - { name: Diego Castillo, role: Bass, role_es: Bajo }
+  - { name: Karol Araya, role: Bass, role_es: Bajo }
   - { name: Nikolas Guzmán, role: Drums, role_es: Batería }
 credits:
   - role: Original recordings
@@ -91,10 +91,10 @@ lyrics: |
 <div data-lang="en" markdown="1">
 In 2014 we presented **Material Grotesco**, a song that marked an evolution in our sound and a new direction toward more extreme and heavier music. It came out on January 19, 2014, after six years without releasing music, and by then we were already preparing our first full-length album. In November 2015 came its official video, recorded, edited and produced by Eduardo Gonzales Montes and Daniel Loyola López for the show Sonido Negro.
 
-Pablo Herrera Navarro made the original recordings, the band edited and produced it at Estudio Naturalaudio, and the cover art is by Diego Castillo, our bassist at the time. In 2022 it was remastered and added to the special physical edition of [Beffect]({{ '/music/beffect/' | relative_url }}).
+Pablo Herrera Navarro made the original recordings, the band edited and produced it at Estudio Naturalaudio, and the cover art is by Diego Castillo. In 2022 it was remastered and added to the special physical edition of [Beffect]({{ '/music/beffect/' | relative_url }}).
 </div>
 <div data-lang="es" markdown="1">
 En 2014 presentamos **Material Grotesco**, una composición que marcó una evolución en nuestro sonido y una nueva dirección hacia una música más extrema y pesada. Salió el 19 de enero de 2014, después de seis años sin publicar material, y por esos años ya estábamos preparando nuestro primer disco de larga duración. En noviembre de 2015 llegó su video oficial, grabado, editado y producido por Eduardo Gonzales Montes y Daniel Loyola López para el programa Sonido Negro.
 
-Pablo Herrera Navarro hizo las grabaciones originales, la banda lo editó y produjo en Estudio Naturalaudio, y el arte de portada es de Diego Castillo, nuestro bajista de esa época. En 2022 fue remasterizado y sumado a la edición física especial de [Beffect]({{ '/music/beffect/' | relative_url }}).
+Pablo Herrera Navarro hizo las grabaciones originales, la banda lo editó y produjo en Estudio Naturalaudio, y el arte de portada es de Diego Castillo. En 2022 fue remasterizado y sumado a la edición física especial de [Beffect]({{ '/music/beffect/' | relative_url }}).
 </div>

@@ -37,7 +37,7 @@ lineup:
   - { name: Misael Parra, role: Vocals, role_es: Voz }
   - { name: Christian Román, role: Guitar, role_es: Guitarra }
   - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
-  - { name: Eduardo Correa, role: Bass, role_es: Bajo }
+  - { name: Diego Castillo, role: Bass, role_es: Bajo }
   - { name: Christopher Aguilera, role: Drums, role_es: Batería }
 credits:
   - role: Recorded at
@@ -90,14 +90,14 @@ lyrics: |
 <div data-lang="en" markdown="1">
 **Origen** tells of the beginnings of the universe and the first days of humankind, and questions the ideas the world's religions built about how humanity was created. It stands out for its speed and brutal sound.
 
-It was our first single after almost seven years without releasing music, and the result of rebuilding Ley del Caos after changes in the line-up, the rehearsal spaces and our audio gear. We recorded it in 2020, together with [Tierra Bendita]({{ '/music/tierra-bendita/' | relative_url }}), at Caverna Estudios with Mauricio Navarrete; Felipe Cuevas mixed and mastered it at Estudio Arrebol, and the production is our own.
+It was our first single after almost seven years without releasing music, and the result of rebuilding Ley del Caos after changes in the line-up, the rehearsal spaces and our audio gear. We recorded it in 2020, together with [Tierra Bendita]({{ '/music/tierra-bendita/' | relative_url }}), at Caverna Estudios with Mauricio Navarrete, with Diego Castillo on bass; Felipe Cuevas mixed and mastered it at Estudio Arrebol, and the production is our own.
 
-The single came out in January 2021 and the official playthrough video, filmed and edited by Eduardo Correa, followed in February. Our former bassist Diego Castillo also appears in the video. It was the first single from what would become our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
+The single came out in January 2021 and the official playthrough video, filmed and edited by Eduardo Correa, followed in February. Diego Castillo also appears in the video. It was the first single from what would become our album [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
 </div>
 <div data-lang="es" markdown="1">
 **Origen** relata los inicios del universo y la existencia en los comienzos de la humanidad, y cuestiona la idea generada por las distintas religiones del mundo sobre cómo fue creada la humanidad. Destaca por su rapidez y su sonido brutal.
 
-Fue nuestro primer single después de casi siete años sin publicar música, y el resultado de la reestructuración de Ley del Caos tras cambios de integrantes, de salas de ensayo y de equipamiento de audio. La grabamos en 2020, junto a [Tierra Bendita]({{ '/music/tierra-bendita/' | relative_url }}), en Caverna Estudios con Mauricio Navarrete; Felipe Cuevas la mezcló y masterizó en Estudio Arrebol, y la producción es nuestra.
+Fue nuestro primer single después de casi siete años sin publicar música, y el resultado de la reestructuración de Ley del Caos tras cambios de integrantes, de salas de ensayo y de equipamiento de audio. La grabamos en 2020, junto a [Tierra Bendita]({{ '/music/tierra-bendita/' | relative_url }}), en Caverna Estudios con Mauricio Navarrete, con Diego Castillo en el bajo; Felipe Cuevas la mezcló y masterizó en Estudio Arrebol, y la producción es nuestra.
 
-El single salió en enero de 2021 y en febrero llegó el playthrough oficial, con cámaras y edición de Eduardo Correa. En el video también aparece nuestro ex bajista Diego Castillo. Fue el primer single de lo que sería nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
+El single salió en enero de 2021 y en febrero llegó el playthrough oficial, con cámaras y edición de Eduardo Correa. En el video también aparece Diego Castillo. Fue el primer single de lo que sería nuestro disco [Un Nuevo Origen]({{ '/music/un-nuevo-origen/' | relative_url }}).
 </div>

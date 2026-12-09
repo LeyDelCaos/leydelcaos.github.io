@@ -43,6 +43,12 @@ tracks:
   - title: Material Grotesco
     page: /music/material-grotesco/
     physical_only: true
+lineup:
+  - { name: Misael Parra, role: Vocals, role_es: Voz }
+  - { name: Christian Román, role: Guitar, role_es: Guitarra }
+  - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
+  - { name: Karol Araya, role: Bass, role_es: Bajo }
+  - { name: Nikolas Guzmán, role: Drums, role_es: Batería }
 artwork:
   - image: releases/beffect.webp
     caption: Remaster cover (2022)
