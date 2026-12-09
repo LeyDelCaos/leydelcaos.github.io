@@ -66,7 +66,7 @@ In August 2007 we went into Estudios Backstage to record "Gore Orgasmo" with Rob
 
 That was the starting point. We went back to Estudios Backstage and Roberto Pérez to record **Beffect**, our first official EP, which we released on July 30, 2008. The name is short for *Butterfly Effect*, after the famous metaphor from chaos theory. The EP took shape with "Apocalipsis776", "Death Blast" and "Revenge of Hate", plus "Gore Orgasmo". Between the songs we recorded interludes with audio from the original film version of *IT*.
 
-Back then, our youth and musical inexperience kept us from the final goal: physical copies, a launch and live shows to present it.
+Back then, our youth and musical inexperience kept us from the final goal: physical copies, a launch and live shows to present it. Even so, in 2009 "Gore Orgasmo" made it onto the compilation CD *Escudo Power Party Vol. 20*, and we played the event at Rock Guitarras.
 
 Years later, with all that experience behind us, we decided to bring it back. In 2022 we refreshed its image, replacing the original 2008 cover with new art by Eduardo Correa, and Daniel Soto, musician and sound engineer, remastered the songs and greatly improved their sound. The special physical edition adds "Material Grotesco", a 2014 single, also remastered and only available in that format.
 
@@ -80,7 +80,7 @@ En agosto de 2007 entramos a Estudios Backstage a grabar «Gore Orgasmo» con Ro
 
 Ese fue el punto de partida. Volvimos a Estudios Backstage con Roberto Pérez para grabar **Beffect**, nuestro primer EP oficial, que publicamos el 30 de julio de 2008. El nombre es la abreviación de *Butterfly Effect*, inspirado en el famoso «efecto mariposa», una metáfora de la teoría del caos. El EP tomó forma con «Apocalipsis776», «Death Blast» y «Revenge of Hate», y se sumó «Gore Orgasmo». Entre cada canción grabamos interludios con audios de la versión antigua de la película *IT*.
 
-En esos años, nuestra juventud e inmadurez musical no nos dejaron llegar al objetivo final: sacar copias físicas, hacer un lanzamiento y presentarlo en vivo.
+En esos años, nuestra juventud e inmadurez musical no nos dejaron llegar al objetivo final: sacar copias físicas, hacer un lanzamiento y presentarlo en vivo. Aun así, en 2009 «Gore Orgasmo» llegó al CD recopilatorio *Escudo Power Party Vol. 20*, y tocamos en el evento en Rock Guitarras.
 
 Hoy, con la experiencia de todos estos años, quisimos revivirlo. En 2022 refrescamos su imagen y reemplazamos la portada original de 2008 por un arte nuevo de Eduardo Correa, y Daniel Soto, músico e ingeniero en sonido, remasterizó las canciones mejorando ampliamente su sonido. La edición física especial suma «Material Grotesco», single de 2014, también remasterizado y disponible solo en ese formato.
 

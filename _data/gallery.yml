@@ -18,6 +18,7 @@
 # Gallery photos, newest first. Files live in /assets/img/gallery/:
 #   src: the full photo (opens when clicked) · thumb: square 600×600 crop for the grid
 #   caption / caption_es: what the photo shows (also its alt text) · year: optional
+#   credit / credit_es: who made the image, shown under the caption (optional)
 - src: gallery/2026-band.webp
   thumb: gallery/2026-band-thumb.webp
   caption: Line-up 2026
@@ -28,6 +29,13 @@
   caption: Line-up 2023
   caption_es: Formación 2023
   year: 2023
+- src: gallery/2009-escudo-power-party-vol20.webp
+  thumb: gallery/2009-escudo-power-party-vol20-thumb.webp
+  caption: "Escudo Power Party Vol. 20 compilation CD, with \"Gore Orgasmo\""
+  caption_es: "CD recopilatorio Escudo Power Party Vol. 20, con «Gore Orgasmo»"
+  year: 2009
+  credit: Cover art by Escudo · image upscaled with AI
+  credit_es: Arte de portada de Escudo · imagen reescalada con IA
 - src: gallery/2009-rock-guitarras-misael.webp
   thumb: gallery/2009-rock-guitarras-misael-thumb.webp
   caption: Misael Parra live at Escudo Power Party Vol. 20, Rock Guitarras

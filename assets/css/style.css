@@ -518,6 +518,7 @@ a.card:hover { transform: translateY(-2px); }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(.5); transition: filter .2s, transform .3s; }
 .gallery figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
 .gallery-year { font-weight: 700; color: var(--accent); }
+.gallery-credit { display: block; margin-top: 2px; font-size: .8rem; opacity: .8; }
 
 /* Gallery videos */
 .video-gallery { display: grid; gap: 24px 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }

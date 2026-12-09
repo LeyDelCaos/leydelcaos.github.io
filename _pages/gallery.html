@@ -40,10 +40,11 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
         {% assign src = '/assets/img/' | append: p.src | relative_url %}
         {% assign thumb = p.thumb | default: p.src %}
         <figure>
-          <a href="{{ src }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption }}" width="600" height="600" loading="lazy"></a>
+          <a href="{{ src }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption | escape }}" width="600" height="600" loading="lazy"></a>
           <figcaption>
             <span data-es="{{ p.caption_es | default: p.caption | escape }}">{{ p.caption }}</span>
             {%- if p.year %} <span class="gallery-year">{{ p.year }}</span>{% endif %}
+            {%- if p.credit %}<small class="gallery-credit" data-es="{{ p.credit_es | default: p.credit | escape }}">{{ p.credit }}</small>{% endif %}
           </figcaption>
         </figure>
       {% endfor %}
