@@ -28,9 +28,6 @@ links:
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_ni0ZRhaWV09FGu9WWo9eNT93GMXr9nJro"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_njd4fvgZNJS8zs2BglmSSWAdCrK4L-VZs"
 video: IM-RduRQ6Oc
-videos:
-  - { id: svN_PVg2WaA, title: "Visual effect video (2022)", title_es: "Video visual (2022)", type: visual }
-  - { id: d_rQliNafDg, title: "Live at Back The Fuck Up 7 (2016)", title_es: "En vivo en Back The Fuck Up 7 (2016)", type: live }
 tracks:
   - title: Posesión Infernal
     spotify: "https://open.spotify.com/track/4RG2esLh0Zu3mQyPXOTg8H"

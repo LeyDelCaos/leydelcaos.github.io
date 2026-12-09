@@ -63,7 +63,8 @@ include:
 #   links: spotify, youtube_music, youtube, bandcamp… (empty or missing links are hidden)
 #   video: YouTube video ID for a video section (optional)
 #   video_type: official (default), lyric, playthrough, live, visual or studio; sets the section title
-#   videos: list of { id, title, title_es, type } for a "Videos" grid (optional)
+#   videos: list of { id, title, title_es, type } for a "Videos" grid (optional); without it, the
+#     page lists the other videos in _data/videos.yml whose release is this page
 #   making_of: same, for a "How it was recorded" section of studio videos (optional)
 #   panorama: list of images under /assets/img/ shown side by side at the top (optional)
 #   album: URL of the album page this single belongs to, e.g. /music/un-nuevo-origen/ (optional)

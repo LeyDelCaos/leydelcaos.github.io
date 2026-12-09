@@ -28,8 +28,6 @@ links:
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_mzMNPRhlf2wh9L_Vns7kJ_t-WL0cnFR04"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_lt844eNHPxzCfdWCXlQQa7O7jwpgWQJFY"
 video: t_KcCoGcRLY
-videos:
-  - { id: xbTq2fg6u7M, title: "Live at the Un Nuevo Origen launch (2023), ft. Karol Araya and Nikolas Guzmán", title_es: "En vivo en el lanzamiento de Un Nuevo Origen (2023), ft. Karol Araya y Nikolas Guzmán", type: live }
 tracks:
   - title: Material Grotesco
     spotify: "https://open.spotify.com/track/7t7iaFOofqvn4dqyRCvjyk"

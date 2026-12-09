@@ -114,6 +114,20 @@ layout: default
       {% endfor %}
     </div>
   </section>
+  {% else %}
+    {%- comment -%} Otherwise: every other video of this release from _data/videos.yml (teasers, live…) {%- endcomment -%}
+    {% assign related = "" | split: "" %}
+    {% for group in site.data.videos %}{% for v in group[1] %}
+      {% if v.release == r.slug and v.id != r.video %}{% assign related = related | push: v %}{% endif %}
+    {% endfor %}{% endfor %}
+    {% if related.size > 0 %}
+    <section class="release-videos">
+      <h2 class="release-h2" data-i18n="videos">{{ t.videos }}</h2>
+      <div class="video-gallery">
+        {% for v in related %}{% include video-thumb.html video=v no_release=true %}{% endfor %}
+      </div>
+    </section>
+    {% endif %}
   {% endif %}
 
   {% if r.making_of %}

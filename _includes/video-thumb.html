@@ -17,6 +17,7 @@
   Usage: {% include video-thumb.html video=v %}
   A YouTube video as its thumbnail; main.js swaps in the player on click.
   video: { id, title, title_es (optional), type, year (optional), release (optional) }
+  no_release=true hides the link to the release (on its own page)
 {%- endcomment -%}
 {% assign t = site.data.i18n.en %}
 {% assign v = include.video %}
@@ -29,6 +30,6 @@
   <figcaption>
     <strong{% if v.title_es %} data-es="{{ v.title_es | escape }}"{% endif %}>{{ v.title }}</strong>
     <span class="video-meta"><span data-i18n="{{ v_key }}">{{ t[v_key] }}</span>{% if v.year %} · {{ v.year }}{% endif %}
-    {%- if v.release %} · <a href="{{ '/music/' | append: v.release | append: '/' | relative_url }}" data-i18n="video_release">{{ t.video_release }}</a>{% endif %}</span>
+    {%- if v.release and include.no_release != true %} · <a href="{{ '/music/' | append: v.release | append: '/' | relative_url }}" data-i18n="video_release">{{ t.video_release }}</a>{% endif %}</span>
   </figcaption>
 </figure>
