@@ -471,7 +471,11 @@ a.card:hover { transform: translateY(-2px); }
 .show-flyer:hover { border-color: var(--accent); }
 .show-flyer:hover img { transform: scale(1.05); }
 .show.past { opacity: .55; }
-.show.past .btn-tickets, .show.past .btn-whatsapp, .show.past .show-action .btn-sm { display: none; }
+.show.past .btn-tickets, .show.past .btn-whatsapp, .show.past .show-action .btn-sm, .show.past .show-action .tag { display: none; }
+/* Past shows: only the date, place, flyer, story and line-up; no times, prices or links */
+.show.past .show-meta { display: none; }
+.show.past span.show-location:hover { color: var(--muted); }
+.show.past span.show-location span { text-decoration: none; }
 .show-date .day.year { font-size: 1.9rem; }
 /* "More info" panel: full flyer, description and line-up */
 .btn-more { justify-content: center; border-radius: var(--radius); min-height: 40px; text-transform: uppercase; letter-spacing: .08em; }

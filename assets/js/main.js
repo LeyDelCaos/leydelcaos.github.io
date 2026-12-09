@@ -105,6 +105,13 @@ if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system
   [...upcoming.children].forEach(show => {
     if (show.dataset.date >= today) return;
     show.classList.add('past');
+    // Past shows keep the place as plain text, without the map link
+    show.querySelectorAll('a.show-location').forEach(link => {
+      const place = document.createElement('span');
+      place.className = link.className;
+      place.append(...link.childNodes);
+      link.replaceWith(place);
+    });
     past ? past.prepend(show) : show.remove();  // newest past show first
   });
 

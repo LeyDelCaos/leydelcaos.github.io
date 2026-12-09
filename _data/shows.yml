@@ -33,6 +33,10 @@
 # sold_out: true to show "Sold out" instead of the tickets button
 # about, about_es: longer description for the "More info" panel, in English and Spanish (optional)
 # lineup: bands playing, in order (optional); each one with name, and note / note_es (optional)
+#
+# Past shows only show the date, place, flyer, note, story and line-up: once a show has
+# passed its time, prices, ticket and WhatsApp buttons and map link are hidden, so they
+# aren't needed when adding a show that already happened.
 
 
 - date: 2009-01-01
@@ -74,8 +78,6 @@
   venue: Bar Óxido
   address: Purísima 284, Recoleta
   city: Santiago, RM, Chile
-  time: "21:00"
-  price: "$5.000 CLP"
   flyer: shows/2026-04-17-delterror-la-locura.webp
   tickets: ""
   about: >-
@@ -94,7 +96,6 @@
   venue: Sala FAQ Record
   address: San Diego 1663
   city: Santiago, RM, Chile
-  time: "19:30"
   flyer: shows/2026-11-27-sala-faq-record.webp
   tickets: ""
   about: >-
