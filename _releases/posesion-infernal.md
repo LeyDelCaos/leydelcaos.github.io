@@ -31,6 +31,15 @@ video: IM-RduRQ6Oc
 tracks:
   - title: Posesión Infernal
     spotify: "https://open.spotify.com/track/4RG2esLh0Zu3mQyPXOTg8H"
+other_artwork:
+  - image: releases/posesion-infernal-art-1.webp
+    thumb: releases/posesion-infernal-art-1-thumb.webp
+    caption: Artwork by Eduardo Correa
+    caption_es: Arte de Eduardo Correa
+  - image: releases/posesion-infernal-art-2.webp
+    thumb: releases/posesion-infernal-art-2-thumb.webp
+    caption: Artwork by Eduardo Correa
+    caption_es: Arte de Eduardo Correa
 credits:
   - role: Pre-production, recording, mixing and mastering (Nov 2021 – Jul 2022)
     role_es: Preproducción, grabación, mezcla y masterización (nov 2021 – jul 2022)
@@ -43,6 +52,9 @@ credits:
     name: Eduardo Correa
   - role: Cover art
     role_es: Arte de portada
+    name: Eduardo Correa
+  - role: Additional artwork
+    role_es: Artes adicionales
     name: Eduardo Correa
 lineup:
   - { name: Misael Parra, role: Vocals, role_es: Voz }
@@ -60,7 +72,7 @@ It is the first song in our history written with the complete line-up, and the s
 
 The lyrics tell of demonic specters hunting people whose souls are good and free of sin, because their spirits are the closest to God: those with a strong faith in the church and in the God of the Bible. Dark energies cross the portal of hell so the specters can devour souls without end.
 
-We were already playing it live in 2016, at Back The Fuck Up 7 in Club Other Side. The studio version came out on August 11, 2022 with a visual effect video designed and created by Eduardo Correa, and on December 30, 2022 the official video followed, with cameras, editing and art direction also by Eduardo. Cristian Olivares, musician and producer, handled pre-production, recording, mixing and mastering at Audiocustom studios between November 2021 and July 2022.
+We were already playing it live in 2016, at Back The Fuck Up 7 in Club Other Side. The studio version came out on August 11, 2022 with a visual effect video designed and created by Eduardo Correa, and on December 30, 2022 the official video followed, with cameras, editing and art direction also by Eduardo, who also created the cover and two more artworks for the song. Cristian Olivares, musician and producer, handled pre-production, recording, mixing and mastering at Audiocustom studios between November 2021 and July 2022.
 
 </div>
 
@@ -72,6 +84,6 @@ Es la primera canción creada en nuestra historia con la formación completa, y 
 
 La letra relata la existencia de espectros demoníacos que buscan a personas de alma buena y pura de pecado, porque sus espíritus son los más cercanos a Dios: los que tienen una fe muy fuerte en la iglesia y en el Dios de la Biblia. Energías oscuras atraviesan el portal del averno para que los espectros devoren almas sin parar.
 
-Ya la tocábamos en vivo en 2016, en Back The Fuck Up 7 en Club Other Side. La versión de estudio salió el 11 de agosto de 2022 con un video visual diseñado y creado por Eduardo Correa, y el 30 de diciembre de 2022 llegó el video oficial, con cámaras, edición y producción artística también de Eduardo. Cristian Olivares, músico y productor, se encargó de la preproducción, grabación, mezcla y masterización en estudios Audiocustom entre noviembre de 2021 y julio de 2022.
+Ya la tocábamos en vivo en 2016, en Back The Fuck Up 7 en Club Other Side. La versión de estudio salió el 11 de agosto de 2022 con un video visual diseñado y creado por Eduardo Correa, y el 30 de diciembre de 2022 llegó el video oficial, con cámaras, edición y producción artística también de Eduardo, quien además creó la portada y dos artes más para la canción. Cristian Olivares, músico y productor, se encargó de la preproducción, grabación, mezcla y masterización en estudios Audiocustom entre noviembre de 2021 y julio de 2022.
 
 </div>

@@ -43,6 +43,24 @@
     - { role: Guitars, role_es: Guitarras, names: Christian Román · Daniel Soto }
     - { role: Bass, role_es: Bajo, names: Eduardo Correa }
     - { role: Drums, role_es: Batería, names: Christopher Aguilera }
+- src: releases/tierra-bendita-art-1.webp
+  thumb: releases/tierra-bendita-art-1-thumb.webp
+  images:
+    - releases/tierra-bendita-art-1.webp
+    - releases/tierra-bendita-art-2.webp
+  caption: Tierra Bendita artworks
+  caption_es: Artes de Tierra Bendita
+  credit: By Eduardo Correa
+  credit_es: De Eduardo Correa
+- src: releases/posesion-infernal-art-1.webp
+  thumb: releases/posesion-infernal-art-2-thumb.webp
+  images:
+    - releases/posesion-infernal-art-1.webp
+    - releases/posesion-infernal-art-2.webp
+  caption: Posesión Infernal artworks
+  caption_es: Artes de Posesión Infernal
+  credit: By Eduardo Correa
+  credit_es: De Eduardo Correa
 - src: releases/un-nuevo-origen-art-1.webp
   thumb: releases/un-nuevo-origen-art-2-thumb.webp
   images:
