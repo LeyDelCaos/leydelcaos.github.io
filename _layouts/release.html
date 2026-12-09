@@ -81,7 +81,10 @@ layout: default
           {% for track in r.tracks %}
             <li>
               <span class="track-title">
-                {% if track.page %}<a href="{{ track.page | relative_url }}">{{ track.title }}</a>{% elsif track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
+                {%- comment -%} The song's own page (lyrics, videos) when there is one {%- endcomment -%}
+                {% assign song = site.songs | where: "title", track.title | first %}
+                {% if song %}<a href="{{ song.url | relative_url }}">{{ track.title }}</a>{% elsif track.page %}<a href="{{ track.page | relative_url }}">{{ track.title }}</a>{% elsif track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
+                {% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}
                 {% if track.explicit %}<span class="explicit" title="Explicit">E</span>{% endif %}
                 {% if track.physical_only %}<span class="tag tag-plain track-tag" data-i18n="physical_only">{{ t.physical_only }}</span>{% endif %}
               </span>
@@ -149,13 +152,16 @@ layout: default
     <ol class="song-notes">
       {% for track in r.tracks %}{% if track.about %}
         <li>
-          <h3>{% if track.page %}<a class="release-link" href="{{ track.page | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}</h3>
+          {% assign song = site.songs | where: "title", track.title | first %}
+          <h3>{% if song %}<a class="release-link" href="{{ song.url | relative_url }}">{{ track.title }}</a>{% elsif track.page %}<a class="release-link" href="{{ track.page | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}{% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}</h3>
           <p><span data-lang="en">{{ track.about }}</span><span data-lang="es">{{ track.about_es | default: track.about }}</span></p>
         </li>
       {% endif %}{% endfor %}
     </ol>
   </section>
   {% endif %}
+
+  {% include lyrics.html item=r %}
 
   {% if r.lineup %}
   <section class="release-lineup">
@@ -207,6 +213,8 @@ layout: default
     </dl>
   </section>
   {% endif %}
+
+  {% if album %}{% include album-songs.html album=album current=r.title %}{% endif %}
 
   <p><a class="btn btn-ghost" href="{{ '/music/' | relative_url }}">← <span data-i18n="back_to_music">{{ t.back_to_music }}</span></a></p>
 </div>

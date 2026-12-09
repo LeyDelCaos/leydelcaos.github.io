@@ -19,8 +19,9 @@
 #   type: official, lyric, playthrough, visual, audio, live, studio or teaser (sets the label)
 #   year: when it was published, or when the show took place for live videos
 #   release: slug of the release page it belongs to, e.g. origen (optional, adds a link)
+#   song: slug of the song page it belongs to, under _songs/ (optional)
 music:
-  - { id: cCm7oaCr158, title: Psicosis, type: lyric, year: 2024, release: un-nuevo-origen }
+  - { id: cCm7oaCr158, title: Psicosis, type: lyric, year: 2024, release: un-nuevo-origen, song: psicosis }
   - { id: cJTcDLG7SxY, title: Instintivo, type: official, year: 2023, release: instintivo }
   - { id: IM-RduRQ6Oc, title: Posesión Infernal, type: official, year: 2022, release: posesion-infernal }
   - { id: svN_PVg2WaA, title: Posesión Infernal, type: visual, year: 2022, release: posesion-infernal }
@@ -31,8 +32,8 @@ music:
   - { id: rAjGm2a-sEM, title: Material Grotesco, type: audio, year: 2014, release: material-grotesco }
 live:
   - { id: xbTq2fg6u7M, title: "Material Grotesco · Un Nuevo Origen launch, ft. Karol Araya and Nikolas Guzmán", title_es: "Material Grotesco · Lanzamiento de Un Nuevo Origen, ft. Karol Araya y Nikolas Guzmán", type: live, year: 2023, release: material-grotesco }
-  - { id: shXnkGulYMk, title: "Toque de Queda · Un Nuevo Origen launch, ft. Juan Vejar", title_es: "Toque de Queda · Lanzamiento de Un Nuevo Origen, ft. Juan Vejar", type: live, year: 2023, release: un-nuevo-origen }
-  - { id: WLp7RqpgGOQ, title: "Toque de Queda · BTFU Show Road to X", type: live, year: 2023, release: un-nuevo-origen }
+  - { id: shXnkGulYMk, title: "Toque de Queda · Un Nuevo Origen launch, ft. Juan Vejar", title_es: "Toque de Queda · Lanzamiento de Un Nuevo Origen, ft. Juan Vejar", type: live, year: 2023, release: un-nuevo-origen, song: toque-de-queda }
+  - { id: WLp7RqpgGOQ, title: "Toque de Queda · BTFU Show Road to X", type: live, year: 2023, release: un-nuevo-origen, song: toque-de-queda }
   - { id: d_rQliNafDg, title: "Posesión Infernal · Back The Fuck Up 7", type: live, year: 2016, release: posesion-infernal }
 studio:
   - { id: LYV_cPNadGA, title: "Recording Un Nuevo Origen · Final chapter: vocals, bass and guitars", title_es: "Grabación de Un Nuevo Origen · Capítulo final: voces, bajos y guitarras", type: studio, year: 2023, release: un-nuevo-origen }

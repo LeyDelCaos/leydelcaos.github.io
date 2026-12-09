@@ -53,6 +53,41 @@ lineup:
   - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
   - { name: Eduardo Correa, role: Bass, role_es: Bajo }
   - { name: Christopher Aguilera, role: Drums, role_es: Batería }
+lyrics_by: Misael Parra
+note: "A message to people not to follow the steps of past human generations, but to find another way to make things work and create a new era."
+note_es: "Letra basada en un mensaje a las personas, de no seguir los mismos pasos de la generación humana del pasado; la idea es buscar otro camino de cómo hacer que las cosas funcionen y crear una nueva era."
+lyrics: |
+  ¡No funciona lo que creaste!
+  ¡No funciona lo que hiciste!
+  piensas contener la rabia
+  y contener la ira
+
+  ¡Lo que ya no puedes detener!
+  ¡Detener! ¡Ya no puedes!
+  ¡Lo que ya no puedes detener!
+  ¡Detener! ¡Ya no puedes!
+
+  El Instinto retoma su inicio
+  Despertar tu mente
+  Acaba con tu esquema.
+
+  ¡No funciona lo que creaste!
+  ¡No funciona lo que hiciste!
+  Piensas contener la rabia
+  y contener la ira
+
+  La herencia de tu doctrina impuesta.
+  Causan que tus acciones sean ¡incorrectas!
+
+  ¡Puedes crear!
+  Un gran imperio y poder luchar
+  Despertando donde no existan
+  Los antepasados con caminos no marcados.
+
+  ¡Sigue los caminos, que no están marcados!
+
+  ¡Lo que ya no puedes detener!
+  ¡Detener! ¡Ya no puedes!
 ---
 
 <div data-lang="en" markdown="1">

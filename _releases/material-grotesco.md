@@ -50,6 +50,43 @@ credits:
   - role: Official video (2015)
     role_es: Video oficial (2015)
     name: Sonido Negro · Eduardo Gonzales Montes · Daniel Loyola López
+note: "Horror born on a screen: zombies, monsters and demons created by a director fill a sick mind with death, until fiction matches reality and humanity is wiped out."
+note_es: "Un horror nacido de una pantalla: zombies, monstruos y demonios creados por un director llenan de muerte una mente enferma, hasta que la ficción iguala lo real y la humanidad es eliminada."
+lyrics: |
+  ¡Cabezas! tripas! piernas!
+  Personas mutiladas
+  Cubiertas de horror
+
+  Zombies que corren y persiguen a la gente
+  Comiendo de carne
+  Bebiendo de su sangre
+  Monstruos engendros y demonios
+  Creados por gente que llena mi mente de muerte
+
+  Monstruos creados desde un monitor
+  Creados por un director
+  Que llenan mi mente de muerte
+  ¡Que llenan mi mente de muerte!
+
+  Pedazos de humano
+  esparcidos por todo el maldito lugar!
+  Burn!
+
+  Los días interminables que pasan
+  Por una mente enferma
+  Que comienza a crear todo el dolor
+
+  El miedo excedió he infecta
+  A la humanidad
+
+  La ficción iguala lo real
+  Con pedazos de humano
+
+  Pedazos de humano
+  ¡Esparcidos por todo el maldito lugar!
+
+  La humanidad eliminada
+  ¡Por una mente ancestral!
 ---
 <div data-lang="en" markdown="1">
 In 2014 we presented **Material Grotesco**, a song that marked an evolution in our sound and a new direction toward more extreme and heavier music. It came out on January 19, 2014, after six years without releasing music, and by then we were already preparing our first full-length album. In November 2015 came its official video, recorded, edited and produced by Eduardo Gonzales Montes and Daniel Loyola López for the show Sonido Negro.

@@ -55,6 +55,37 @@ credits:
   - role: Cover art
     role_es: Arte de portada
     name: Eduardo Correa
+lyrics_by: Misael Parra
+note: "The origin of the universe and the beginnings of humankind, questioning the idea the church built in Genesis (the Bible, before and after Christ)."
+note_es: "Letra relata el origen del universo, la existencia en los inicios de la humanidad y el cuestionamiento a la idea generada por la iglesia en el Génesis (la Biblia antes de Cristo y después de Cristo)."
+lyrics: |
+  Cataclismo cósmico según la teoría del big-bang.
+  Una fuerza explosiva de energía en libertad llamada universo.
+
+  Materia de radiación, fracciones de tiempo, energía y evolución...
+  ¿Inmenso poder de un dios?
+
+  Nuestro origen y la existencia de la humanidad.
+  ¿Cuántos siglos? ¿Cuántos años?
+  Un tiempo incierto para evolucionar.
+
+  Nuestro origen y la existencia de la humanidad.
+  ¿Cuántos siglos? ¿Cuántos años?
+  Un tiempo incierto para evolucionar.
+
+  El antiguo testamento que contradice todo conocimiento.
+
+  La contradicción del génesis,
+  la religión se transforma en una legión que domina todo desde la creación.
+
+  ¿Dónde está nuestra evolución?
+  No somos la única especie que aquí vivió.
+  Descubriendo la verdad en 100 años más.
+  ¡En 100 años más!
+
+  Desde el Origen
+  La verdad se sabrá
+  Desde el Origen
 ---
 <div data-lang="en" markdown="1">
 **Origen** tells of the beginnings of the universe and the first days of humankind, and questions the ideas the world's religions built about how humanity was created. It stands out for its speed and brutal sound.

@@ -81,10 +81,15 @@ collections:
   releases:
     output: true
     permalink: /music/:name/
+  songs:
+    output: true
+    permalink: /songs/:name/
 
 defaults:
   - scope: { path: "", type: releases }
     values: { layout: release }
+  - scope: { path: "", type: songs }
+    values: { layout: song }
 
 # Plugins supported by GitHub Pages
 plugins:

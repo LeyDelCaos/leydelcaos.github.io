@@ -63,15 +63,18 @@ tracks:
     about: A call not to follow the steps of today's era of mankind, which has wiped out flora and fauna through politics and technology, and to find another path toward a new era.
     about_es: Un llamado a no seguir los pasos de la era actual del hombre, que ha acabado con flora y fauna por decisiones políticas y tecnológicas, y a buscar otro camino hacia una nueva era.
   - title: Ley del Caos
+    explicit: true
     about: Based on the theory that machines and technology will destroy humanity, in the error of the dominion of the Catholic Church and the billionaire elite who deny the spiritual existence of our ancestors.
     about_es: Basada en la teoría de que las máquinas y la tecnología destruirán a la humanidad, en el error del dominio de la iglesia católica y de la élite de multimillonarios que niegan la existencia espiritual de nuestros ancestros.
   - title: Degradado
     about: The devastating psychological aftermath of the pandemic, with people locked in and unable to go out, when the worst of human beings surfaced.
     about_es: Las consecuencias psicológicas y devastadoras que dejó la pandemia, con personas encerradas y privadas de salir, momento en que aflora lo peor del ser humano.
   - title: Psicosis
+    explicit: true
     about: A serial killer held in a psychiatric hospital wakes up every day without understanding what he did, drugged with sedatives to control his fits of rage.
     about_es: Un asesino en serie internado en un hospital psiquiátrico despierta cada día sin comprender nada de lo que hizo, dopado con sedantes y anestésicos para controlar sus ataques de ira.
   - title: Toque de Queda
+    featuring: Juan Vejar
     about: The album's closing song, based on the real events of October 19, 2019 in Santiago, Chile.
     about_es: La canción que cierra el disco, basada en los hechos reales ocurridos el 19 de octubre de 2019 en Santiago de Chile.
 lineup:

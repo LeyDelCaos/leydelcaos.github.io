@@ -637,3 +637,19 @@ a.card:hover { transform: translateY(-2px); }
 .notfound-logo { display: block; width: min(520px, 100%); height: auto; margin: 0 auto 24px; filter: var(--logo-filter); }
 .notfound-code { font-family: var(--display); font-size: clamp(6rem, 25vw, 12rem); line-height: 1; margin: 0; color: var(--accent); }
 .notfound .hero-actions { justify-content: center; }
+
+/* Song pages */
+.song-head .release-cover { max-width: 280px; }
+.lyrics {
+  max-width: 62ch; padding: 24px 28px; white-space: pre-line;
+  font-size: 1.05rem; line-height: 1.75; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius);
+}
+.lyrics-credit { margin: 12px 0 0; font-size: .85rem; color: var(--muted); }
+.song-about .lead, .song-story .lead { max-width: 62ch; margin: 0; }
+.tracklist li.is-current .track-title { color: var(--accent); font-weight: 700; }
+.song-index { display: grid; gap: 32px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.song-index h3 { margin: 0 0 10px; }
+.song-index h3 small { font-family: var(--body); font-size: .85rem; color: var(--muted); }
+.track-ft { font-size: .8em; color: var(--muted); }
+.song-ft { margin: -2px 0 10px; font-family: var(--display); font-size: 1.4rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }

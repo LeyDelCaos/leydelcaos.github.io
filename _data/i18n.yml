@@ -75,6 +75,12 @@ en:
   videos_studio: In the studio
   videos_teasers: Teasers
   making_of: How it was recorded
+  song: Song
+  lyrics: Lyrics
+  about_song: About the song
+  about_lyrics: About the lyrics
+  lyrics_by: "Lyrics by"
+  all_songs: Songs and lyrics
   lightbox_close: Close
   lightbox_prev: Previous image
   lightbox_next: Next image
@@ -142,6 +148,12 @@ es:
   videos_studio: En el estudio
   videos_teasers: Teasers
   making_of: Así se grabó
+  song: Canción
+  lyrics: Letra
+  about_song: Sobre la canción
+  about_lyrics: Sobre la letra
+  lyrics_by: "Letra de"
+  all_songs: Canciones y letras
   lightbox_close: Cerrar
   lightbox_prev: Imagen anterior
   lightbox_next: Imagen siguiente

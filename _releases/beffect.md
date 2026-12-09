@@ -33,10 +33,13 @@ videos:
 tracks:
   - title: Apocalipsis776
   - title: Death Blast
+    explicit: true
   - title: Revenge of Hate
     explicit: true
   - title: Gore Orgasmo
+    explicit: true
   - title: Material Grotesco
+    page: /music/material-grotesco/
     physical_only: true
 artwork:
   - image: releases/beffect.webp

@@ -62,6 +62,47 @@ lineup:
   - { name: Daniel Soto, role: Guitar, role_es: Guitarra }
   - { name: Eduardo Correa, role: Bass, role_es: Bajo }
   - { name: Christopher Aguilera, role: Drums, role_es: Batería }
+lyrics_by: Misael Parra
+note: "Demonic possession of people with a very strong faith in the church and the God of the Bible: spiritual and mental portals through which spawn seek a way into the world to devour souls."
+note_es: "Letra relata la existencia de posesiones demoníacas de personas con una fe muy fuerte a la iglesia y al dios de la biblia, portales espirituales y mentales donde los engendros buscan un acceso al mundo para devorar almas."
+lyrics: |
+  Dejaré caer
+  Sobre quiénes ven
+  La luz del Dios
+  Desa…Desaparece!!
+  Comienza a dominar
+  La luz del Dios
+  Desaparece entre la niebla
+
+  Soy el espectro
+  Que reparte el miedo
+  Cuando la luz del Dios
+  Comienza a dominar
+  ¡¡Toda la bondad!!, ¡¡sin piedad!!
+
+  Cuando comienza a cantar
+  La ofrenda, la ofrenda caerá
+  y el espíritu será absorbido
+  por el miedo y el odio
+  ¡¡Que transformará tu alma!!
+  Cuando comienza a cantar
+  La ofrenda, la ofrenda caerá
+  y el espíritu será...
+
+  Gran poder que nació
+  Provocado tan solo por este dolor
+  Gran poder que nació
+  Provocado tan solo por este dolor
+  Sin motivo, ni destino, ¡ni color!
+
+  ¡Sobrevivir a la posesión!
+
+  No vivirás, llamas del averno
+  No hay amor, no hay bondad
+  ¡No existirá jamás!
+
+  ¡Dominará tu alma!
+  ¡Esto es posesión Infernal!
 ---
 
 <div data-lang="en" markdown="1">

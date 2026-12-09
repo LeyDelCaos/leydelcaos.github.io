@@ -66,6 +66,66 @@ credits:
   - role: Additional artwork
     role_es: Artes adicionales
     name: Eduardo Correa
+lyrics_by: Misael Parra
+note: "One of the theories of human extinction, where the earth itself and animal species wipe out everything in their path, as the planet becomes uninhabitable through climate and earth changes caused by the damage humankind has done."
+note_es: "Letra relata una de las teorías existentes del exterminio humano, donde la misma tierra y especies de animales acaban con todo a su paso, haciéndose un lugar inhabitable debido a los cambios climáticos y terrestres causados por daños hechos por el hombre."
+lyrics: |
+  Efecto invernadero
+  Te ahoga a cada paso y te sofoca
+  Calentamiento global
+  Que mata a cada vivo de esta tierra
+  La infección del mundo
+  Son todos los humanos que la repletan
+  Ya no existe especie
+  ¡Solo esperar tu final igual que todos!
+
+  Ya no hay recursos solo hay sangre y muerte
+  Ya no queda ecosistema ni atmósfera terrestre.
+  Tus pulmones no funcionan espera asfixiarte
+  Ya no queda ecosistema ni atmósfera terrestre.
+
+  Morirás
+  Acabarás
+  Muerto en vida
+  Matarás
+  A cada ser
+
+  Toda especie se aniquilará hasta el final.
+
+  Las actividades humanas acabarán con tu hogar.
+  Cada animal de esta tierra, humanos devorarán.
+
+  Sangre - muerte
+  solo muerte
+  solo desolación
+  solo destrucción
+  solo muerte
+  solo desolación
+  solo destrucción
+
+  ¡La muerte adorna mi pared!
+
+  Mira su normalidad
+  Mira su ética
+  Es una gran mentira
+  Como el mundo
+  ¡¡¡Les permite ser!!!
+
+  Ya verás cuando las cosas se tuerzan
+  Los civilizados se matarán.
+  No soy un monstruo,
+  Solo voy un pie adelante.
+
+  Las actividades humanas acabarán con tu hogar.
+  Cada animal de esta tierra, humanos devorarán.
+
+  Sangre - muerte
+  solo muerte
+  solo desolación
+  solo destrucción
+  solo muerte
+  solo desolación
+  solo destrucción.
 ---
 <div data-lang="en" markdown="1">
 **Tierra Bendita** is about one of the theories of human extinction: our planet wipes out everything in its path and becomes uninhabitable, through climate and geological changes caused by the damage humankind has done.

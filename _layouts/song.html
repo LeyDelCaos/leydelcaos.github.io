@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{%- comment -%}
+  Page of a song without a single of its own, from a file in _songs/: its lyrics, what they
+  are about, its videos (from _data/videos.yml, by "song") and the rest of its album or EP.
+  Singles show their lyrics on their release page instead.
+{%- endcomment -%}
+{% assign t = site.data.i18n.en %}
+{% assign s = page %}
+{% assign album_url = '/music/' | append: s.album | append: '/' %}
+{% assign album = site.releases | where: "url", album_url | first %}
+{% assign album_track = album.tracks | where: "title", s.title | first %}
+
+<section class="hero page-hero release-hero">
+  <div class="container release-head song-head">
+    {% if album.cover %}
+      <a class="release-cover" href="{{ '/assets/img/' | append: album.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="cover">
+        <img src="{{ '/assets/img/' | append: album.cover | relative_url }}" alt="{{ album.title }} cover" width="1000" height="1000">
+      </a>
+    {% endif %}
+    <div class="release-info">
+      <p class="eyebrow">{{ site.title }}</p>
+      <span class="tag" data-i18n="song">{{ t.song }}</span>{% if album_track.explicit %} <span class="explicit" title="Explicit">E</span>{% endif %}
+      <h1>{{ s.title }}</h1>
+      {% if s.featuring %}<p class="song-ft">ft. {{ s.featuring }}</p>{% endif %}
+      <p class="release-meta">
+        <span data-lang="en">Track {{ s.track }} of</span><span data-lang="es">Tema {{ s.track }} de</span>
+        <a href="{{ album.url | relative_url }}">{{ album.title }}</a> ({{ album.date | date: "%Y" }})
+      </p>
+      <div class="card-actions">
+        {% if s.spotify %}{% include platform-link.html platform="spotify" url=s.spotify %}{% endif %}
+        {% include copy-link.html href=page.url %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container release-body">
+  {% assign song_videos = "" | split: "" %}
+  {% for group in site.data.videos %}{% for v in group[1] %}{% if v.song == s.slug %}{% assign song_videos = song_videos | push: v %}{% endif %}{% endfor %}{% endfor %}
+  {% if song_videos.size > 0 %}
+  <section class="release-videos">
+    <h2 class="release-h2" data-i18n="videos">{{ t.videos }}</h2>
+    <div class="video-gallery">
+      {% for v in song_videos %}{% include video-thumb.html video=v no_release=true %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {%- comment -%} About the song: from the album's song notes, or the song's own about / about_es {%- endcomment -%}
+  {% assign about = album_track.about | default: s.about %}
+  {% assign about_es = album_track.about_es | default: s.about_es | default: about %}
+  {% if about %}
+  <section class="song-story">
+    <h2 class="release-h2" data-i18n="about_song">{{ t.about_song }}</h2>
+    <p class="lead"><span data-lang="en">{{ about }}</span><span data-lang="es">{{ about_es }}</span></p>
+  </section>
+  {% endif %}
+
+  {% include lyrics.html item=s %}
+
+  {% include album-songs.html album=album current=s.title %}
+</div>
