@@ -52,6 +52,9 @@ credits:
   - role: Video camera and editing
     role_es: Cámaras y edición del video
     name: Eduardo Correa
+  - role: Cover art
+    role_es: Arte de portada
+    name: Eduardo Correa
 ---
 <div data-lang="en" markdown="1">
 **Origen** tells of the beginnings of the universe and the first days of humankind, and questions the ideas the world's religions built about how humanity was created. It stands out for its speed and brutal sound.

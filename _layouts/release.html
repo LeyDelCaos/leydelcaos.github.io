@@ -193,9 +193,15 @@ layout: default
   {% if r.credits %}
   <section class="release-credits">
     <h2 class="release-h2" data-i18n="credits">{{ t.credits }}</h2>
+    {%- comment -%} One card per person or studio, with all their roles {%- endcomment -%}
+    {% assign credit_names = r.credits | map: "name" | uniq %}
     <dl>
-      {% for c in r.credits %}
-        <div><dt><span data-lang="en">{{ c.role }}</span><span data-lang="es">{{ c.role_es | default: c.role }}</span></dt><dd>{{ c.name }}</dd></div>
+      {% for name in credit_names %}
+        {% assign roles = r.credits | where: "name", name %}
+        <div><dt>
+          <span data-lang="en">{% for c in roles %}{{ c.role }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
+          <span data-lang="es">{% for c in roles %}{{ c.role_es | default: c.role }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
+        </dt><dd>{{ name }}</dd></div>
       {% endfor %}
     </dl>
   </section>

@@ -41,6 +41,9 @@ credits:
   - role: Official video (cameras, editing and art direction)
     role_es: Video oficial (cámaras, edición y producción artística)
     name: Eduardo Correa
+  - role: Cover art
+    role_es: Arte de portada
+    name: Eduardo Correa
 lineup:
   - { name: Misael Parra, role: Vocals, role_es: Voz }
   - { name: Christian Román, role: Guitar, role_es: Guitarra }

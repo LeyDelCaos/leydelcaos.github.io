@@ -51,6 +51,9 @@ credits:
   - role: Video
     role_es: Video
     name: Eduardo Correa
+  - role: Cover art
+    role_es: Arte de portada
+    name: Eduardo Correa
 ---
 <div data-lang="en" markdown="1">
 **Tierra Bendita** is about one of the theories of human extinction: our planet wipes out everything in its path and becomes uninhabitable, through climate and geological changes caused by the damage humankind has done.

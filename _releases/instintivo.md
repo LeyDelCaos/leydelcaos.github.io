@@ -44,6 +44,9 @@ credits:
   - role: Lighting
     role_es: Luces
     name: Deivid Ignacio Parra (Deivid21)
+  - role: Cover art
+    role_es: Arte de portada
+    name: Eduardo Correa
 lineup:
   - { name: Misael Parra, role: Vocals, role_es: Voz }
   - { name: Christian Román, role: Guitar, role_es: Guitarra }
