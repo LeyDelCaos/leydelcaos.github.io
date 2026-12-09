@@ -207,6 +207,13 @@ document.addEventListener('click', e => {
       Math.max(group.indexOf(link), 0));
   }));
 
+  // Large video thumbnails: fall back to the HQ image when YouTube has no maxres one
+  document.querySelectorAll('img[data-fallback]').forEach(img => {
+    const useFallback = () => { img.src = img.dataset.fallback; img.removeAttribute('data-fallback'); };
+    if (img.complete && img.naturalWidth === 0) useFallback();
+    else img.addEventListener('error', useFallback, { once: true });
+  });
+
   // Videos: data-youtube="ID" plays in the viewer
   document.querySelectorAll('[data-youtube]').forEach(btn => btn.addEventListener('click', () => {
     const frame = document.createElement('iframe');

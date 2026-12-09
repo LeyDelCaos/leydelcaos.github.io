@@ -37,7 +37,7 @@
 <figure{% if include.large %} class="video-large"{% endif %}>
   <button class="video-thumb" type="button" data-youtube="{{ v_id }}" aria-label="▶ {{ v_title }} · {{ t[v_key] }}">
     {%- if include.large %}
-    <img src="https://i.ytimg.com/vi/{{ v_id }}/maxresdefault.jpg" onerror="this.onerror=null;this.src='{{ hq }}'" alt="" width="1280" height="720" loading="lazy">
+    <img src="https://i.ytimg.com/vi/{{ v_id }}/maxresdefault.jpg" data-fallback="{{ hq }}" alt="" width="1280" height="720" loading="lazy">
     {%- else %}
     <img src="{{ hq }}" alt="" width="480" height="360" loading="lazy">
     {%- endif %}

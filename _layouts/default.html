@@ -17,7 +17,7 @@
 <!doctype html>
 <html lang="{{ site.lang }}">
 <head>
-  <script>try{var d=document.documentElement,th=localStorage.getItem('theme'),l=localStorage.getItem('lang')||((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();if(l==='es')d.lang='es';if(th==='light')d.dataset.theme=th}catch(e){}</script>
+  <script src="{{ '/assets/js/boot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% include head.html %}
 </head>
 <body>
