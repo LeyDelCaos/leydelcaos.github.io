@@ -33,10 +33,18 @@ panorama:
 videos:
   - { id: Oaz9bmAwlIo, title: Origen, type: playthrough }
   - { id: hDaSYXmFdC0, title: Tierra Bendita, type: lyric }
+  - { id: svN_PVg2WaA, title: "Posesión Infernal · Visual effect video", title_es: "Posesión Infernal · Video visual", type: visual }
+  - { id: IM-RduRQ6Oc, title: Posesión Infernal, type: official }
   - { id: cJTcDLG7SxY, title: Instintivo, type: official }
   - { id: cCm7oaCr158, title: Psicosis, type: lyric }
   - { id: WLp7RqpgGOQ, title: "Toque de Queda · Live at BTFU Show Road to X 2023", title_es: "Toque de Queda · En vivo en BTFU Show Road to X 2023", type: live }
   - { id: shXnkGulYMk, title: "Toque de Queda · Live at the album launch (ft. Juan Vejar)", title_es: "Toque de Queda · En vivo en el lanzamiento (ft. Juan Vejar)", type: live }
+making_of:
+  - { id: q68X-0rCIw4, title: "Guitars: Daniel Soto and Christian Román", title_es: "Guitarras: Daniel Soto y Christian Román", type: studio, year: 2022 }
+  - { id: wW8NFZek_xQ, title: "Drums: Christopher Aguilera", title_es: "Batería: Christopher Aguilera", type: studio, year: 2022 }
+  - { id: pX3s45h0NOI, title: "Bass: Eduardo Correa", title_es: "Bajo: Eduardo Correa", type: studio, year: 2022 }
+  - { id: SM-rfn7m2r8, title: "Recording process · Chapter 1: drums", title_es: "Proceso de grabación · Capítulo 1: batería", type: studio, year: 2022 }
+  - { id: LYV_cPNadGA, title: "Recording process · Final chapter: vocals, bass and guitars", title_es: "Proceso de grabación · Capítulo final: voces, bajos y guitarras", type: studio, year: 2023 }
 tracks:
   - title: Origen
     page: /music/origen/
@@ -116,7 +124,7 @@ Musically, the bass brings dark and shifting tones, each guitar's riffs carry br
 
 The artwork is by Eduardo Correa, designer and our bassist, who captured the album's main idea: an earth titan wiping out the cancer that destroys it day by day, humanity and everything our kind has created, to begin a new origin for the planet.
 
-Un Nuevo Origen was recorded by musician and producer Cristian Olivares at Audiocustom studios, between November 2021 and June 2022, in Santiago, Chile. It came out in March 2023 and is available on every streaming platform worldwide. Juan Vejar joined us as second voice on "Toque de Queda", and the whole recording was documented on video, filmed by Eduardo Correa and edited by Daniel Soto.
+Un Nuevo Origen was recorded by musician and producer Cristian Olivares at Audiocustom studios, between November 2021 and June 2022, in Santiago, Chile. It came out in March 2023 and is available on every streaming platform worldwide. Juan Vejar joined us as second voice on "Toque de Queda", and the whole recording was documented on video, filmed by Eduardo Correa and edited by Daniel Soto: between September 2022 and June 2023 we shared previews of the guitar, drum and bass sessions and a two-chapter look at the recording process, which you can watch on this page.
 
 We presented it live on September 8, 2023 at Salas Crearock, Santiago, together with Betrayal Devours Cowards and Lefutray. That night Juan Vejar was on stage with us for "Toque de Queda", and our former bandmates Karol Araya (bass) and Nikolas Guzmán (drums) joined us for "Material Grotesco". In October 2024 "Psicosis" got its lyric video, animated by Brazilian artist Marcelo Silva (Blasfemia Art).
 
@@ -132,7 +140,7 @@ Musicalmente, el bajo refleja tonos oscuros y cambiantes, los riffs de cada guit
 
 El arte es de Eduardo Correa, diseñador y nuestro bajista, que plasmó la idea principal del disco: un titán de la tierra que arrasa con el cáncer que lo destruye día a día, la humanidad y todo lo que ha creado nuestra raza, para así comenzar un nuevo origen del planeta.
 
-Un Nuevo Origen fue grabado por el músico y productor Cristian Olivares en estudios Audiocustom, entre noviembre de 2021 y junio de 2022, en Santiago de Chile. Salió en marzo de 2023 y está disponible en todas las plataformas de streaming a nivel mundial. Juan Vejar nos acompañó como segunda voz en «Toque de Queda», y toda la grabación quedó registrada en video, con cámaras de Eduardo Correa y edición de Daniel Soto.
+Un Nuevo Origen fue grabado por el músico y productor Cristian Olivares en estudios Audiocustom, entre noviembre de 2021 y junio de 2022, en Santiago de Chile. Salió en marzo de 2023 y está disponible en todas las plataformas de streaming a nivel mundial. Juan Vejar nos acompañó como segunda voz en «Toque de Queda», y toda la grabación quedó registrada en video, con cámaras de Eduardo Correa y edición de Daniel Soto: entre septiembre de 2022 y junio de 2023 compartimos adelantos de las sesiones de guitarras, batería y bajo, y dos capítulos del proceso de grabación, que puedes ver en esta página.
 
 Lo lanzamos en vivo el 8 de septiembre de 2023 en Salas Crearock, Santiago, junto a Betrayal Devours Cowards y Lefutray. Esa noche Juan Vejar subió al escenario con nosotros en «Toque de Queda», y nuestros ex compañeros Karol Araya (bajo) y Nikolas Guzmán (batería) nos acompañaron en «Material Grotesco». En octubre de 2024 «Psicosis» tuvo su lyric video, animado por el artista brasileño Marcelo Silva (Blasfemia Art).
 

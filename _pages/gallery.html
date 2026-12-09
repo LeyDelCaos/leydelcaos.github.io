@@ -64,18 +64,7 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
     <div class="section-head"><h2 data-i18n="{{ group_key }}">{{ t[group_key] }}</h2></div>
     <div class="video-gallery">
       {% for v in videos %}
-        {% capture v_key %}video_{{ v.type | default: 'official' }}{% endcapture %}
-        <figure>
-          <button class="video-thumb" type="button" data-youtube="{{ v.id }}" aria-label="▶ {{ v.title }} · {{ t[v_key] }}">
-            <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-          <figcaption>
-            <strong{% if v.title_es %} data-es="{{ v.title_es | escape }}"{% endif %}>{{ v.title }}</strong>
-            <span class="video-meta"><span data-i18n="{{ v_key }}">{{ t[v_key] }}</span>{% if v.year %} · {{ v.year }}{% endif %}
-            {%- if v.release %} · <a href="{{ '/music/' | append: v.release | append: '/' | relative_url }}" data-i18n="video_release">{{ t.video_release }}</a>{% endif %}</span>
-          </figcaption>
-        </figure>
+        {% include video-thumb.html video=v %}
       {% endfor %}
     </div>
   </section>

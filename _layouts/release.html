@@ -116,6 +116,15 @@ layout: default
   </section>
   {% endif %}
 
+  {% if r.making_of %}
+  <section class="release-videos">
+    <h2 class="release-h2" data-i18n="making_of">{{ t.making_of }}</h2>
+    <div class="video-gallery">
+      {% for v in r.making_of %}{% include video-thumb.html video=v %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {% assign story = content | strip %}
   {% if story != "" %}
   <section class="release-story">

@@ -64,6 +64,7 @@ include:
 #   video: YouTube video ID for a video section (optional)
 #   video_type: official (default), lyric, playthrough, live, visual or studio; sets the section title
 #   videos: list of { id, title, title_es, type } for a "Videos" grid (optional)
+#   making_of: same, for a "How it was recorded" section of studio videos (optional)
 #   panorama: list of images under /assets/img/ shown side by side at the top (optional)
 #   album: URL of the album page this single belongs to, e.g. /music/un-nuevo-origen/ (optional)
 #   lineup: list of { name, role, role_es } who recorded it (optional)
