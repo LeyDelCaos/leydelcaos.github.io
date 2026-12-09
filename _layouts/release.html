@@ -71,7 +71,8 @@ layout: default
     {% if spotify_kind != "" %}
       {% capture spotify_split %}/{{ spotify_kind }}/{% endcapture %}
       {% assign spotify_id = r.links.spotify | split: spotify_split | last | split: "?" | first %}
-      <iframe class="embed embed-spotify" src="https://open.spotify.com/embed/{{ spotify_kind }}/{{ spotify_id }}?utm_source=generator&amp;theme=0" title="{{ r.title }} on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      {%- comment -%} One song: Spotify's compact player, without the empty track list {%- endcomment %}
+      <iframe class="embed embed-spotify{% if r.tracks.size <= 1 %} embed-spotify-compact{% endif %}" src="https://open.spotify.com/embed/{{ spotify_kind }}/{{ spotify_id }}?utm_source=generator&amp;theme=0" title="{{ r.title }} on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     {% endif %}
     {% if r.tracks %}
       <div>

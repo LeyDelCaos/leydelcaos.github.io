@@ -330,6 +330,7 @@ a.card:hover { transform: translateY(-2px); }
 .release-link:hover { color: var(--accent); }
 .release-more { margin-top: 14px; align-self: flex-start; }
 .embed-spotify { display: block; height: 352px; border-radius: 12px; }
+.embed-spotify-compact { height: 152px; }
 
 /* Copy link: small icon button; the label appears as a tooltip */
 .copy-link {
