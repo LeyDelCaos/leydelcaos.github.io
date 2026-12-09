@@ -40,7 +40,9 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
         {% assign src = '/assets/img/' | append: p.src | relative_url %}
         {% assign thumb = p.thumb | default: p.src %}
         {% assign images = p.images %}{% unless images %}{% assign images = p.src | split: "|" %}{% endunless %}
-        {% capture image_urls %}{% for i in images %}{{ '/assets/img/' | append: i | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
+        {%- comment -%} An image is a path, or { src, caption, caption_es } {%- endcomment -%}
+        {% assign has_captions = false %}
+        {% capture image_urls %}{% for i in images %}{% if i.src %}{% assign has_captions = true %}{% assign i_src = i.src %}{% else %}{% assign i_src = i %}{% endif %}{{ '/assets/img/' | append: i_src | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
         {%- if p.discography -%}
           {%- comment -%} Every release's covers, newest first, each with its own caption {%- endcomment -%}
           {% assign group_id = 'gallery-' | append: forloop.index %}
@@ -65,6 +67,17 @@ description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
             <span class="gallery-count" aria-hidden="true">{{ cover_count }}</span>
           </a>
           {{ cover_links }}
+        {%- elsif has_captions %}
+          {%- comment -%} An album whose images have their own captions {%- endcomment -%}
+          {% assign group_id = 'gallery-' | append: forloop.index %}
+        <figure>
+          <a href="{{ src }}" target="_blank" rel="noopener" data-lightbox-group="{{ group_id }}" data-lightbox-skip>
+            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption | escape }}" width="600" height="600" loading="lazy">
+            <span class="gallery-count" aria-hidden="true">{{ images.size }}</span>
+          </a>
+          {%- for i in images %}
+          <a hidden href="{{ '/assets/img/' | append: i.src | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ p.caption }}{% if p.year %} · {{ p.year }}{% endif %}&#10;{{ i.caption }}" data-caption-es="{{ p.caption_es | default: p.caption }}{% if p.year %} · {{ p.year }}{% endif %}&#10;{{ i.caption_es | default: i.caption }}"></a>
+          {%- endfor %}
         {%- else %}
         <figure>
           {%- comment -%} Opens the viewer (main.js); without JS it opens the first image {%- endcomment %}

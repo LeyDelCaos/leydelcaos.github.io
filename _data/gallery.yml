@@ -21,7 +21,7 @@
 #   credit / credit_es: who made the image, shown under the caption (optional)
 #   lineup: for line-up photos, who plays what: list of { role, role_es, names } (optional)
 #   images: for an album, the list of its images (src is then the first one); they open
-#           together in the viewer (optional)
+#           together in the viewer. Each one is a path, or { src, caption, caption_es } (optional)
 #   discography: true makes it an album of every release's covers, built from _releases (optional)
 - src: gallery/2026-band.webp
   thumb: gallery/2026-band-thumb.webp
@@ -33,6 +33,19 @@
     - { role: Guitars, role_es: Guitarras, names: Christian Román · Daniel Soto }
     - { role: Bass, role_es: Bajo, names: Eduardo Correa }
     - { role: Drums, role_es: Batería, names: Nikolas Guzmán }
+- src: releases/un-nuevo-origen-launch-1.webp
+  thumb: releases/un-nuevo-origen-launch-5-thumb.webp
+  caption: Un Nuevo Origen launch
+  caption_es: Lanzamiento de Un Nuevo Origen
+  year: 2023
+  images:
+    - { src: releases/un-nuevo-origen-launch-1.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento" }
+    - { src: releases/un-nuevo-origen-launch-2.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento" }
+    - { src: releases/un-nuevo-origen-launch-3.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento" }
+    - { src: releases/un-nuevo-origen-launch-4.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento" }
+    - { src: releases/un-nuevo-origen-launch-5.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock" }
+    - { src: releases/un-nuevo-origen-launch-6.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock" }
+    - { src: releases/un-nuevo-origen-launch-7.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock" }
 - src: gallery/2023-un-nuevo-origen-launch.webp
   thumb: gallery/2023-band-thumb.webp
   caption: Line-up 2023

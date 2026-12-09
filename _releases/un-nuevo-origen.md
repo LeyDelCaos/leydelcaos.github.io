@@ -101,6 +101,35 @@ other_artwork:
     thumb: releases/un-nuevo-origen-art-4-thumb.webp
     caption: Artwork by Misael Parra
     caption_es: Arte de Misael Parra
+photos:
+  - image: releases/un-nuevo-origen-launch-1.webp
+    thumb: releases/un-nuevo-origen-launch-1-thumb.webp
+    caption: Promo photo for the launch
+    caption_es: Foto promocional del lanzamiento
+  - image: releases/un-nuevo-origen-launch-2.webp
+    thumb: releases/un-nuevo-origen-launch-2-thumb.webp
+    caption: Promo photo for the launch
+    caption_es: Foto promocional del lanzamiento
+  - image: releases/un-nuevo-origen-launch-3.webp
+    thumb: releases/un-nuevo-origen-launch-3-thumb.webp
+    caption: Promo photo for the launch
+    caption_es: Foto promocional del lanzamiento
+  - image: releases/un-nuevo-origen-launch-4.webp
+    thumb: releases/un-nuevo-origen-launch-4-thumb.webp
+    caption: Promo photo for the launch
+    caption_es: Foto promocional del lanzamiento
+  - image: releases/un-nuevo-origen-launch-5.webp
+    thumb: releases/un-nuevo-origen-launch-5-thumb.webp
+    caption: Live at the launch, Salas Crearock
+    caption_es: En vivo en el lanzamiento, Salas Crearock
+  - image: releases/un-nuevo-origen-launch-6.webp
+    thumb: releases/un-nuevo-origen-launch-6-thumb.webp
+    caption: Live at the launch, Salas Crearock
+    caption_es: En vivo en el lanzamiento, Salas Crearock
+  - image: releases/un-nuevo-origen-launch-7.webp
+    thumb: releases/un-nuevo-origen-launch-7-thumb.webp
+    caption: Live at the launch, Salas Crearock
+    caption_es: En vivo en el lanzamiento, Salas Crearock
 credits:
   - role: Recorded, mixed and mastered by (Nov 2021 – Jun 2022)
     role_es: Grabación, mezcla y masterización (nov 2021 – jun 2022)

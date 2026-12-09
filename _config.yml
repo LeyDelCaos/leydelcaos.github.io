@@ -73,6 +73,7 @@ include:
 #            page: URL of the track's own release page, about / about_es: a note on the song } (optional)
 #   artwork: list of { image, thumb (optional square crop), caption, caption_es } shown under "Artwork" (optional)
 #   other_artwork: same, for artworks that are not covers; then "Artwork" is titled "Cover" (optional)
+#   photos: same, for photos of the release (launch, promo…) under "Photos" (optional)
 #   credits: list of { role, role_es, name } (optional)
 # The page body is the story, in English and Spanish (see _releases/beffect.md).
 # The home page features the newest release, then lists the rest.

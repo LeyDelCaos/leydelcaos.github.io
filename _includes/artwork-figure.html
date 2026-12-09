@@ -15,11 +15,12 @@
   limitations under the License.
 
   Usage: {% include artwork-figure.html release=r image="releases/x.webp" thumb="…" caption="…" caption_es="…" %}
-  One artwork of a release page; it opens in the pop-up viewer, together with the page's other artworks.
+  One artwork or photo of a release page; it opens in the pop-up viewer, together with the
+  others of its group (covers and artworks together, photos apart).
 {%- endcomment -%}
 {% assign art_src = '/assets/img/' | append: include.image | relative_url %}
 {% assign art_thumb = include.thumb | default: include.image %}
 <figure>
-  <a href="{{ art_src }}" target="_blank" rel="noopener" data-lightbox-group="artwork"><img src="{{ '/assets/img/' | append: art_thumb | relative_url }}" alt="{{ include.release.title }}: {{ include.caption | escape }}" loading="lazy"></a>
+  <a href="{{ art_src }}" target="_blank" rel="noopener" data-lightbox-group="{{ include.group | default: 'artwork' | replace: 'other_artwork', 'artwork' }}"><img src="{{ '/assets/img/' | append: art_thumb | relative_url }}" alt="{{ include.release.title }}: {{ include.caption | escape }}" loading="lazy"></a>
   <figcaption><span data-lang="en">{{ include.caption }}</span><span data-lang="es">{{ include.caption_es | default: include.caption }}</span></figcaption>
 </figure>

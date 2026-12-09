@@ -170,7 +170,7 @@ layout: default
     Covers under "Artwork", titled "Cover" when there is only the cover or other artworks too.
     Without an artwork list, the release's cover is shown on its own.
   {%- endcomment -%}
-  {% assign art_sections = "artwork,other_artwork" | split: "," %}
+  {% assign art_sections = "artwork,other_artwork,photos" | split: "," %}
   {% for key in art_sections %}
   {% assign arts = r[key] %}
   {% assign cover_only = false %}
@@ -184,7 +184,7 @@ layout: default
       {% if cover_only %}
         {% include artwork-figure.html release=r image=r.cover caption="Cover" caption_es="Portada" %}
       {% else %}
-        {% for art in arts %}{% include artwork-figure.html release=r image=art.image thumb=art.thumb caption=art.caption caption_es=art.caption_es %}{% endfor %}
+        {% for art in arts %}{% include artwork-figure.html release=r image=art.image thumb=art.thumb caption=art.caption caption_es=art.caption_es group=key %}{% endfor %}
       {% endif %}
     </div>
   </section>
