@@ -109,8 +109,12 @@
       <div>
       <a class="show-details-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ show_id }}">
         <img src="{{ flyer | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" loading="lazy">
-        <span class="flyer-caption" data-i18n="view_flyer">{{ t.view_flyer }}</span>
+        <span class="flyer-caption"><span data-i18n="view_flyer">{{ t.view_flyer }}</span>{% if s.more_flyers %} · {{ s.more_flyers.size | plus: 1 }}{% endif %}</span>
       </a>
+      {%- comment -%} Other flyers of the same show (e.g. the band's own) follow the main one in the viewer {%- endcomment %}
+      {% for extra in s.more_flyers %}
+      <a href="{{ '/assets/img/' | append: extra | relative_url }}" hidden data-lightbox-group="{{ show_id }}"></a>
+      {% endfor %}
       {% if s.flyer_credit %}<p class="flyer-credit"><span data-lang="en">{{ s.flyer_credit }}</span><span data-lang="es">{{ s.flyer_credit_es | default: s.flyer_credit }}</span></p>{% endif %}
       </div>
     {% endif %}

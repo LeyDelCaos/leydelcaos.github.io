@@ -23,6 +23,8 @@
 # time: start time, 24h (optional), e.g. "16:00"
 # presale, price: ticket prices as shown, e.g. "$6.000 CLP" (optional)
 # flyer: image under /assets/img/shows/ (optional); needs a "-thumb.webp" copy
+# more_flyers: other flyers of the same show, e.g. the one for Ley del Caos (optional; no thumbs needed);
+#              they follow the main flyer in the viewer
 # flyer_credit, flyer_credit_es: short credit shown under the flyer, in English and Spanish (optional)
 # tickets: link to buy tickets (leave empty to hide the button)
 # whatsapp: number to buy tickets by WhatsApp, with country code (e.g. "56912345678");
@@ -71,6 +73,190 @@
     - name: "Bestia"
     - name: "Andragon"
     - name: "Ley del Caos"
+- date: 2017-04-21
+  name: Incorporeo · Legado
+  note: Launch of Legado, the EP by Incorporeo
+  note_es: Lanzamiento de Legado, el EP de Incorporeo
+  venue: Music Factory
+  address: Madrid 1704
+  city: Santiago, RM, Chile
+  flyer: shows/2017-04-21-incorporeo-legado.webp
+  tickets: ""
+  lineup:
+    - name: Incorporeo
+    - name: Ley del Caos
+    - name: Between The Mountains
+- date: 2022-04-30
+  name: LanzayoFest II
+  venue: Periferia Estudio Distro
+  city: Santiago, RM, Chile
+  flyer: shows/2022-04-30-periferia.webp
+  tickets: ""
+  about: >-
+    Betrayal Devours Cowards brought their lethal sessions straight from the underground to
+    the Periferia rehearsal room for a second date, joined by Sangre Brutal Shit and Ley del
+    Caos, with their album Xenoraza on sale.
+  about_es: >-
+    Betrayal Devours Cowards llevó sus sesiones letales directo desde el underground a la
+    sala de ensayo Periferia en una segunda fecha, junto a Sangre Brutal Shit y Ley del Caos,
+    con su disco Xenoraza a la venta.
+  lineup:
+    - name: Betrayal Devours Cowards
+    - name: Sangre Brutal Shit
+    - name: Ley del Caos
+- date: 2022-11-19
+  name: Orkofest 2022
+  venue: El Sótano
+  city: Santiago, RM, Chile
+  flyer: shows/2022-11-19-orkofest-2022.webp
+  tickets: ""
+  lineup:
+    - name: Mordane Knoff
+    - name: Anubis
+    - name: Locotrip
+    - name: Ley del Caos
+    - name: 4to Habitante
+    - name: Abraksa
+    - name: Rapport
+    - name: DJ Murder
+    - name: La Raíz del Odio
+    - name: 5to Nativo
+    - name: Aciago
+- date: 2022-12-09
+  venue: Club Ámbar
+  address: Ernesto Pinto Lagarrigue 154, Recoleta
+  city: Santiago, RM, Chile
+  flyer: shows/2022-12-09-club-ambar.webp
+  tickets: ""
+  lineup:
+    - name: Hielo Negro
+    - name: Fiskales Ad-Hok
+    - name: Ley del Caos
+- date: 2023-04-01
+  name: "Back The Fuck Up: Road to X"
+  venue: Espacio Cousiño
+  address: Matías Cousiño 166
+  city: Santiago, RM, Chile
+  flyer: shows/2023-04-01-btfu-road-to-x.webp
+  more_flyers: [shows/2023-04-01-btfu-road-to-x-ley-del-caos.webp]
+  tickets: ""
+  lineup:
+    - name: Stomoxys
+    - name: Rey Chocolate
+    - name: Own Omnipresence
+    - name: Abraksa
+    - name: Ley del Caos
+    - name: Zerbero Brutal Rapcore
+    - name: DJ Murder
+- date: 2023-05-20
+  name: Grítalo Fest I
+  venue: Club Ámbar
+  address: Ernesto Pinto Lagarrigue 154, Recoleta
+  city: Santiago, RM, Chile
+  flyer: shows/2023-05-20-gritalo-fest.webp
+  more_flyers: [shows/2023-05-20-gritalo-fest-ley-del-caos.webp]
+  tickets: ""
+  lineup:
+    - name: Éntomos
+    - name: Lefutray
+    - name: Austral
+    - name: Cries
+    - name: Chances
+    - name: Ley del Caos
+- date: 2023-09-08
+  name: Un Nuevo Origen
+  note: Official launch of our first album
+  note_es: Lanzamiento oficial de nuestro primer disco
+  venue: Salas Crearock
+  address: Carmen 973
+  city: Santiago, RM, Chile
+  flyer: shows/2023-09-08-un-nuevo-origen-launch.webp
+  more_flyers: [shows/2023-09-08-un-nuevo-origen-launch-tickets.webp]
+  tickets: ""
+  about: >-
+    Our special night of 2023: we presented Un Nuevo Origen live, with Betrayal Devours
+    Cowards and Lefutray as guests. Juan Vejar joined us on stage for "Toque de Queda", and
+    our former bandmates Karol Araya and Nikolas Guzmán played "Material Grotesco" with us.
+    Photos from that night are in the gallery.
+  about_es: >-
+    Nuestra noche especial de 2023: presentamos en vivo Un Nuevo Origen, con Betrayal Devours
+    Cowards y Lefutray como invitados. Juan Vejar subió al escenario con nosotros en «Toque
+    de Queda», y nuestros ex compañeros Karol Araya y Nikolas Guzmán tocaron con nosotros
+    «Material Grotesco». Las fotos de esa noche están en la galería.
+  lineup:
+    - name: Ley del Caos
+    - name: Betrayal Devours Cowards
+    - name: Lefutray
+- date: 2025-01-04
+  name: Made of Chaos Festival II
+  note: Ready to be part of the chaos?
+  note_es: ¿List@s para formar parte del caos?
+  venue: Caja Acústica
+  address: Ricardo Cumming 643
+  city: Santiago, RM, Chile
+  flyer: shows/2025-01-04-made-of-chaos-festival-ii.webp
+  more_flyers: [shows/2025-01-04-made-of-chaos-festival-ii-ley-del-caos.webp]
+  tickets: ""
+  about: >-
+    Inverosímil Records and Caja Acústica brought back their festival for a second edition,
+    opening 2025 with four bands in a one-of-a-kind show.
+  about_es: >-
+    Inverosímil Records y Caja Acústica trajeron por segunda vez su festival, con cuatro
+    grandes bandas en un show inédito para comenzar el 2025.
+  lineup:
+    - name: Diametral
+    - name: Defragment
+      note: Presenting their new EP
+      note_es: Presentando su nuevo EP
+    - name: Torture Machine
+    - name: Ley del Caos
+- date: 2025-11-13
+  name: Legado del Caos
+  venue: MiBar
+  address: Av. Santa Isabel 0350, Providencia
+  city: Santiago, RM, Chile
+  flyer: shows/2025-11-13-legado-del-caos.webp
+  tickets: ""
+  about: >-
+    The first edition of Legado del Caos, at MiBar, a venue devoted to extreme metal in
+    Santiago: a meeting of two bands with a long history, opening the gates of hell in
+    Providencia.
+  about_es: >-
+    La primera edición de Legado del Caos, en MiBar, el reconocido espacio dedicado al metal
+    extremo en Santiago: una reunión de bandas con una vasta trayectoria que abrieron las
+    puertas del Averno en Providencia.
+  lineup:
+    - name: Sikario
+      note: Celebrating their spot in the first Wacken Metal Battle heat (North Zone), with a set of the best of their discography
+      note_es: Celebrando su clasificación en el primer Heat del Wacken Metal Battle Zona Norte, con un set de lo mejor de su discografía
+    - name: Ley del Caos
+      note: Celebrating 19 years with a new, darker, heavier and more technical repertoire
+      note_es: Celebrando 19 años con un nuevo repertorio, más oscuro, pesado y técnico
+- date: 2025-12-27
+  name: Ceniza Humana Vol. I
+  note: Organized by Ley del Caos
+  note_es: Organizado por Ley del Caos
+  venue: Caja Acústica
+  address: Ricardo Cumming 643
+  city: Santiago, RM, Chile
+  flyer: shows/2025-12-27-ceniza-humana-vol-1.webp
+  more_flyers: [shows/2025-12-27-ceniza-humana-vol-1-ley-del-caos.webp]
+  tickets: ""
+  about: >-
+    The first edition of Ceniza Humana, an event we created to bring together, strengthen and
+    amplify the Chilean extreme metal scene from its most brutal roots, with a line-up joining
+    different branches of the most underground and aggressive metal. There was official merch
+    from every band, food and drinks.
+  about_es: >-
+    La primera edición de Ceniza Humana, un evento que creamos para reunir, fortalecer y
+    amplificar la escena del metal extremo chileno desde sus cimientos más brutales, con un
+    cartel que unió distintas ramas del metal más underground y agresivo. Hubo merch oficial
+    de todas las bandas, comida y bebestibles.
+  lineup:
+    - name: Keorgoroth
+    - name: Ley del Caos
+    - name: Gutural Torment
+    - name: Svplycivm
 - date: 2026-04-17
   name: Delterror · La Locura
   note: Launch of "La Locura", first single from Delterror's new album Terreno Hostil
@@ -81,11 +267,15 @@
   flyer: shows/2026-04-17-delterror-la-locura.webp
   tickets: ""
   about: >-
-    Delterror launched "La Locura", the first single from their new album Terreno Hostil,
-    at Bar Óxido.
+    Chilean metal band Delterror played the official launch of "La Locura", the first
+    preview of their upcoming album Terreno Hostil, on a night of energy and heavy sound with
+    bands from the national metal scene. It marked the start of a new era for Delterror, who
+    also played other songs from the new album live.
   about_es: >-
-    Delterror lanzó «La Locura», el primer single de su nuevo álbum Terreno Hostil, en
-    Bar Óxido.
+    La banda chilena de metal Delterror realizó el show oficial de lanzamiento de «La Locura»,
+    primer adelanto de su próximo álbum Terreno Hostil, en una noche de energía y sonido
+    pesado junto a destacadas bandas de la escena nacional. Marcó el inicio de una nueva etapa
+    para Delterror, que además presentó en vivo otras canciones de su próximo trabajo.
   lineup:
     - name: Delterror
     - name: Amnessia Eterna
@@ -118,6 +308,7 @@
   presale: "$6.000 CLP"
   price: "$7.000 CLP"
   flyer: shows/2026-12-20-surdeathcore-og-night.webp
+  more_flyers: [shows/2026-12-20-surdeathcore-og-night-ley-del-caos.webp]
   tickets: "https://www.passline.com/eventos/surdeathcore-ognight"
   sold_out: false
   about: >-
