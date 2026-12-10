@@ -315,6 +315,110 @@ document.addEventListener('click', e => {
   Promise.all([logoReady, minTime, Promise.race([fontsReady, new Promise(r => setTimeout(r, 2500))])]).then(shrink);
 })();
 
+// ── Site search: header button, "/" or Ctrl+K; searches /search.json ──
+(() => {
+  const box = document.querySelector('[data-search]');
+  if (!box) return;
+  const input = box.querySelector('[data-search-input]');
+  const list = box.querySelector('[data-search-results]');
+  const empty = box.querySelector('[data-search-empty]');
+  let index = null, loading = null, lastFocus = null, active = -1;
+
+  // Lowercase, without accents: "cancion" finds "Canción", "pos" finds "Posesión"
+  const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const load = () => loading || (loading = fetch(box.dataset.index)
+    .then(r => r.json())
+    .then(data => { index = data.map(e => ({ ...e, ft: fold(e.t + ' ' + (e.t_es || '')), fs: fold((e.s || '') + ' ' + (e.s_es || '')), fx: fold(e.x) })); })
+    .catch(() => { loading = null; }));
+
+  const score = (e, terms) => {
+    let total = 0;
+    for (const term of terms) {
+      if (e.ft.startsWith(term) || e.ft.includes(' ' + term)) total += 30;
+      else if (e.ft.includes(term)) total += 20;
+      else if (e.fs.includes(term)) total += 8;
+      else if (e.fx.includes(term)) total += 2;
+      else return 0;  // every word has to match somewhere
+    }
+    return total + (e.k === 'page' ? 1 : 0);
+  };
+
+  const render = () => {
+    const terms = fold(input.value).split(/\s+/).filter(Boolean);
+    list.replaceChildren();
+    active = -1;
+    if (!terms.length || !index) { empty.hidden = true; return; }
+    const es = document.documentElement.lang === 'es';
+    const hits = index.map(e => [score(e, terms), e]).filter(([s]) => s > 0)
+      .sort((a, b) => b[0] - a[0]).slice(0, 30);
+    empty.hidden = hits.length > 0;
+    for (const [, e] of hits) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = e.u;
+      const kind = document.createElement('span');
+      kind.className = 'search-kind';
+      kind.textContent = t('search_kind_' + e.k);
+      const title = document.createElement('strong');
+      title.textContent = (es && e.t_es) || e.t;
+      a.append(kind, title);
+      const sub = (es && e.s_es) || e.s;
+      if (sub) { const small = document.createElement('small'); small.textContent = sub; a.append(small); }
+      a.addEventListener('click', close);  // same-page links (a show on /shows/) still close the search
+      li.append(a);
+      list.append(li);
+    }
+  };
+
+  const move = step => {
+    const links = [...list.querySelectorAll('a')];
+    if (!links.length) return;
+    active = (active + step + links.length) % links.length;
+    links.forEach((l, i) => l.classList.toggle('is-active', i === active));
+    links[active].scrollIntoView({ block: 'nearest' });
+  };
+
+  function open() {
+    if (!box.hidden) return;
+    lastFocus = document.activeElement;
+    input.placeholder = t('search_placeholder');
+    box.setAttribute('aria-label', t('search'));
+    box.hidden = false;
+    document.documentElement.classList.add('search-open');
+    document.getElementById('nav-links')?.classList.remove('open');
+    input.focus();
+    input.select();
+    load().then(render);
+  }
+  function close() {
+    if (box.hidden) return;
+    box.hidden = true;
+    document.documentElement.classList.remove('search-open');
+    lastFocus?.focus?.();
+  }
+
+  document.querySelectorAll('[data-search-open]').forEach(btn => btn.addEventListener('click', open));
+  box.querySelector('[data-search-close]').addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });  // click outside the panel
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') {
+      const link = list.querySelectorAll('a')[Math.max(active, 0)];
+      if (link) { e.preventDefault(); link.click(); }
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') return close();
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) {
+      e.preventDefault();
+      open();
+    }
+  });
+})();
+
 // ── Copy link buttons (shows and release pages) ─────────
 document.addEventListener('click', e => {
   const btn = e.target.closest('.copy-link');

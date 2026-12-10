@@ -1,0 +1,30 @@
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Site search: opened from the header (or with "/"), searches /search.json (main.js).
+{%- endcomment -%}
+{% assign t = site.data.i18n.en %}
+<div class="search" data-search data-index="{{ '/search.json' | relative_url }}" role="dialog" aria-modal="true" aria-label="{{ t.search }}" hidden>
+  <div class="search-panel">
+    <div class="search-bar">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" data-search-input autocomplete="off" spellcheck="false" placeholder="{{ t.search_placeholder }}" aria-label="{{ t.search }}">
+      <button class="search-close" type="button" data-search-close aria-label="{{ t.search_close }}">Esc</button>
+    </div>
+    <ul class="search-results" data-search-results></ul>
+    <p class="search-empty" data-search-empty data-i18n="search_none" hidden>{{ t.search_none }}</p>
+  </div>
+</div>

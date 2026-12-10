@@ -1,0 +1,88 @@
+---
+layout: null
+permalink: /search.json
+---
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Search index for the site search (main.js loads it when the search opens).
+  Each entry: k (kind), t / t_es (title), s / s_es (subtitle), u (link), x (text that
+  is searched but not shown).
+{%- endcomment -%}
+{%- assign en = site.data.i18n.en -%}
+{%- assign es = site.data.i18n.es -%}
+{%- assign months_en = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+{%- assign months_es = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," -%}
+[
+{%- comment -%} Pages, with words people may type to find them {%- endcomment -%}
+{%- assign pages = "band|Biography history members line-up biografía historia integrantes formación,music|Discography albums singles EP discografía discos álbum,shows|Events concerts gigs tickets eventos conciertos tocatas entradas,gallery|Photos videos artwork fotos videos arte,merch|Shop store t-shirt shirt CD tienda polera poleras disco,contact|Email social networks correo redes sociales,legal|Credits copyright privacy créditos derechos privacidad" | split: "," -%}
+{%- for p in pages -%}
+  {%- assign parts = p | split: "|" -%}
+  {%- capture nav_key %}nav_{{ parts[0] }}{% endcapture -%}
+  {%- unless forloop.first %},{% endunless %}
+{"k":"page","t":{{ en[nav_key] | jsonify }},"t_es":{{ es[nav_key] | jsonify }},"u":{{ '/' | append: parts[0] | append: '/' | relative_url | jsonify }},"x":{{ parts[1] | jsonify }}}
+{%- endfor -%}
+
+{%- comment -%} Releases: title, tracks, line-up, credits and story {%- endcomment -%}
+{%- for r in site.releases -%}
+  {%- capture r_sub %}{{ r.type }} · {{ r.date | date: '%Y' }}{% endcapture -%}
+  {%- capture x -%}{% for tr in r.tracks %}{{ tr.title }} {{ tr.featuring }} {% endfor %}{% for m in r.lineup %}{{ m.name }} {% endfor %}{% for c in r.credits %}{{ c.name }} {{ c.role }} {{ c.role_es }} {% endfor %}{{ r.content | strip_html }}{%- endcapture -%}
+,{"k":"release","t":{{ r.title | jsonify }},"s":{{ r_sub | jsonify }},"u":{{ r.url | relative_url | jsonify }},"x":{{ x | normalize_whitespace | jsonify }}}
+{%- endfor -%}
+
+{%- comment -%} Songs: lyrics and stories {%- endcomment -%}
+{%- for sg in site.songs -%}
+  {%- assign album = site.releases | where_exp: "r", "r.url contains sg.album" | first -%}
+  {%- capture x -%}{{ sg.featuring }} {{ sg.lyrics_by }} {{ sg.about }} {{ sg.about_es }} {{ sg.note }} {{ sg.note_es }} {{ sg.lyrics }}{%- endcapture -%}
+,{"k":"song","t":{{ sg.title | jsonify }},"s":{{ album.title | default: '' | jsonify }},"u":{{ sg.url | relative_url | jsonify }},"x":{{ x | normalize_whitespace | jsonify }}}
+{%- endfor -%}
+
+{%- comment -%} Shows: name, place, line-up and story; the link opens that show {%- endcomment -%}
+{%- for s in site.data.shows -%}
+  {%- assign m = s.date | date: "%m" | plus: 0 | minus: 1 -%}
+  {%- capture show_id %}show-{{ s.date | date: '%Y%m%d' }}-{{ s.name | default: s.venue | slugify }}{% endcapture -%}
+  {%- if s.date_precision == "year" -%}
+    {%- assign d_en = s.date | date: '%Y' -%}{%- assign d_es = d_en -%}
+  {%- else -%}
+    {%- capture d_en %}{{ s.date | date: '%-d' }} {{ months_en[m] }} {{ s.date | date: '%Y' }}{% endcapture -%}
+    {%- capture d_es %}{{ s.date | date: '%-d' }} {{ months_es[m] }} {{ s.date | date: '%Y' }}{% endcapture -%}
+  {%- endif -%}
+  {%- capture x -%}{{ s.venue }} {{ s.address }} {{ s.city }} {{ s.note }} {{ s.note_es }} {{ s.about }} {{ s.about_es }} {% for b in s.lineup %}{{ b.name }} {{ b.note }} {{ b.note_es }} {% endfor %}{%- endcapture -%}
+,{"k":"show","t":{{ s.name | default: s.venue | jsonify }},"s":{{ d_en | append: ' · ' | append: s.venue | jsonify }},"s_es":{{ d_es | append: ' · ' | append: s.venue | jsonify }},"u":{{ '/shows/#' | append: show_id | relative_url | jsonify }},"x":{{ x | normalize_whitespace | jsonify }}}
+{%- endfor -%}
+
+{%- comment -%} Merch {%- endcomment -%}
+{%- for item in site.data.merch -%}
+,{"k":"merch","t":{{ item.name | jsonify }},"t_es":{{ item.name_es | default: item.name | jsonify }},"s":{{ item.price | default: en.coming_soon | jsonify }},"s_es":{{ item.price | default: es.coming_soon | jsonify }},"u":{{ '/merch/' | relative_url | jsonify }},"x":{{ item.sizes | join: ' ' | append: ' merch t-shirt polera cd disco' | jsonify }}}
+{%- endfor -%}
+
+{%- comment -%} Band members {%- endcomment -%}
+{%- for mb in site.data.members -%}
+,{"k":"member","t":{{ mb.name | jsonify }},"s":{{ mb.role | jsonify }},"s_es":{{ mb.role_es | default: mb.role | jsonify }},"u":{{ '/band/' | relative_url | jsonify }},"x":""}
+{%- endfor -%}
+
+{%- comment -%} Gallery {%- endcomment -%}
+{%- for g in site.data.gallery -%}
+  {%- capture x -%}{{ g.caption_es }} {{ g.credit }} {% for l in g.lineup %}{{ l.names }} {% endfor %}{%- endcapture -%}
+,{"k":"photo","t":{{ g.caption | jsonify }},"t_es":{{ g.caption_es | default: g.caption | jsonify }},"s":{{ g.year | default: '' | jsonify }},"u":{{ '/gallery/' | relative_url | jsonify }},"x":{{ x | normalize_whitespace | jsonify }}}
+{%- endfor -%}
+
+{%- comment -%} Videos, linked to their release page {%- endcomment -%}
+{%- for group in site.data.videos -%}{%- for v in group[1] -%}{%- if v.release -%}
+  {%- capture v_key %}video_{{ v.type }}{% endcapture -%}
+,{"k":"video","t":{{ v.title | jsonify }},"t_es":{{ v.title_es | default: v.title | jsonify }},"s":{{ en[v_key] | default: '' | append: ' · ' | append: v.year | jsonify }},"s_es":{{ es[v_key] | default: '' | append: ' · ' | append: v.year | jsonify }},"u":{{ '/music/' | append: v.release | append: '/' | relative_url | jsonify }},"x":"video youtube"}
+{%- endif -%}{%- endfor -%}{%- endfor -%}
+]

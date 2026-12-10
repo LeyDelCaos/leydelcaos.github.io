@@ -27,6 +27,18 @@ en:
   nav_contact: Contact us
   nav_legal: Legal
   nav_menu: Menu
+  search: Search
+  search_placeholder: Songs, shows, bands, merch…
+  search_none: Nothing found
+  search_close: Close search
+  search_kind_page: Page
+  search_kind_release: Music
+  search_kind_song: Song
+  search_kind_show: Show
+  search_kind_merch: Merch
+  search_kind_member: Band
+  search_kind_photo: Gallery
+  search_kind_video: Video
   theme_light: "Theme: light"
   theme_dark: "Theme: dark"
   footer_made_by: Website by
@@ -103,6 +115,18 @@ es:
   nav_contact: Contáctanos
   nav_legal: Aviso legal
   nav_menu: Menú
+  search: Buscar
+  search_placeholder: Canciones, eventos, bandas, merch…
+  search_none: No se encontró nada
+  search_close: Cerrar búsqueda
+  search_kind_page: Página
+  search_kind_release: Música
+  search_kind_song: Canción
+  search_kind_show: Evento
+  search_kind_merch: Merch
+  search_kind_member: Banda
+  search_kind_photo: Galería
+  search_kind_video: Video
   theme_light: "Tema: claro"
   theme_dark: "Tema: oscuro"
   footer_made_by: Sitio hecho por
