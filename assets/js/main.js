@@ -259,6 +259,62 @@ document.addEventListener('click', e => {
   });
 })();
 
+// ── Home intro: the big logo shrinks into the hero logo, every time the page opens ──
+(() => {
+  const root = document.documentElement;
+  const overlay = document.querySelector('[data-intro]');
+  if (!overlay || !root.classList.contains('intro')) { overlay?.remove(); return; }
+  const logo = overlay.querySelector('.intro-logo');
+  const target = document.querySelector('.hero-logo');
+  const DURATION = 900;
+  let state = 'waiting';
+
+  // Hand over to the real logo: show it, fade the copy out on top of it, then remove the overlay
+  const finish = () => {
+    if (state === 'done') return;
+    state = 'done';
+    root.classList.remove('intro', 'intro-photo');  // the rest of the page fades in (CSS)
+    overlay.classList.add('is-leaving', 'is-done');
+    setTimeout(() => overlay.remove(), 350);
+  };
+
+  // Moves the copy frame by frame and reads where the hero logo is on every frame,
+  // so it still lands right on it if the page shifts while fonts or images load
+  const shrink = () => {
+    if (state !== 'waiting') return;
+    if (!target) return finish();
+    state = 'moving';
+    window.scrollTo(0, 0);
+    logo.style.animation = 'none';  // stop the CSS entrance and the safety timers
+    overlay.style.animation = 'none';
+    const from = logo.getBoundingClientRect();
+    overlay.classList.add('is-leaving');
+    root.classList.add('intro-photo');  // the band photo fades in behind the logo as it moves
+    const ease = x => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const t0 = performance.now();
+    const step = now => {
+      if (state !== 'moving') return;
+      const k = ease(Math.min((now - t0) / DURATION, 1));
+      const to = target.getBoundingClientRect();
+      const scale = 1 + (to.width / from.width - 1) * k;
+      logo.style.transform = `translate(${(to.left - from.left) * k}px, ${(to.top - from.top) * k}px) scale(${scale})`;
+      if (k < 1) requestAnimationFrame(step); else finish();
+    };
+    requestAnimationFrame(step);
+  };
+
+  // A tap or a key skips straight to the page
+  overlay.addEventListener('click', finish);
+  document.addEventListener('keydown', finish, { once: true });
+  logo.addEventListener('error', finish, { once: true });
+
+  // Start once the logo is shown and the fonts are in, so the hero has its final layout
+  const logoReady = logo.complete ? Promise.resolve() : new Promise(r => logo.addEventListener('load', r, { once: true }));
+  const fontsReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+  const minTime = new Promise(r => setTimeout(r, 1100));
+  Promise.all([logoReady, minTime, Promise.race([fontsReady, new Promise(r => setTimeout(r, 2500))])]).then(shrink);
+})();
+
 // ── Copy link buttons (shows and release pages) ─────────
 document.addEventListener('click', e => {
   const btn = e.target.closest('.copy-link');

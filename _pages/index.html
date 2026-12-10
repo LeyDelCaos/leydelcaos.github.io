@@ -20,6 +20,10 @@ description: "Official website of Ley del Caos, Chilean metal band since 2006: m
   limitations under the License.
 {%- endcomment -%}
 {% assign t = site.data.i18n.en %}
+{%- comment -%} Intro: the logo opens big and shrinks into the hero logo (boot.js + main.js) {%- endcomment %}
+<div class="intro-overlay" data-intro aria-hidden="true">
+  <img class="intro-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="1600" height="1090">
+</div>
 <section class="hero hero-home has-photo">
   <img class="hero-photo-bg" src="{{ '/assets/img/band/band-hero.webp' | relative_url }}" alt="" width="900" height="1300" aria-hidden="true">
   <img class="hero-photo" src="{{ '/assets/img/band/band-hero.webp' | relative_url }}" alt="" width="900" height="1300" fetchpriority="high">

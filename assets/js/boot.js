@@ -24,3 +24,10 @@ try {
   if (lang === 'es') d.lang = 'es';
   if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light';
 } catch (e) { /* storage blocked: keep the defaults */ }
+
+// Home page intro (main.js): the logo opens big and shrinks into the hero.
+// Skipped when the visitor asked their system for reduced motion.
+if (/^\/(index\.html)?$/.test(location.pathname)
+    && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  document.documentElement.classList.add('intro');
+}
