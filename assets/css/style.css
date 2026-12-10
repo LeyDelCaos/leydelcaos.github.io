@@ -219,6 +219,27 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
             mask-composite: intersect;
   }
 }
+/* Desktop: two sides. Logo, slogan, buttons and networks on the left; the band photo
+   center-right, over the blurred copy that fills the background */
+@media (min-width: 1024px) {
+  .hero-home.has-photo { align-items: center; text-align: left; padding: 48px 0; }
+  .hero-home.has-photo .container > * { max-width: 560px; }
+  /* Logo as big as the screen height allows, so the buttons and networks fit without scrolling */
+  .hero-home.has-photo .hero-logo { width: clamp(320px, calc((100vh - 470px) * 1.47), 560px); margin: 0 0 12px -8px; }
+  .hero-home.has-photo .tagline { margin: 0; }
+  .hero-home .hero-actions, .hero-home .social-icons { justify-content: flex-start; }
+  .hero-photo {
+    left: 68%; height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+  }
+  /* Darker on the left, so the text reads over the blurred photo */
+  .hero-home.has-photo::after {
+    background:
+      linear-gradient(to right, rgba(13, 11, 11, .8), rgba(13, 11, 11, .35) 45%, transparent 65%),
+      linear-gradient(to bottom, transparent 70%, #0d0b0b 100%);
+  }
+}
 @keyframes hero-drift { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
 
