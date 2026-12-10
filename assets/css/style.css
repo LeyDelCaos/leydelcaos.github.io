@@ -115,11 +115,34 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
 .menu-toggle { display: none; width: 40px; height: 40px; padding: 8px; }
 .nav-links { margin-left: auto; }
 .search-toggle {
-  display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; flex: none;
+  margin-left: 6px; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; flex: none;
   background: var(--surface-high); border: 1px solid var(--border); border-radius: var(--radius);
   color: var(--muted); cursor: pointer;
 }
 .search-toggle:hover { color: var(--text); }
+/* Settings menu: theme, language, Contact and Legal, opened from the gear */
+.settings { position: relative; flex: none; }
+.settings-toggle {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  background: var(--surface-high); border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--muted); cursor: pointer; transition: color .2s, transform .3s;
+}
+.settings-toggle:hover, .settings-toggle[aria-expanded="true"] { color: var(--text); }
+.settings-toggle[aria-expanded="true"] { border-color: var(--accent); transform: rotate(45deg); }
+.settings-toggle svg { width: 16px; height: 16px; }
+.settings-panel {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; width: 240px;
+  display: flex; flex-direction: column; gap: 4px; padding: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55); animation: details-in .15s ease-out;
+}
+.settings-panel[hidden] { display: none; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px; font-size: .85rem; color: var(--muted); }
+.settings-link {
+  display: flex; justify-content: space-between; padding: 10px 8px; border-top: 1px solid var(--border);
+  color: var(--text); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em;
+}
+.settings-link:hover, .settings-link.active { color: var(--accent); }
 .search-toggle svg { width: 16px; height: 16px; }
 .menu-toggle svg { width: 100%; height: 100%; }
 
@@ -127,7 +150,10 @@ html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); c
 @media (max-width: 860px) {
   .menu-toggle { display: block; }
   .search-toggle { order: 2; margin-left: auto; width: 40px; height: 40px; }
-  .menu-toggle { order: 3; }
+  .settings { order: 3; }
+  .settings-toggle { width: 40px; height: 40px; }
+  .settings-toggle svg { width: 20px; height: 20px; }
+  .menu-toggle { order: 4; }
   .search-toggle svg { width: 20px; height: 20px; }
   .nav-links {
     position: absolute; top: 64px; left: 0; right: 0;

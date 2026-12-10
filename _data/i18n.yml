@@ -28,6 +28,9 @@ en:
   nav_legal: Legal
   nav_menu: Menu
   search: Search
+  settings: Settings
+  settings_theme: Theme
+  settings_language: Language
   search_placeholder: Songs, shows, bands, merch…
   search_none: Nothing found
   search_close: Close search
@@ -116,6 +119,9 @@ es:
   nav_legal: Aviso legal
   nav_menu: Menú
   search: Buscar
+  settings: Ajustes
+  settings_theme: Tema
+  settings_language: Idioma
   search_placeholder: Canciones, eventos, bandas, merch…
   search_none: No se encontró nada
   search_close: Cerrar búsqueda

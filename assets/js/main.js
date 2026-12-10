@@ -95,6 +95,20 @@ if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 
+// ── Settings menu: theme, language, Contact and Legal ───
+(() => {
+  const btn = document.querySelector('[data-settings-toggle]');
+  const panel = document.getElementById('settings-panel');
+  if (!btn || !panel) return;
+  const set = open => { panel.hidden = !open; btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => {
+    set(panel.hidden);
+    document.getElementById('nav-links')?.classList.remove('open');
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.settings')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+
 // ── Shows: split upcoming and past by today's date ──────
 (() => {
   const upcoming = document.querySelector('[data-shows="upcoming"]');
