@@ -48,7 +48,8 @@
     {% assign flyer_thumb = flyer | replace: '.webp', '-thumb.webp' %}
     {%- comment -%} Opens the "More info" panel (main.js); without JS it opens the full flyer {%- endcomment %}
     <a class="show-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener" data-show-toggle aria-controls="{{ details_id }}" aria-expanded="false">
-      <img src="{{ flyer_thumb | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" width="72" height="93" loading="lazy">
+      <img src="{{ flyer_thumb | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" width="120" height="155" loading="lazy">
+      <span class="show-flyer-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
     </a>
   {% endif %}
   <div class="show-info">
@@ -104,16 +105,20 @@
     {% endif %}
   </div>
   {% if has_details %}
-  <div class="show-details" id="{{ details_id }}" hidden>
+  {%- comment -%} The panel's flyers load when it opens (data-src, main.js), at their real size {%- endcomment %}
+  <div class="show-details{% if has_flyer and s.more_flyers %} has-many-flyers{% endif %}" id="{{ details_id }}" hidden>
     {% if has_flyer %}
-      <div>
+      <div class="show-details-flyers">
       <a class="show-details-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ show_id }}">
-        <img src="{{ flyer | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" loading="lazy">
-        <span class="flyer-caption"><span data-i18n="view_flyer">{{ t.view_flyer }}</span>{% if s.more_flyers %} · {{ s.more_flyers.size | plus: 1 }}{% endif %}</span>
+        <img data-src="{{ flyer | relative_url }}" alt="{{ s.name | default: s.venue }} flyer">
+        <span class="flyer-caption" data-i18n="view_flyer">{{ t.view_flyer }}</span>
       </a>
-      {%- comment -%} Other flyers of the same show (e.g. the band's own) follow the main one in the viewer {%- endcomment %}
+      {%- comment -%} Other flyers of the same show (e.g. the band's own): shown next to the main one, with the story and line-up below {%- endcomment %}
       {% for extra in s.more_flyers %}
-      <a href="{{ '/assets/img/' | append: extra | relative_url }}" hidden data-lightbox-group="{{ show_id }}"></a>
+      <a class="show-details-flyer" href="{{ '/assets/img/' | append: extra | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ show_id }}">
+        <img data-src="{{ '/assets/img/' | append: extra | relative_url }}" alt="{{ s.name | default: s.venue }} flyer {{ forloop.index | plus: 1 }}">
+        <span class="flyer-caption" data-i18n="view_flyer">{{ t.view_flyer }}</span>
+      </a>
       {% endfor %}
       {% if s.flyer_credit %}<p class="flyer-credit"><span data-lang="en">{{ s.flyer_credit }}</span><span data-lang="es">{{ s.flyer_credit_es | default: s.flyer_credit }}</span></p>{% endif %}
       </div>

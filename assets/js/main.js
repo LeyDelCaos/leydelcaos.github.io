@@ -126,15 +126,23 @@ if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system
 })();
 
 // ── Shows: "More info" panel (button and flyer thumbnail) ─
+// The thumbnail leaves the row while the panel shows the flyers, so they don't show twice
+function setShowOpen(show, open) {
+  const panel = show.querySelector('.show-details');
+  if (!panel || panel.hidden === !open) return;
+  if (open) panel.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
+  panel.hidden = !open;
+  show.classList.toggle('is-open', open);
+  show.querySelectorAll('[data-show-toggle]').forEach(el => el.setAttribute('aria-expanded', open));
+}
+
 document.addEventListener('click', e => {
   const toggle = e.target.closest('[data-show-toggle]');
   if (!toggle) return;
-  const panel = document.getElementById(toggle.getAttribute('aria-controls'));
-  if (!panel) return;
+  const show = toggle.closest('.show');
+  if (!show?.querySelector('.show-details')) return;
   e.preventDefault();  // the thumbnail is a link to the flyer; open the panel instead
-  const open = panel.hidden;
-  panel.hidden = !open;
-  panel.closest('.show').querySelectorAll('[data-show-toggle]').forEach(el => el.setAttribute('aria-expanded', open));
+  setShowOpen(show, !show.classList.contains('is-open'));
 });
 
 // ── Shows: a shared link (/shows/#show-…) opens and highlights that show ─
@@ -142,11 +150,7 @@ document.addEventListener('click', e => {
   const openFromHash = () => {
     const show = location.hash.startsWith('#show-') && document.getElementById(location.hash.slice(1));
     if (!show || !show.classList.contains('show')) return;
-    const panel = show.querySelector('.show-details');
-    if (panel) {
-      panel.hidden = false;
-      show.querySelectorAll('[data-show-toggle]').forEach(el => el.setAttribute('aria-expanded', true));
-    }
+    setShowOpen(show, true);
     show.classList.add('show-target');
     setTimeout(() => show.classList.remove('show-target'), 2400);
     show.scrollIntoView({ behavior: 'smooth', block: 'start' });

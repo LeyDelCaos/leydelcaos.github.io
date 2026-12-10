@@ -497,12 +497,28 @@ a.card:hover { transform: translateY(-2px); }
 }
 .meta-item small { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .meta-item strong { font-weight: 600; color: var(--text); }
-.show.has-flyer { grid-template-columns: 96px 72px 1fr auto; }
-.show-flyer { display: block; width: 72px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
-.show-flyer img { width: 100%; height: auto; transition: transform .2s; }
-.show-flyer:hover { border-color: var(--accent); }
+.show.has-flyer { grid-template-columns: 96px 120px 1fr auto; }
+/* Flyer thumbnail as a small poster: shadow, lifts and glows on hover */
+.show-flyer {
+  position: relative; display: block; width: 120px; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(0, 0, 0, .55);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.show-flyer img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
+.show-flyer:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 14px 32px rgba(0, 0, 0, .6), 0 0 22px var(--accent-soft); }
 .show-flyer:hover img { transform: scale(1.05); }
-.show.past { opacity: .55; }
+.show-flyer-zoom {
+  position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; opacity: .85; transition: background .2s;
+}
+.show-flyer-zoom svg { width: 13px; height: 13px; }
+.show-flyer:hover .show-flyer-zoom { background: var(--accent); opacity: 1; }
+/* Open: the thumbnail has grown into the big flyer of the panel, so it leaves the row */
+.show.has-flyer.is-open { grid-template-columns: 96px 1fr auto; }
+.show.is-open .show-flyer { display: none; }
+
+/* Past shows fade, but their flyers stay bright enough to catch the eye */
+.show.past > :not(.show-flyer):not(.show-details) { opacity: .55; }
 .show.past .btn-tickets, .show.past .btn-whatsapp, .show.past .show-action .btn-sm, .show.past .show-action .tag { display: none; }
 /* Past shows: only the date, place, flyer, story and line-up; no times, prices or links */
 .show.past .show-meta { display: none; }
@@ -515,14 +531,24 @@ a.card:hover { transform: translateY(-2px); }
 .btn-more[aria-expanded="true"] { border-color: var(--accent); }
 .btn-more[aria-expanded="true"] .chevron { transform: rotate(180deg); }
 .show-details {
-  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 28px; align-items: start;
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 28px; align-items: start;
   padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
   animation: details-in .2s ease-out;
 }
 .show-details[hidden] { display: none; }
+/* Shows with more than one flyer: all of them side by side, story and line-up below */
+.show-details.has-many-flyers { grid-template-columns: 1fr; }
+.show-details-flyers { display: grid; gap: 16px; }
+.has-many-flyers .show-details-flyers { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+/* Same height for every flyer, whatever its shape, so they line up */
+.has-many-flyers .show-details-flyer img { width: auto; max-width: none; height: clamp(150px, 50vw, 440px); }
+/* Each frame is as wide as its flyer: the caption wraps instead of widening a narrow one */
+.has-many-flyers .show-details-flyer { width: min-content; display: flex; flex-direction: column; }
+/* A caption that wraps on a narrow flyer keeps both frames the same height */
+.has-many-flyers .flyer-caption { flex: 1; display: grid; place-items: center; overflow-wrap: anywhere; }
 .show-details:not(:has(.show-details-flyer)) { grid-template-columns: 1fr; }
 @keyframes details-in { from { opacity: 0; transform: translateY(-6px); } }
-.show-details-flyer { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: var(--muted); }
+.show-details-flyer { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: var(--muted); box-shadow: 0 16px 40px rgba(0, 0, 0, .55); }
 .show-details-flyer img { display: block; width: 100%; height: auto; }
 .flyer-credit { margin: 6px 0 0; font-size: .75rem; color: var(--muted); text-align: center; }
 .flyer-caption { display: block; padding: 8px 10px; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; text-align: center; background: var(--surface-high); }
@@ -540,8 +566,10 @@ a.card:hover { transform: translateY(-2px); }
   .show-date .day { font-size: 2rem; }
   .show-date .wd-long { display: none; }
   .show-date .wd-short { display: inline; }
-  .show.has-flyer { grid-template-columns: 64px 1fr 56px; }
-  .show.has-flyer .show-flyer { grid-column: 3; grid-row: 1; width: 56px; }
+  .show.has-flyer { grid-template-columns: 64px 1fr 84px; }
+  .show.has-flyer .show-flyer { grid-column: 3; grid-row: 1; width: 84px; align-self: start; }
+  .show.has-flyer.is-open { grid-template-columns: 64px 1fr; }
+  .show-flyer-zoom { width: 22px; height: 22px; right: 4px; bottom: 4px; }
   .show.has-flyer .show-info { grid-column: 2; grid-row: 1; }
   .show-action { grid-column: 2 / -1; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .show-action > * { flex: 1 1 180px; }
