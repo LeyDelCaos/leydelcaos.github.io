@@ -18,10 +18,11 @@ layout: default
   limitations under the License.
 {%- endcomment -%}
 {%- comment -%}
-  Page of a song without a single of its own, from a file in _songs/: its lyrics, what they
-  are about, its videos (from _data/videos.yml, by "song") and the rest of its album or EP.
-  Singles show their lyrics on their release page instead. The stubs in _songs/es/ and
-  _songs/pt/ build the same page in those languages from the English record.
+  Page of a song without a single of its own, from its file in
+  _pages/_music/<type>/<Release>/<Song>/: its lyrics, what they are about, its videos (from
+  _data/videos.yml, by "song") and the rest of its album or EP. Singles show their lyrics on
+  their release page instead. The stubs in its lang/<code>/ folder build the same page in
+  those languages from the English record.
 {%- endcomment -%}
 {% include lang.html %}
 {% assign s = songs | where: "slug", page.slug | first %}

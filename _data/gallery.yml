@@ -22,7 +22,7 @@
 #   lineup: for line-up photos, who plays what: list of { role, role_es, role_pt, names } (optional)
 #   images: for an album, the list of its images (src is then the first one); they open
 #           together in the viewer. Each one is a path, or { src, caption, caption_es, caption_pt } (optional)
-#   discography: true makes it an album of every release's covers, built from _releases (optional)
+#   discography: true makes it an album of every release's covers, built from the releases in _pages/_music/ (optional)
 - src: gallery/2026-band.webp
   thumb: gallery/2026-band-thumb.webp
   caption: Line-up 2026
@@ -41,10 +41,10 @@
   caption_pt: Lançamento de Un Nuevo Origen
   year: 2023
   images:
-    - { src: releases/un-nuevo-origen-launch-1.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: Foto promocional do lançamento }
-    - { src: releases/un-nuevo-origen-launch-2.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: Foto promocional do lançamento }
-    - { src: releases/un-nuevo-origen-launch-3.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: Foto promocional do lançamento }
-    - { src: releases/un-nuevo-origen-launch-4.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: Foto promocional do lançamento }
+    - { src: releases/un-nuevo-origen-launch-1.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: "Foto promocional do lançamento" }
+    - { src: releases/un-nuevo-origen-launch-2.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: "Foto promocional do lançamento" }
+    - { src: releases/un-nuevo-origen-launch-3.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: "Foto promocional do lançamento" }
+    - { src: releases/un-nuevo-origen-launch-4.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: "Foto promocional do lançamento" }
     - { src: releases/un-nuevo-origen-launch-5.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock", caption_pt: "Ao vivo no lançamento, Salas Crearock" }
     - { src: releases/un-nuevo-origen-launch-6.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock", caption_pt: "Ao vivo no lançamento, Salas Crearock" }
     - { src: releases/un-nuevo-origen-launch-7.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock", caption_pt: "Ao vivo no lançamento, Salas Crearock" }

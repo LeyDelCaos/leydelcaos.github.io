@@ -19,7 +19,7 @@
 #   type: official, lyric, playthrough, visual, audio, live, studio or teaser (sets the label)
 #   year: when it was published, or when the show took place for live videos
 #   release: slug of the release page it belongs to, e.g. origen (optional, adds a link)
-#   song: slug of the song page it belongs to, under _songs/ (optional)
+#   song: slug of the song page it belongs to, in _pages/_music/ (optional)
 music:
   - { id: cCm7oaCr158, title: Psicosis, type: lyric, year: 2024, release: un-nuevo-origen, song: psicosis }
   - { id: cJTcDLG7SxY, title: Instintivo, type: official, year: 2023, release: instintivo }
@@ -36,11 +36,11 @@ live:
   - { id: WLp7RqpgGOQ, title: "Toque de Queda · BTFU Show Road to X", type: live, year: 2023, release: un-nuevo-origen, song: toque-de-queda }
   - { id: d_rQliNafDg, title: "Posesión Infernal · Back The Fuck Up 7", type: live, year: 2016, release: posesion-infernal }
 studio:
-  - { id: LYV_cPNadGA, title: "Recording Un Nuevo Origen · Final chapter: vocals, bass and guitars", title_es: "Grabación de Un Nuevo Origen · Capítulo final: voces, bajos y guitarras", title_pt: 'Gravação de Un Nuevo Origen · Capítulo final: vozes, baixo e guitarras', type: studio, year: 2023, release: un-nuevo-origen }
-  - { id: SM-rfn7m2r8, title: "Recording Un Nuevo Origen · Chapter 1: drums", title_es: "Grabación de Un Nuevo Origen · Capítulo 1: batería", title_pt: 'Gravação de Un Nuevo Origen · Capítulo 1: bateria', type: studio, year: 2022, release: un-nuevo-origen }
-  - { id: pX3s45h0NOI, title: "Bass recording preview", title_es: "Adelanto de la grabación de bajos", title_pt: Prévia da gravação do baixo, type: studio, year: 2022, release: un-nuevo-origen }
-  - { id: wW8NFZek_xQ, title: "Drums recording preview", title_es: "Adelanto de la grabación de batería", title_pt: Prévia da gravação da bateria, type: studio, year: 2022, release: un-nuevo-origen }
-  - { id: q68X-0rCIw4, title: "Guitars recording preview", title_es: "Adelanto de la grabación de guitarras", title_pt: Prévia da gravação das guitarras, type: studio, year: 2022, release: un-nuevo-origen }
+  - { id: LYV_cPNadGA, title: "Recording Un Nuevo Origen · Final chapter: vocals, bass and guitars", title_es: "Grabación de Un Nuevo Origen · Capítulo final: voces, bajos y guitarras", title_pt: "'Gravação de Un Nuevo Origen · Capítulo final: vozes", baixo e guitarras', type: studio, year: 2023, release: un-nuevo-origen }
+  - { id: SM-rfn7m2r8, title: "Recording Un Nuevo Origen · Chapter 1: drums", title_es: "Grabación de Un Nuevo Origen · Capítulo 1: batería", title_pt: "'Gravação de Un Nuevo Origen · Capítulo 1: bateria'", type: studio, year: 2022, release: un-nuevo-origen }
+  - { id: pX3s45h0NOI, title: "Bass recording preview", title_es: "Adelanto de la grabación de bajos", title_pt: "Prévia da gravação do baixo", type: studio, year: 2022, release: un-nuevo-origen }
+  - { id: wW8NFZek_xQ, title: "Drums recording preview", title_es: "Adelanto de la grabación de batería", title_pt: "Prévia da gravação da bateria", type: studio, year: 2022, release: un-nuevo-origen }
+  - { id: q68X-0rCIw4, title: "Guitars recording preview", title_es: "Adelanto de la grabación de guitarras", title_pt: "Prévia da gravação das guitarras", type: studio, year: 2022, release: un-nuevo-origen }
 teasers:
   - { id: naAo9MsiwAk, title: Posesión Infernal, type: teaser, year: 2022, release: posesion-infernal }
   - { id: ibFUl6EiGMM, title: Tierra Bendita, type: teaser, year: 2021, release: tierra-bendita }

@@ -15,7 +15,7 @@
   limitations under the License.
 
   Search index of one language, for main.js: /search.json, /es/search.json, /pt/search.json
-  (their stubs are in _pages/, _pages/es/ and _pages/pt/).
+  (their stubs are in _pages/ and _pages/lang/<code>/).
   Each entry: k (kind), t (title), s (subtitle), u (link), x (text that is searched but not shown).
   Words that may be typed in any language help find the pages.
 {%- endcomment -%}

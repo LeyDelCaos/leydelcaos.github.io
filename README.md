@@ -16,8 +16,9 @@ The site is in English, Spanish and Portuguese (Brazil), each at its own address
 - `_data/languages.yml`: each language's name, address prefix and locale.
 - `_data/i18n/<lang>.yml`: interface text, page titles and descriptions.
 - `_includes/i18n/<lang>/`: longer page text (the band's story, Legal).
-- Content keeps one record for every language: `about` in English plus `about_es` and `about_pt` (the same for `note`, `caption`, `role`, `story`…), in `_data/` and in the front matter of `_releases/` and `_songs/`. A missing translation shows the English text.
-- `_pages/es/`, `_pages/pt/`, `_releases/es/`, `_releases/pt/`, `_songs/es/` and `_songs/pt/` only hold stubs that build each page in that language.
+- Content keeps one record for every language: `about` in English plus `about_es` and `about_pt` (the same for `note`, `caption`, `role`, `story`…), in `_data/` and in the front matter of the music files. A missing translation shows the English text.
+- Music is in `_pages/_music/`, by type and release: `LP/Un_Nuevo_Origen/`, `EP/Beffect/`, `Singles/Origen/`… Each release folder holds its file and a folder for each of its songs with a page of their own.
+- The `lang/<code>/` folders (in `_pages/` and in every music folder) only hold stubs that build each page in that language.
 
 `_config.yml` explains how to add another language.
 

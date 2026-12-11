@@ -31,8 +31,8 @@
 {% if page.page_id %}
   {% assign page_info = t.pages[page.page_id] %}
   {% assign page_title = page_info.title %}{% assign page_desc = page_info.description %}
-{% elsif page.collection == "releases" or page.collection == "songs" %}
-  {% assign record = site[page.collection] | where: "lang", site.default_lang | where: "slug", page.slug | first %}
+{% elsif page.collection == "music" %}
+  {% assign record = site.music | where: "lang", site.default_lang | where: "kind", page.kind | where: "slug", page.slug | first %}
   {% assign page_title = record.title %}{% assign page_image = record.image %}
   {% capture page_desc %}{% include tx.html o=record f="description" %}{% endcapture %}
 {% endif %}
