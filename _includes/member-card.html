@@ -16,13 +16,14 @@
 {%- endcomment -%}
 {%- comment -%} Usage: {% include member-card.html member=m %} {%- endcomment -%}
 {% assign m = include.member %}
+{% capture m_role %}{% include tx.html o=m f="role" %}{% endcapture %}
 <article class="card member{% unless m.photo and m.photo != "" %} member-plain{% endunless %}">
   {% if m.photo and m.photo != "" %}
     {% assign m_photo = '/assets/img/' | append: m.photo | relative_url %}
-    <a href="{{ m_photo }}" target="_blank" rel="noopener" data-lightbox-group="members" data-caption="{{ m.name }} · {{ m.role }}" data-caption-es="{{ m.name }} · {{ m.role_es | default: m.role }}"><img class="card-media" src="{{ m_photo }}" alt="{{ m.name }}" loading="lazy"></a>
+    <a href="{{ m_photo }}" target="_blank" rel="noopener" data-lightbox-group="members" data-caption="{{ m.name }} · {{ m_role }}"><img class="card-media" src="{{ m_photo }}" alt="{{ m.name }}" loading="lazy"></a>
   {% endif %}
   <div class="card-body">
-    <p class="role"><span data-lang="en">{{ m.role }}</span><span data-lang="es">{{ m.role_es | default: m.role }}</span></p>
+    <p class="role">{{ m_role }}</p>
     <h3>{{ m.name }}</h3>
   </div>
 </article>

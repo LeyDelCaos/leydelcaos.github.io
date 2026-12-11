@@ -20,15 +20,15 @@
 {%- endcomment -%}
 {% assign a = include.album %}
 <section class="song-album">
-  <h2 class="release-h2"><span data-lang="en">More from</span><span data-lang="es">Más de</span> {{ a.title }}</h2>
+  <h2 class="release-h2">{{ t.more_from | replace: '%title%', a.title }}</h2>
   <ol class="tracklist">
     {% for track in a.tracks %}
-      {% assign song = site.songs | where: "title", track.title | first %}
+      {% assign song = songs | where: "title", track.title | first %}
       {% assign target = song.url | default: track.page %}
       <li{% if track.title == include.current %} class="is-current" aria-current="page"{% endif %}>
-        <span class="track-title">{% if target and track.title != include.current %}<a href="{{ target | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}{% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}{% if track.explicit %} <span class="explicit" title="Explicit">E</span>{% endif %}</span>
+        <span class="track-title">{% if target and track.title != include.current %}<a href="{{ lp | append: target | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}{% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}{% if track.explicit %} <span class="explicit" title="{{ t.explicit }}">E</span>{% endif %}</span>
       </li>
     {% endfor %}
   </ol>
-  <p><a class="release-link" href="{{ a.url | relative_url }}"><span data-lang="en">Go to {{ a.title }} →</span><span data-lang="es">Ir a {{ a.title }} →</span></a></p>
+  <p><a class="release-link" href="{{ lp | append: a.url | relative_url }}">{{ t.go_to | replace: '%title%', a.title }}</a></p>
 </section>

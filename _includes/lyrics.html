@@ -16,22 +16,21 @@
 
   Usage: {% include lyrics.html item=page %}
   A song's "About the lyrics" and "Lyrics" sections, for song pages and singles:
-  note / note_es, lyrics (original language and line breaks), lyrics_by, featuring (second voice), quote_note / quote_note_es.
+  note / note_es / note_pt, lyrics (original language and line breaks), lyrics_by, featuring (second voice), quote_note / quote_note_es / quote_note_pt.
 {%- endcomment -%}
-{% assign t = site.data.i18n.en %}
 {% assign x = include.item %}
 {% if x.note %}
 <section class="song-about">
-  <h2 class="release-h2" data-i18n="about_lyrics">{{ t.about_lyrics }}</h2>
-  <p class="lead"><span data-lang="en">{{ x.note }}</span><span data-lang="es">{{ x.note_es | default: x.note }}</span></p>
+  <h2 class="release-h2">{{ t.about_lyrics }}</h2>
+  <p class="lead">{% include tx.html o=x f="note" %}</p>
 </section>
 {% endif %}
 {% if x.lyrics %}
 <section class="song-lyrics">
-  <h2 class="release-h2" data-i18n="lyrics">{{ t.lyrics }}</h2>
+  <h2 class="release-h2">{{ t.lyrics }}</h2>
   <div class="lyrics">{{ x.lyrics | strip | escape }}</div>
-  {% if x.featuring %}<p class="lyrics-credit"><span data-lang="en">Second voice:</span><span data-lang="es">Segunda voz:</span> {{ x.featuring }}</p>{% endif %}
-  {% if x.lyrics_by %}<p class="lyrics-credit"><span data-i18n="lyrics_by">{{ t.lyrics_by }}</span> {{ x.lyrics_by }}</p>{% endif %}
-  {% if x.quote_note %}<p class="lyrics-credit"><span data-lang="en">{{ x.quote_note }}</span><span data-lang="es">{{ x.quote_note_es | default: x.quote_note }}</span></p>{% endif %}
+  {% if x.featuring %}<p class="lyrics-credit">{{ t.second_voice }} {{ x.featuring }}</p>{% endif %}
+  {% if x.lyrics_by %}<p class="lyrics-credit">{{ t.lyrics_by }} {{ x.lyrics_by }}</p>{% endif %}
+  {% if x.quote_note %}<p class="lyrics-credit">{% include tx.html o=x f="quote_note" %}</p>{% endif %}
 </section>
 {% endif %}

@@ -18,15 +18,14 @@
   Usage: {% include release-card.html release=r %}
   Shows the cover (linked to the release page); without a cover, the Spotify player.
 {%- endcomment -%}
-{% assign t = site.data.i18n.en %}
 {% assign r = include.release %}
 {% assign spotify_kind = "" %}
 {% if r.links.spotify contains "/album/" %}{% assign spotify_kind = "album" %}{% elsif r.links.spotify contains "/track/" %}{% assign spotify_kind = "track" %}{% endif %}
 <article class="card release">
   {% if r.cover and r.cover != "" %}
     {% assign card_cover = r.cover_small | default: r.cover %}
-    {% if r.url %}<a class="release-card-cover" href="{{ r.url | relative_url }}">{% endif %}
-      <img class="card-media" src="{{ '/assets/img/' | append: card_cover | relative_url }}" alt="{{ r.title }} cover" width="480" height="480" loading="lazy">
+    {% if r.url %}<a class="release-card-cover" href="{{ lp | append: r.url | relative_url }}">{% endif %}
+      <img class="card-media" src="{{ '/assets/img/' | append: card_cover | relative_url }}" alt="{{ r.title }} {{ t.cover_alt }}" width="480" height="480" loading="lazy">
     {% if r.url %}</a>{% endif %}
   {% elsif spotify_kind != "" %}
     {% capture spotify_split %}/{{ spotify_kind }}/{% endcapture %}
@@ -39,7 +38,7 @@
   {% endif %}
   <div class="card-body">
     <span class="tag">{{ r.type }}</span>
-    <h3>{% if r.url %}<a class="release-link" href="{{ r.url | relative_url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h3>
+    <h3>{% if r.url %}<a class="release-link" href="{{ lp | append: r.url | relative_url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h3>
     <p class="meta">{{ r.date | date: "%Y" }}</p>
     <div class="card-actions">
       {% assign has_links = false %}
@@ -48,8 +47,8 @@
         {% assign platform = link[0] %}{% assign url = link[1] %}
         {% include platform-link.html platform=platform url=url %}
       {% endif %}{% endfor %}
-      {% unless has_links %}<span class="tag tag-plain" data-i18n="coming_soon">{{ t.coming_soon }}</span>{% endunless %}
+      {% unless has_links %}<span class="tag tag-plain">{{ t.coming_soon }}</span>{% endunless %}
     </div>
-    {% if r.url %}<a class="btn btn-sm btn-ghost release-more" href="{{ r.url | relative_url }}"><span data-i18n="release_details">{{ t.release_details }}</span> →</a>{% endif %}
+    {% if r.url %}<a class="btn btn-sm btn-ghost release-more" href="{{ lp | append: r.url | relative_url }}">{{ t.release_details }} →</a>{% endif %}
   </div>
 </article>

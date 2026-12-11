@@ -20,11 +20,15 @@ title: "Apocalipsis776"
 album: beffect
 track: 1
 description: "Apocalipsis776, by Ley del Caos: lyrics and videos. Track 1 of Beffect."
+description_es: 'Apocalipsis776, de Ley del Caos: letra y videos. Tema 1 de Beffect.'
+description_pt: 'Apocalipsis776, do Ley del Caos: letra e vídeos. Faixa 1 de Beffect.'
 image: og/beffect.jpg
 about: "The song that opens Beffect. It is part of Beffect, our first official EP, recorded with Roberto Pérez at Estudios Backstage and released on July 30, 2008, and remastered by Daniel Soto in 2022."
 about_es: "La canción que abre Beffect. Es parte de Beffect, nuestro primer EP oficial, grabado con Roberto Pérez en Estudios Backstage, publicado el 30 de julio de 2008 y remasterizado por Daniel Soto en 2022."
+about_pt: A música que abre o Beffect. Faz parte do Beffect, nosso primeiro EP oficial, gravado com Roberto Pérez nos Estudios Backstage, lançado em 30 de julho de 2008 e remasterizado por Daniel Soto em 2022.
 note: "An apocalypse told through the number seven: seven days, seven beasts and seven plagues fall on the world, while the war between heaven and hell begins and the Vatican church crumbles."
 note_es: "Un apocalipsis contado a través del número siete: siete días, siete bestias y siete plagas caen sobre el mundo, mientras comienza la guerra entre el cielo y el infierno y la iglesia vaticana cae en pedazos."
+note_pt: 'Um apocalipse contado pelo número sete: sete dias, sete bestas e sete pragas caem sobre o mundo, enquanto começa a guerra entre o céu e o inferno e a igreja do Vaticano cai aos pedaços.'
 lyrics: |
   Siete días debo esperar
   Siete bestias puedo divisar

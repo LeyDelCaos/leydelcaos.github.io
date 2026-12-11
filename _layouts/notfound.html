@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{% include lang.html %}
+{%- comment -%}
+  GitHub Pages serves this one page for every missing address, so it holds every language;
+  boot.js marks the language of the address (/es/…, /pt/…) and only that one shows.
+{%- endcomment %}
+<style>
+  .notfound-lang { display: none; }
+  html:not([data-path-lang]) .notfound-lang[data-lang="{{ site.default_lang }}"]{% for code in site.languages %},
+  html[data-path-lang="{{ code }}"] .notfound-lang[data-lang="{{ code }}"]{% endfor %} { display: block; }
+</style>
+<section class="notfound">
+  <div class="container narrow">
+    {%- comment -%} The band's original logo (white artwork, inverted on the light theme) {%- endcomment -%}
+    <img class="notfound-logo" src="{{ '/assets/img/logo-original.webp' | relative_url }}" alt="Ley del Caos" width="1000" height="390">
+    <p class="notfound-code">404</p>
+    {% for code in site.languages %}{% assign tl = site.data.i18n[code] %}{% assign L = site.data.languages[code] %}
+    <div class="notfound-lang" data-lang="{{ code }}" lang="{{ L.html }}">
+      <h1>{{ tl.notfound_title }}</h1>
+      <p class="lead" style="margin-inline: auto">{{ tl.notfound_text }}</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ L.prefix | append: '/' | relative_url }}">{{ tl.go_home }}</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

@@ -27,7 +27,23 @@ credits:
   url: https://deivid21.github.io
 url: "https://leydelcaos.github.io"
 baseurl: ""
-lang: en
+
+# ── Languages ────────────────────────────────────────
+# Every page exists once per language, at its own address: English at /, the others under
+# their prefix (/es/…, /pt/…). Names, prefixes and locales live in _data/languages.yml,
+# interface text in _data/i18n/<lang>.yml, and longer page text in _includes/i18n/<lang>/.
+# Content in data files and front matter keeps one record for every language: a field in
+# English (about) and one per other language with its code as suffix (about_es, about_pt);
+# when a translation is missing, the English one is shown.
+#
+# To add a language (e.g. fr):
+#   1. Add it here and to _data/languages.yml.
+#   2. Copy _data/i18n/en.yml to fr.yml and _includes/i18n/en/ to fr/, and translate them.
+#   3. Copy the page stubs in _pages/pt/ (search.json included), _releases/pt/ and
+#      _songs/pt/ to …/fr/, and add the "fr" defaults below.
+#   4. Add *_fr fields to the content you translate.
+languages: [en, es, pt]
+default_lang: en
 
 # ── Links ────────────────────────────────────────────
 # Leave a link empty ("") to hide it everywhere on the site
@@ -60,26 +76,28 @@ include:
 
 # Discography: one Markdown file per single, EP or album in _releases/, each with its
 # own page at /music/<file name>/. Front matter:
-#   title, type (LP, EP or Single), date (release date, YYYY-MM-DD), description
+#   title, type (LP, EP or Single), date (release date, YYYY-MM-DD)
+#   description / description_es / description_pt: for search engines and link previews
 #   cover: image under /assets/img/ (cover_small: smaller copy for the cards)
 #   image: 1200×630 banner under /assets/img/ shown when the page is shared (optional)
 #   remaster: year it was remastered (optional)
 #   links: spotify, youtube_music, youtube, bandcamp… (empty or missing links are hidden)
 #   video: YouTube video ID for a video section (optional)
 #   video_type: official (default), lyric, playthrough, live, visual or studio; sets the section title
-#   videos: list of { id, title, title_es, type } for a "Videos" grid (optional); without it, the
+#   videos: list of { id, title, title_es, title_pt, type } for a "Videos" grid (optional); without it, the
 #     page lists the other videos in _data/videos.yml whose release is this page
 #   making_of: same, for a "How it was recorded" section of studio videos (optional)
 #   panorama: list of images under /assets/img/ shown side by side at the top (optional)
 #   album: URL of the album page this single belongs to, e.g. /music/un-nuevo-origen/ (optional)
-#   lineup: list of { name, role, role_es } who recorded it (optional)
+#   lineup: list of { name, role, role_es, role_pt } who recorded it (optional)
 #   tracks: list of { title, length "m:ss", explicit: true, physical_only: true, spotify: track link,
-#            page: URL of the track's own release page, about / about_es: a note on the song } (optional)
-#   artwork: list of { image, thumb (optional square crop), caption, caption_es } shown under "Artwork" (optional)
+#            page: URL of the track's own release page, about / about_es / about_pt: a note on the song } (optional)
+#   artwork: list of { image, thumb (optional square crop), caption, caption_es, caption_pt } shown under "Artwork" (optional)
 #   other_artwork: same, for artworks that are not covers; then "Artwork" is titled "Cover" (optional)
 #   photos: same, for photos of the release (launch, promo…) under "Photos" (optional)
-#   credits: list of { role, role_es, name } (optional)
-# The page body is the story, in English and Spanish (see _releases/beffect.md).
+#   credits: list of { role, role_es, role_pt, name } (optional)
+# story / story_es / story_pt: the story, in Markdown; links to the site start with / (they
+#   get the page's language prefix).
 # The home page features the newest release, then lists the rest.
 collections:
   releases:
@@ -90,10 +108,26 @@ collections:
     permalink: /songs/:name/
 
 defaults:
+  - scope: { path: "" }
+    values: { lang: en }
   - scope: { path: "", type: releases }
     values: { layout: release }
   - scope: { path: "", type: songs }
     values: { layout: song }
+  # Other languages: the files under …/es/ and …/pt/ are stubs that only set the language;
+  # their page is built from the English record with the translated fields.
+  - scope: { path: "_pages/es" }
+    values: { lang: es }
+  - scope: { path: "_pages/pt" }
+    values: { lang: pt }
+  - scope: { path: "_releases/es", type: releases }
+    values: { lang: es, permalink: /es/music/:name/ }
+  - scope: { path: "_releases/pt", type: releases }
+    values: { lang: pt, permalink: /pt/music/:name/ }
+  - scope: { path: "_songs/es", type: songs }
+    values: { lang: es, permalink: /es/songs/:name/ }
+  - scope: { path: "_songs/pt", type: songs }
+    values: { lang: pt, permalink: /pt/songs/:name/ }
 
 # Plugins supported by GitHub Pages
 plugins:

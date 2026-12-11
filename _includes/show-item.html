@@ -18,14 +18,10 @@
   Usage: {% include show-item.html show=s %}
   main.js moves shows whose date has passed to the past list.
 {%- endcomment -%}
-{% assign t = site.data.i18n.en %}
 {% assign s = include.show %}
 {% assign month = s.date | date: "%m" | plus: 0 | minus: 1 %}
-{% assign months_en = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}
-{% assign months_es = "Ene,Feb,Mar,Abr,May,Jun,Jul,Ago,Sep,Oct,Nov,Dic" | split: "," %}
 {% assign weekday = s.date | date: "%w" | plus: 0 %}
-{% assign days_en = "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday" | split: "," %}
-{% assign days_es = "Domingo,Lunes,Martes,Miércoles,Jueves,Viernes,Sábado" | split: "," %}
+{% assign show_name = s.name | default: s.venue %}
 {% assign has_flyer = false %}{% if s.flyer and s.flyer != "" %}{% assign has_flyer = true %}{% endif %}
 {% assign has_details = false %}{% if has_flyer or s.about or s.lineup %}{% assign has_details = true %}{% endif %}
 {% capture show_id %}show-{{ s.date | date: '%Y%m%d' }}-{{ s.name | default: s.venue | slugify }}{% endcapture %}
@@ -35,12 +31,9 @@
     {%- if s.date_precision == "year" %}
     <span class="day year">{{ s.date | date: "%Y" }}</span>
     {%- else %}
-    <span class="weekday">
-      <span data-lang="en"><span class="wd-long">{{ days_en[weekday] }}</span><span class="wd-short">{{ days_en[weekday] | slice: 0, 3 }}</span></span>
-      <span data-lang="es"><span class="wd-long">{{ days_es[weekday] }}</span><span class="wd-short">{{ days_es[weekday] | slice: 0, 3 }}</span></span>
-    </span>
+    <span class="weekday"><span class="wd-long">{{ t.days[weekday] }}</span><span class="wd-short">{{ t.days[weekday] | slice: 0, 3 }}</span></span>
     <span class="day">{{ s.date | date: "%d" }}</span>
-    <span class="month"><span data-lang="en">{{ months_en[month] }}</span><span data-lang="es">{{ months_es[month] }}</span> {{ s.date | date: "%Y" }}</span>
+    <span class="month">{{ t.months_short[month] }} {{ s.date | date: "%Y" }}</span>
     {%- endif %}
   </div>
   {% if has_flyer %}
@@ -48,14 +41,14 @@
     {% assign flyer_thumb = flyer | replace: '.webp', '-thumb.webp' %}
     {%- comment -%} Opens the "More info" panel (main.js); without JS it opens the full flyer {%- endcomment %}
     <a class="show-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener" data-show-toggle aria-controls="{{ details_id }}" aria-expanded="false">
-      <img src="{{ flyer_thumb | relative_url }}" alt="{{ s.name | default: s.venue }} flyer" width="120" height="155" loading="lazy">
+      <img src="{{ flyer_thumb | relative_url }}" alt="{{ show_name }} {{ t.flyer_alt }}" width="120" height="155" loading="lazy">
       <span class="show-flyer-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
     </a>
   {% endif %}
   <div class="show-info">
     {% capture show_link %}/shows/#{{ show_id }}{% endcapture %}
     <h3>{{ s.name | default: s.venue }} {% include copy-link.html href=show_link %}</h3>
-    {% if s.note %}<p class="show-note"><span data-lang="en">{{ s.note }}</span><span data-lang="es">{{ s.note_es | default: s.note }}</span></p>{% endif %}
+    {% if s.note %}<p class="show-note">{% include tx.html o=s f="note" %}</p>{% endif %}
     {% capture location %}{% if s.name %}{{ s.venue }} · {% endif %}{% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}{% endcapture %}
     {% capture map_query %}{{ s.venue }}, {% if s.address %}{{ s.address }}, {% endif %}{{ s.city }}{% endcapture %}
     <p><a class="show-location" href="https://www.google.com/maps/search/?api=1&amp;query={{ map_query | url_encode }}" target="_blank" rel="noopener">
@@ -65,41 +58,39 @@
     {% if s.time or s.presale or s.price %}
     <p class="show-meta">
       {% if s.time %}<span class="meta-item"><strong>{{ s.time }}</strong> <small>hrs</small></span>{% endif %}
-      {% if s.presale %}<span class="meta-item"><small data-i18n="presale">{{ t.presale }}</small> <strong>{{ s.presale }}</strong></span>{% endif %}
-      {% if s.price %}<span class="meta-item"><small data-i18n="general">{{ t.general }}</small> <strong>{{ s.price }}</strong></span>{% endif %}
-      {% if s.whatsapp_offer and s.whatsapp == "" %}<span class="meta-item"><small data-i18n="whatsapp_offer">{{ t.whatsapp_offer }}</small> <strong>{{ s.whatsapp_offer }}</strong></span>{% endif %}
+      {% if s.presale %}<span class="meta-item"><small>{{ t.presale }}</small> <strong>{{ s.presale }}</strong></span>{% endif %}
+      {% if s.price %}<span class="meta-item"><small>{{ t.general }}</small> <strong>{{ s.price }}</strong></span>{% endif %}
+      {% if s.whatsapp_offer and s.whatsapp == "" %}<span class="meta-item"><small>{{ t.whatsapp_offer }}</small> <strong>{{ s.whatsapp_offer }}</strong></span>{% endif %}
     </p>
     {% endif %}
   </div>
   <div class="show-action">
     {% if s.sold_out %}
-      <span class="tag tag-plain" data-i18n="sold_out">{{ t.sold_out }}</span>
+      <span class="tag tag-plain">{{ t.sold_out }}</span>
     {% else %}
       {% if s.tickets contains "passline.com" %}
         <a class="btn-app btn-tickets" href="{{ s.tickets }}" target="_blank" rel="noopener" style="--brand: {{ site.data.platforms.passline.color }}">
-          {%- include icons/passline.svg -%}<span data-i18n="btn_tickets">{{ t.btn_tickets }}</span>
+          {%- include icons/passline.svg -%}<span>{{ t.btn_tickets }}</span>
         </a>
       {% elsif s.tickets != "" %}
-        <a class="btn btn-sm" href="{{ s.tickets }}" target="_blank" rel="noopener" data-i18n="btn_tickets">{{ t.btn_tickets }}</a>
+        <a class="btn btn-sm" href="{{ s.tickets }}" target="_blank" rel="noopener">{{ t.btn_tickets }}</a>
       {% endif %}
       {% if s.whatsapp and s.whatsapp != "" %}
         {% assign wa_number = s.whatsapp | remove: '+' | remove: ' ' %}
-        {% for lang in site.data.i18n %}
-          {% capture wa_text %}{{ lang[1].whatsapp_message }} {{ s.name | default: s.venue }}{% if s.whatsapp_offer %} ({{ s.whatsapp_offer }}){% endif %}{% endcapture %}
-          <a class="btn-app btn-whatsapp" data-lang="{{ lang[0] }}" href="https://wa.me/{{ wa_number }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener" style="--brand: {{ site.data.platforms.whatsapp.color }}">
+        {% capture wa_text %}{{ t.whatsapp_message }} {{ show_name }}{% if s.whatsapp_offer %} ({{ s.whatsapp_offer }}){% endif %}{% endcapture %}
+          <a class="btn-app btn-whatsapp" href="https://wa.me/{{ wa_number }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener" style="--brand: {{ site.data.platforms.whatsapp.color }}">
             {%- include icons/whatsapp.svg -%}
             {%- if s.whatsapp_offer -%}
-              <span class="wa-label"><strong>{{ s.whatsapp_offer }}</strong><small>{{ lang[1].whatsapp_via }}</small></span>
+              <span class="wa-label"><strong>{{ s.whatsapp_offer }}</strong><small>{{ t.whatsapp_via }}</small></span>
             {%- else -%}
               <span>WhatsApp</span>
             {%- endif -%}
           </a>
-        {% endfor %}
       {% endif %}
     {% endif %}
     {% if has_details %}
       <button class="btn-app btn-more" type="button" data-show-toggle aria-controls="{{ details_id }}" aria-expanded="false">
-        <span data-i18n="more_info">{{ t.more_info }}</span>
+        <span>{{ t.more_info }}</span>
         <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
     {% endif %}
@@ -110,30 +101,30 @@
     {% if has_flyer %}
       <div class="show-details-flyers">
       <a class="show-details-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ show_id }}">
-        <img data-src="{{ flyer | relative_url }}" alt="{{ s.name | default: s.venue }} flyer">
-        <span class="flyer-caption" data-i18n="view_flyer">{{ t.view_flyer }}</span>
+        <img data-src="{{ flyer | relative_url }}" alt="{{ show_name }} {{ t.flyer_alt }}">
+        <span class="flyer-caption">{{ t.view_flyer }}</span>
       </a>
       {%- comment -%} Other flyers of the same show (e.g. the band's own): shown next to the main one, with the story and line-up below {%- endcomment %}
       {% for extra in s.more_flyers %}
       <a class="show-details-flyer" href="{{ '/assets/img/' | append: extra | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ show_id }}">
-        <img data-src="{{ '/assets/img/' | append: extra | relative_url }}" alt="{{ s.name | default: s.venue }} flyer {{ forloop.index | plus: 1 }}">
-        <span class="flyer-caption" data-i18n="view_flyer">{{ t.view_flyer }}</span>
+        <img data-src="{{ '/assets/img/' | append: extra | relative_url }}" alt="{{ show_name }} {{ t.flyer_alt }} {{ forloop.index | plus: 1 }}">
+        <span class="flyer-caption">{{ t.view_flyer }}</span>
       </a>
       {% endfor %}
-      {% if s.flyer_credit %}<p class="flyer-credit"><span data-lang="en">{{ s.flyer_credit }}</span><span data-lang="es">{{ s.flyer_credit_es | default: s.flyer_credit }}</span></p>{% endif %}
+      {% if s.flyer_credit %}<p class="flyer-credit">{% include tx.html o=s f="flyer_credit" %}</p>{% endif %}
       </div>
     {% endif %}
     <div class="show-details-body">
       {% if s.about %}
-        <p class="show-about"><span data-lang="en">{{ s.about }}</span><span data-lang="es">{{ s.about_es | default: s.about }}</span></p>
+        <p class="show-about">{% include tx.html o=s f="about" %}</p>
       {% endif %}
       {% if s.lineup %}
-        <h4 data-i18n="lineup">{{ t.lineup }}</h4>
+        <h4>{{ t.lineup }}</h4>
         <ol class="lineup">
           {% for band in s.lineup %}
             <li{% if band.name == site.title %} class="is-us"{% endif %}>
               <strong>{{ band.name }}</strong>
-              {% if band.note %}<small><span data-lang="en">{{ band.note }}</span><span data-lang="es">{{ band.note_es | default: band.note }}</span></small>{% endif %}
+              {% if band.note %}<small>{% include tx.html o=band f="note" %}</small>{% endif %}
             </li>
           {% endfor %}
         </ol>

@@ -20,10 +20,13 @@ title: "Ley del Caos"
 album: un-nuevo-origen
 track: 5
 description: "Ley del Caos, by Ley del Caos: lyrics and videos. Track 5 of Un Nuevo Origen."
+description_es: 'Ley del Caos, de Ley del Caos: letra y videos. Tema 5 de Un Nuevo Origen.'
+description_pt: 'Ley del Caos, do Ley del Caos: letra e vídeos. Faixa 5 de Un Nuevo Origen.'
 image: og/un-nuevo-origen.jpg
 lyrics_by: Misael Parra
 note: "Based on chaos theory: machines and technology will destroy humanity, in a world that denies the spiritual existence of our ancestors."
 note_es: "Letra basada en la teoría del caos, donde las máquinas y la tecnología destruirán a la humanidad, en un mundo donde niegan la existencia espiritual de nuestros ancestros."
+note_pt: Letra baseada na teoria do caos, em que as máquinas e a tecnologia vão destruir a humanidade, num mundo que nega a existência espiritual dos nossos ancestrais.
 lyrics: |
   Tecnología de la era moderna
   ¡Que controla! ¡las conciencias humanas!

@@ -20,11 +20,15 @@ title: "Revenge of Hate"
 album: beffect
 track: 3
 description: "Revenge of Hate, by Ley del Caos: lyrics and videos. Track 3 of Beffect."
+description_es: 'Revenge of Hate, de Ley del Caos: letra y videos. Tema 3 de Beffect.'
+description_pt: 'Revenge of Hate, do Ley del Caos: letra e vídeos. Faixa 3 de Beffect.'
 image: og/beffect.jpg
 about: "The third song of Beffect, and the only one we wrote in English. It is part of Beffect, our first official EP, recorded with Roberto Pérez at Estudios Backstage and released on July 30, 2008, and remastered by Daniel Soto in 2022."
 about_es: "La tercera canción de Beffect, y la única que escribimos en inglés. Es parte de Beffect, nuestro primer EP oficial, grabado con Roberto Pérez en Estudios Backstage, publicado el 30 de julio de 2008 y remasterizado por Daniel Soto en 2022."
+about_pt: A terceira música do Beffect, e a única que escrevemos em inglês. Faz parte do Beffect, nosso primeiro EP oficial, gravado com Roberto Pérez nos Estudios Backstage, lançado em 30 de julho de 2008 e remasterizado por Daniel Soto em 2022.
 note: "A rage that grows inside until it can no longer be contained: the thirst for revenge against someone, with no pardon and no compassion."
 note_es: "Una rabia que crece por dentro hasta que ya no se puede contener: la sed de venganza contra alguien, sin perdón ni compasión."
+note_pt: 'Uma raiva que cresce por dentro até não dar mais para conter: a sede de vingança contra alguém, sem perdão nem compaixão.'
 lyrics: |
   I just want
   To break your fucking face

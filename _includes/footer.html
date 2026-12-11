@@ -14,17 +14,16 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 {%- endcomment -%}
-{% assign t = site.data.i18n.en %}
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
       <img class="footer-logo" src="{{ '/assets/img/logo-original.webp' | relative_url }}" alt="{{ site.title }}" width="1000" height="390" loading="lazy">
-      <p class="muted small">{% assign since = site.copyright.since | append: '' %}{% assign year = 'now' | date: '%Y' %}© {{ since }}{% if year != since %}–{{ year }}{% endif %} {{ site.copyright.name }}. <span data-i18n="footer_rights">{{ t.footer_rights }}</span></p>
-      <p class="muted small"><span data-i18n="footer_made_by">{{ t.footer_made_by }}</span> <a href="{{ site.credits.url }}" target="_blank" rel="noopener">{{ site.credits.name }}</a> · <a href="{{ '/legal/' | relative_url }}" data-i18n="footer_legal">{{ t.footer_legal }}</a></p>
+      <p class="muted small">{% assign since = site.copyright.since | append: '' %}{% assign year = 'now' | date: '%Y' %}© {{ since }}{% if year != since %}–{{ year }}{% endif %} {{ site.copyright.name }}. {{ t.footer_rights }}</p>
+      <p class="muted small">{{ t.footer_made_by }} <a href="{{ site.credits.url }}" target="_blank" rel="noopener">{{ site.credits.name }}</a> · <a href="{{ lp | append: '/legal/' | relative_url }}">{{ t.footer_legal }}</a></p>
     </div>
     {%- comment -%} Not on the contact page itself {%- endcomment -%}
-    {% unless page.url == '/contact/' %}
-    <a class="btn" href="{{ '/contact/' | relative_url }}" data-i18n="nav_contact">{{ t.nav_contact }}</a>
+    {% unless path == '/contact/' %}
+    <a class="btn" href="{{ lp | append: '/contact/' | relative_url }}">{{ t.nav_contact }}</a>
     {% endunless %}
   </div>
 </footer>

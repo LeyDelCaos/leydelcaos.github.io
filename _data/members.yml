@@ -17,25 +17,30 @@
 
 # Current line-up, in the order they appear on /band/.
 # photo: path under /assets/img/ (optional; without it the card shows name and role only)
-# role_es: Spanish role (optional; falls back to role)
+# role_es / role_pt: role in Spanish and Portuguese (optional; falls back to role)
 
 - name: Misael Parra
   role: Vocals
   role_es: Voz
+  role_pt: Voz
   photo: ""
 - name: Christian Román
   role: Guitar
   role_es: Guitarra
+  role_pt: Guitarra
   photo: ""
 - name: Daniel Soto
   role: Guitar
   role_es: Guitarra
+  role_pt: Guitarra
   photo: ""
 - name: Eduardo Correa
   role: Bass
   role_es: Bajo
+  role_pt: Baixo
   photo: ""
 - name: Nikolas Guzmán
   role: Drums
   role_es: Batería
+  role_pt: Bateria
   photo: ""

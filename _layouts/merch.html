@@ -1,0 +1,71 @@
+---
+layout: default
+---
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{% include lang.html %}
+<section class="hero page-hero">
+  <div class="container">
+    <p class="eyebrow">{{ site.title }}</p>
+    <h1>{{ t.nav_merch }}</h1>
+    <p class="lead">{{ t.merch_lead }}</p>
+  </div>
+</section>
+
+<section class="container">
+  {% if site.data.merch.size > 0 %}
+    <div class="grid">
+      {% for item in site.data.merch %}
+      {% capture item_name %}{% include tx.html o=item f="name" %}{% endcapture %}
+      <article class="card merch">
+        {% if item.image != "" %}
+          {% assign item_img = '/assets/img/' | append: item.image | relative_url %}
+          <a href="{{ item_img }}" target="_blank" rel="noopener" data-lightbox-group="merch"><img class="card-media" src="{{ item_img }}" alt="{{ item_name }}" loading="lazy"></a>
+        {% else %}
+          <div class="placeholder" aria-hidden="true">Merch</div>
+        {% endif %}
+        <div class="card-body">
+          <h3>{{ item_name }}</h3>
+          {% if item.price != "" %}<p class="price">{{ item.price }}</p>{% endif %}
+          {% if item.sizes %}
+          <label class="merch-size"><span>{{ t.size }}</span>
+            <select data-merch-size>
+              {%- for size in item.sizes %}<option{% if size == item.size %} selected{% endif %}>{{ size }}</option>{% endfor %}
+              {%- for size in item.sizes_soon %}<option disabled>{{ size }} · {{ t.coming_soon }}</option>{% endfor -%}
+            </select>
+          </label>
+          {% endif %}
+          <div class="card-actions">
+            {% if item.available %}
+              {%- comment -%} main.js copies an order message and opens the Instagram chat {%- endcomment %}
+              <a class="btn-app btn-instagram" href="https://ig.me/m/{{ site.merch_instagram }}" target="_blank" rel="noopener"
+                 data-merch-order data-name="{{ item_name }}" data-price="{{ item.price }}"
+                 style="--brand: {{ site.data.platforms.instagram.color }}">
+                {%- include icons/instagram.svg -%}<span>{{ t.buy_instagram }}</span>
+              </a>
+            {% else %}
+              <span class="tag tag-plain">{{ t.coming_soon }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">{{ t.coming_soon }}</p>
+  {% endif %}
+</section>

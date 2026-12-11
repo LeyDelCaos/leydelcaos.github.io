@@ -18,14 +18,13 @@ layout: default
   limitations under the License.
 {%- endcomment -%}
 {%- comment -%}
-  Release page (single, EP or album), from a file in _releases/.
-  The page body holds the story, in two blocks: <div data-lang="en" markdown="1"> and <div data-lang="es" markdown="1">.
+  Release page (single, EP or album), from a file in _releases/ (the stubs in _releases/es/
+  and _releases/pt/ build the same page in those languages from the English record).
+  Its story is in story / story_es / story_pt, in Markdown.
 {%- endcomment -%}
-{% assign t = site.data.i18n.en %}
-{% assign r = page %}
+{% include lang.html %}
+{% assign r = releases | where: "slug", page.slug | first %}
 {% assign month = r.date | date: "%m" | plus: 0 | minus: 1 %}
-{% assign months_en = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}
-{% assign months_es = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}
 {% assign day = r.date | date: "%-d" %}
 {% assign year = r.date | date: "%Y" %}
 
@@ -33,7 +32,7 @@ layout: default
   <div class="container release-head">
     {% if r.cover and r.cover != "" %}
       <a class="release-cover" href="{{ '/assets/img/' | append: r.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="cover">
-        <img src="{{ '/assets/img/' | append: r.cover | relative_url }}" alt="{{ r.title }} cover" width="1000" height="1000">
+        <img src="{{ '/assets/img/' | append: r.cover | relative_url }}" alt="{{ r.title }} {{ t.cover_alt }}" width="1000" height="1000">
       </a>
     {% endif %}
     <div class="release-info">
@@ -41,17 +40,16 @@ layout: default
       <span class="tag">{{ r.type }}</span>
       <h1>{{ r.title }}</h1>
       <p class="release-meta">
-        <span data-lang="en">Released {{ months_en[month] }} {{ day }}, {{ year }}</span>
-        <span data-lang="es">Lanzado el {{ day }} de {{ months_es[month] }} de {{ year }}</span>
-        {% if r.remaster %} · <span data-lang="en">Remastered in {{ r.remaster }}</span><span data-lang="es">Remasterizado en {{ r.remaster }}</span>{% endif %}
-        {% if r.album %}{% assign album = site.releases | where: "url", r.album | first %}{% if album %} · <span data-i18n="from_album">{{ t.from_album }}</span> <a href="{{ album.url | relative_url }}">{{ album.title }}</a>{% endif %}{% endif %}
+        {{ t.released_on | replace: '%month%', t.months[month] | replace: '%day%', day | replace: '%year%', year }}
+        {% if r.remaster %} · {{ t.remastered_in | replace: '%year%', r.remaster }}{% endif %}
+        {% if r.album %}{% assign album = releases | where: "url", r.album | first %}{% if album %} · {{ t.from_album }} <a href="{{ lp | append: album.url | relative_url }}">{{ album.title }}</a>{% endif %}{% endif %}
       </p>
       <div class="card-actions">
         {% for link in r.links %}{% if link[1] != "" %}
           {% assign platform = link[0] %}{% assign url = link[1] %}
           {% include platform-link.html platform=platform url=url %}
         {% endif %}{% endfor %}
-        {% include copy-link.html href=page.url %}
+        {% include copy-link.html href=path %}
       </div>
     </div>
   </div>
@@ -76,17 +74,17 @@ layout: default
     {% endif %}
     {% if r.tracks %}
       <div>
-        <h2 class="release-h2" data-i18n="tracklist">{{ t.tracklist }}</h2>
+        <h2 class="release-h2">{{ t.tracklist }}</h2>
         <ol class="tracklist">
           {% for track in r.tracks %}
             <li>
               <span class="track-title">
                 {%- comment -%} The song's own page (lyrics, videos) when there is one {%- endcomment -%}
-                {% assign song = site.songs | where: "title", track.title | first %}
-                {% if song %}<a href="{{ song.url | relative_url }}">{{ track.title }}</a>{% elsif track.page %}<a href="{{ track.page | relative_url }}">{{ track.title }}</a>{% elsif track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
+                {% assign song = songs | where: "title", track.title | first %}
+                {% if song %}<a href="{{ lp | append: song.url | relative_url }}">{{ track.title }}</a>{% elsif track.page %}<a href="{{ lp | append: track.page | relative_url }}">{{ track.title }}</a>{% elsif track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
                 {% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}
-                {% if track.explicit %}<span class="explicit" title="Explicit">E</span>{% endif %}
-                {% if track.physical_only %}<span class="tag tag-plain track-tag" data-i18n="physical_only">{{ t.physical_only }}</span>{% endif %}
+                {% if track.explicit %}<span class="explicit" title="{{ t.explicit }}">E</span>{% endif %}
+                {% if track.physical_only %}<span class="tag tag-plain track-tag">{{ t.physical_only }}</span>{% endif %}
               </span>
               {% if track.length %}<span class="track-length">{{ track.length }}</span>{% endif %}
             </li>
@@ -100,14 +98,14 @@ layout: default
   {% if r.video %}
   <section class="release-video">
     {% capture video_key %}video_{{ r.video_type | default: 'official' }}{% endcapture %}
-    <h2 class="release-h2" data-i18n="{{ video_key }}">{{ t[video_key] }}</h2>
+    <h2 class="release-h2">{{ t[video_key] }}</h2>
     {% include video-thumb.html id=r.video title=r.title type=r.video_type large=true %}
   </section>
   {% endif %}
 
   {% if r.videos %}
   <section class="release-videos">
-    <h2 class="release-h2" data-i18n="videos">{{ t.videos }}</h2>
+    <h2 class="release-h2">{{ t.videos }}</h2>
     <div class="video-gallery">
       {% for v in r.videos %}{% include video-thumb.html video=v no_release=true %}{% endfor %}
     </div>
@@ -120,7 +118,7 @@ layout: default
     {% endfor %}{% endfor %}
     {% if related.size > 0 %}
     <section class="release-videos">
-      <h2 class="release-h2" data-i18n="videos">{{ t.videos }}</h2>
+      <h2 class="release-h2">{{ t.videos }}</h2>
       <div class="video-gallery">
         {% for v in related %}{% include video-thumb.html video=v no_release=true %}{% endfor %}
       </div>
@@ -130,31 +128,33 @@ layout: default
 
   {% if r.making_of %}
   <section class="release-videos">
-    <h2 class="release-h2" data-i18n="making_of">{{ t.making_of }}</h2>
+    <h2 class="release-h2">{{ t.making_of }}</h2>
     <div class="video-gallery">
       {% for v in r.making_of %}{% include video-thumb.html video=v %}{% endfor %}
     </div>
   </section>
   {% endif %}
 
-  {% assign story = content | strip %}
+  {%- comment -%} Links in the story start with /: they get the page's language prefix {%- endcomment -%}
+  {% capture story %}{% include tx.html o=r f="story" %}{% endcapture %}
   {% if story != "" %}
+  {% capture site_href %}href="{{ site.baseurl }}{{ lp }}/{% endcapture %}
   <section class="release-story">
-    <h2 class="release-h2" data-i18n="story">{{ t.story }}</h2>
-    <div class="prose">{{ content }}</div>
+    <h2 class="release-h2">{{ t.story }}</h2>
+    <div class="prose">{{ story | markdownify | replace: 'href="/', site_href }}</div>
   </section>
   {% endif %}
 
   {% assign songs = r.tracks | where_exp: "x", "x.about" %}
   {% if songs.size > 0 %}
   <section class="release-songs">
-    <h2 class="release-h2" data-i18n="songs">{{ t.songs }}</h2>
+    <h2 class="release-h2">{{ t.songs }}</h2>
     <ol class="song-notes">
       {% for track in r.tracks %}{% if track.about %}
         <li>
-          {% assign song = site.songs | where: "title", track.title | first %}
-          <h3>{% if song %}<a class="release-link" href="{{ song.url | relative_url }}">{{ track.title }}</a>{% elsif track.page %}<a class="release-link" href="{{ track.page | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}{% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}</h3>
-          <p><span data-lang="en">{{ track.about }}</span><span data-lang="es">{{ track.about_es | default: track.about }}</span></p>
+          {% assign song = songs | where: "title", track.title | first %}
+          <h3>{% if song %}<a class="release-link" href="{{ lp | append: song.url | relative_url }}">{{ track.title }}</a>{% elsif track.page %}<a class="release-link" href="{{ lp | append: track.page | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}{% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}</h3>
+          <p>{% include tx.html o=track f="about" %}</p>
         </li>
       {% endif %}{% endfor %}
     </ol>
@@ -165,7 +165,7 @@ layout: default
 
   {% if r.lineup %}
   <section class="release-lineup">
-    <h2 class="release-h2" data-i18n="recording_lineup">{{ t.recording_lineup }}</h2>
+    <h2 class="release-h2">{{ t.recording_lineup }}</h2>
     <div class="members">
       {% for m in r.lineup %}{% include member-card.html member=m %}{% endfor %}
     </div>
@@ -185,12 +185,12 @@ layout: default
   {% assign art_title = key %}
   {% if key == "artwork" %}{% if r.other_artwork or cover_only or arts.size == 1 %}{% assign art_title = "cover_art" %}{% endif %}{% endif %}
   <section class="release-artwork">
-    <h2 class="release-h2" data-i18n="{{ art_title }}">{{ t[art_title] }}</h2>
+    <h2 class="release-h2">{{ t[art_title] }}</h2>
     <div class="artwork-grid">
       {% if cover_only %}
-        {% include artwork-figure.html release=r image=r.cover caption="Cover" caption_es="Portada" %}
+        {% include artwork-figure.html release=r image=r.cover caption=t.cover_caption %}
       {% else %}
-        {% for art in arts %}{% include artwork-figure.html release=r image=art.image thumb=art.thumb caption=art.caption caption_es=art.caption_es group=key %}{% endfor %}
+        {% for art in arts %}{% capture art_caption %}{% include tx.html o=art f="caption" %}{% endcapture %}{% include artwork-figure.html release=r image=art.image thumb=art.thumb caption=art_caption group=key %}{% endfor %}
       {% endif %}
     </div>
   </section>
@@ -199,16 +199,13 @@ layout: default
 
   {% if r.credits %}
   <section class="release-credits">
-    <h2 class="release-h2" data-i18n="credits">{{ t.credits }}</h2>
+    <h2 class="release-h2">{{ t.credits }}</h2>
     {%- comment -%} One card per person or studio, with all their roles {%- endcomment -%}
     {% assign credit_names = r.credits | map: "name" | uniq %}
     <dl>
       {% for name in credit_names %}
         {% assign roles = r.credits | where: "name", name %}
-        <div><dt>
-          <span data-lang="en">{% for c in roles %}{{ c.role }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
-          <span data-lang="es">{% for c in roles %}{{ c.role_es | default: c.role }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
-        </dt><dd>{{ name }}</dd></div>
+        <div><dt>{% for c in roles %}{% include tx.html o=c f="role" %}{% unless forloop.last %} · {% endunless %}{% endfor %}</dt><dd>{{ name }}</dd></div>
       {% endfor %}
     </dl>
   </section>
@@ -216,5 +213,5 @@ layout: default
 
   {% if album %}{% include album-songs.html album=album current=r.title %}{% endif %}
 
-  <p><a class="btn btn-ghost" href="{{ '/music/' | relative_url }}">← <span data-i18n="back_to_music">{{ t.back_to_music }}</span></a></p>
+  <p><a class="btn btn-ghost" href="{{ lp | append: '/music/' | relative_url }}">← {{ t.back_to_music }}</a></p>
 </div>

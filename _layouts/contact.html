@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{% include lang.html %}
+<section class="hero page-hero">
+  <div class="container narrow">
+    <p class="eyebrow">{{ site.title }}</p>
+    <h1>{{ t.nav_contact }}</h1>
+  </div>
+</section>
+
+<div class="container narrow contact-body">
+  {% if site.contact.email != "" %}
+  <section class="contact-card">
+    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <div class="contact-main">
+      <p class="contact-label">{{ t.email }}</p>
+      <a class="contact-email" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+      <p class="muted small">{{ t.contact_email_text }}</p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-sm" href="mailto:{{ site.contact.email }}">{{ t.write_to_us }}</a>
+      <button class="btn btn-sm btn-ghost copy-email" type="button" data-email="{{ site.contact.email }}"><span>{{ t.copy_email }}</span></button>
+    </div>
+  </section>
+  {% endif %}
+
+  <section>
+    <div class="section-head"><h2>{{ t.follow_us }}</h2></div>
+    {% include social-links.html links=site.social %}
+  </section>
+
+  <section>
+    <div class="section-head"><h2>{{ t.listen_on }}</h2></div>
+    {% include social-links.html links=site.streaming %}
+  </section>
+
+  <section>
+    <div class="section-head"><h2>{{ t.watch_us_on }}</h2></div>
+    {% include social-links.html links=site.video %}
+  </section>
+</div>
