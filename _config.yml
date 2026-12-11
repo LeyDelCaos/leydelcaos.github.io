@@ -39,8 +39,8 @@ baseurl: ""
 # To add a language (e.g. fr):
 #   1. Add it here and to _data/languages.yml.
 #   2. Copy _data/i18n/en.yml to fr.yml and _includes/i18n/en/ to fr/, and translate them.
-#   3. Copy the page stubs in _pages/pt/ (search.json included), _releases/pt/ and
-#      _songs/pt/ to …/fr/, and add the "fr" defaults below.
+#   3. Copy every lang/pt/ folder (in _pages/ and in each folder of _pages/_music/) to lang/fr/,
+#      and set "lang: fr" and the /fr/ address in the copies.
 #   4. Add *_fr fields to the content you translate.
 languages: [en, es, pt]
 default_lang: en
@@ -74,7 +74,7 @@ include:
   - _pages
   - .well-known
 
-# Discography: one Markdown file per single, EP or album in _releases/, each with its
+# Discography: one Markdown file per single, EP or album in _pages/_music/ (see above), each with its
 # own page at /music/<file name>/. Front matter:
 #   title, type (LP, EP or Single), date (release date, YYYY-MM-DD)
 #   description / description_es / description_pt: for search engines and link previews
@@ -99,35 +99,19 @@ include:
 # story / story_es / story_pt: the story, in Markdown; links to the site start with / (they
 #   get the page's language prefix).
 # The home page features the newest release, then lists the rest.
+# Music lives in one collection, _pages/_music/, sorted by type and release:
+#   LP/<Album>/, EP/<EP>/ and Singles/<Single>/ hold the release's file (its page at /music/<name>/),
+#   and each song with a page of its own has a folder inside its release (page at /songs/<name>/).
+#   Every folder keeps its translations in lang/<code>/. Each file states its kind (release or
+#   song), layout, address and, in lang/, its language.
+collections_dir: _pages
 collections:
-  releases:
+  music:
     output: true
-    permalink: /music/:name/
-  songs:
-    output: true
-    permalink: /songs/:name/
 
 defaults:
   - scope: { path: "" }
     values: { lang: en }
-  - scope: { path: "", type: releases }
-    values: { layout: release }
-  - scope: { path: "", type: songs }
-    values: { layout: song }
-  # Other languages: the files under …/es/ and …/pt/ are stubs that only set the language;
-  # their page is built from the English record with the translated fields.
-  - scope: { path: "_pages/es" }
-    values: { lang: es }
-  - scope: { path: "_pages/pt" }
-    values: { lang: pt }
-  - scope: { path: "_releases/es", type: releases }
-    values: { lang: es, permalink: /es/music/:name/ }
-  - scope: { path: "_releases/pt", type: releases }
-    values: { lang: pt, permalink: /pt/music/:name/ }
-  - scope: { path: "_songs/es", type: songs }
-    values: { lang: es, permalink: /es/songs/:name/ }
-  - scope: { path: "_songs/pt", type: songs }
-    values: { lang: pt, permalink: /pt/songs/:name/ }
 
 # Plugins supported by GitHub Pages
 plugins:

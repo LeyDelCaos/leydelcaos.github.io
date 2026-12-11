@@ -96,7 +96,6 @@ main { min-height: 70vh; padding-bottom: 80px; }
 }
 .nav-links > a:hover { color: var(--text); }
 .nav-links > a.active { color: var(--text); border-bottom-color: var(--accent); }
-.nav-tools { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
 .theme-toggle, .lang-toggle, .menu-toggle {
   background: var(--surface-high); border: 1px solid var(--border); border-radius: var(--radius);
   color: var(--muted); cursor: pointer; font: inherit;
@@ -162,7 +161,6 @@ html[data-theme="light"] .theme-toggle .ic-light { display: block; }
   .nav-links.open { display: flex; }
   .nav-links > a { padding: 14px 4px; border-bottom: 1px solid var(--border); font-size: 1rem; }
   .nav-links > a.active { border-bottom-color: var(--border); color: var(--accent); }
-  .nav-tools { margin: 14px 0 0; }
 }
 
 /* ── Hero ───────────────────────────────────────────── */

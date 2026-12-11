@@ -18,9 +18,9 @@ layout: default
   limitations under the License.
 {%- endcomment -%}
 {%- comment -%}
-  Release page (single, EP or album), from a file in _releases/ (the stubs in _releases/es/
-  and _releases/pt/ build the same page in those languages from the English record).
-  Its story is in story / story_es / story_pt, in Markdown.
+  Release page (single, EP or album), from its file in _pages/_music/<type>/<Release>/ (the
+  stubs in its lang/<code>/ folder build the same page in those languages from the English
+  record). Its story is in story / story_es / story_pt, in Markdown.
 {%- endcomment -%}
 {% include lang.html %}
 {% assign r = releases | where: "slug", page.slug | first %}
@@ -145,8 +145,8 @@ layout: default
   </section>
   {% endif %}
 
-  {% assign songs = r.tracks | where_exp: "x", "x.about" %}
-  {% if songs.size > 0 %}
+  {% assign noted_tracks = r.tracks | where_exp: "x", "x.about" %}
+  {% if noted_tracks.size > 0 %}
   <section class="release-songs">
     <h2 class="release-h2">{{ t.songs }}</h2>
     <ol class="song-notes">
