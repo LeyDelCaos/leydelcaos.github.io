@@ -25,16 +25,16 @@
 # flyer: image under /assets/img/shows/ (optional); needs a "-thumb.webp" copy
 # more_flyers: other flyers of the same show, e.g. the one for Ley del Caos (optional; no thumbs needed);
 #              they follow the main flyer in the viewer
-# flyer_credit, flyer_credit_es: short credit shown under the flyer, in English and Spanish (optional)
+# flyer_credit, flyer_credit_es, flyer_credit_pt: short credit shown under the flyer (optional)
 # tickets: link to buy tickets (leave empty to hide the button)
 # whatsapp: number to buy tickets by WhatsApp, with country code (e.g. "56912345678");
 #           shows a WhatsApp button next to the tickets one (optional)
 # whatsapp_offer: deal only available by WhatsApp, e.g. "2 × $10.000 CLP" (optional);
 #                 shown on the WhatsApp button, or with the prices while there is no number
-# note, note_es: short line under the event name, in English and Spanish (optional)
+# note, note_es, note_pt: short line under the event name (optional)
 # sold_out: true to show "Sold out" instead of the tickets button
-# about, about_es: longer description for the "More info" panel, in English and Spanish (optional)
-# lineup: bands playing, in order (optional); each one with name, and note / note_es (optional)
+# about, about_es, about_pt: longer description for the "More info" panel (optional)
+# lineup: bands playing, in order (optional); each one with name, and note / note_es / note_pt (optional)
 #
 # Past shows only show the date, place, flyer, note, story and line-up: once a show has
 # passed its time, prices, ticket and WhatsApp buttons and map link are hidden, so they
@@ -46,11 +46,13 @@
   name: Escudo Power Party Vol. 20
   note: "\"Gore Orgasmo\" was included on the compilation CD"
   note_es: "«Gore Orgasmo» fue parte del CD recopilatorio"
+  note_pt: «Gore Orgasmo» entrou no CD coletânea
   venue: Rock Guitarras
   city: Santiago, Chile
   flyer: shows/2009-escudo-power-party-vol20.webp
   flyer_credit: Compilation CD cover by Escudo · image upscaled with AI
   flyer_credit_es: Portada del CD recopilatorio, de Escudo · imagen reescalada con IA
+  flyer_credit_pt: Capa do CD coletânea, da Escudo · imagem ampliada com IA
   tickets: ""
   about: >-
     In 2009 we played Escudo Power Party Vol. 20 at Rock Guitarras, and "Gore Orgasmo" was
@@ -60,6 +62,10 @@
     En 2009 tocamos en Escudo Power Party Vol. 20 en Rock Guitarras, y «Gore Orgasmo» fue
     parte de su CD recopilatorio, junto a bandas como Denisse Malebrán, La Mala Senda y
     Bestia. Las fotos de esa noche están en la galería.
+  about_pt: >-
+    Em 2009 tocamos no Escudo Power Party Vol. 20, na Rock Guitarras, e «Gore Orgasmo»
+    entrou no seu CD coletânea, ao lado de bandas como Denisse Malebrán, La Mala Senda e
+    Bestia. As fotos daquela noite estão na galeria.
   lineup:
     - name: "Silvestre"
     - name: "Denisse Malebrán"
@@ -77,6 +83,7 @@
   name: Incorporeo · Legado
   note: Launch of Legado, the EP by Incorporeo
   note_es: Lanzamiento de Legado, el EP de Incorporeo
+  note_pt: Lançamento de Legado, o EP do Incorporeo
   venue: Music Factory
   address: Madrid 1704
   city: Santiago, RM, Chile
@@ -100,6 +107,10 @@
     Betrayal Devours Cowards llevó sus sesiones letales directo desde el underground a la
     sala de ensayo Periferia en una segunda fecha, junto a Sangre Brutal Shit y Ley del Caos,
     con su disco Xenoraza a la venta.
+  about_pt: >-
+    O Betrayal Devours Cowards levou suas sessões letais direto do underground para a sala
+    de ensaio Periferia numa segunda data, ao lado de Sangre Brutal Shit e Ley del Caos, com
+    seu disco Xenoraza à venda.
   lineup:
     - name: Betrayal Devours Cowards
     - name: Sangre Brutal Shit
@@ -167,6 +178,7 @@
   name: Un Nuevo Origen
   note: Official launch of our first album
   note_es: Lanzamiento oficial de nuestro primer disco
+  note_pt: Lançamento oficial do nosso primeiro álbum
   venue: Salas Crearock
   address: Carmen 973
   city: Santiago, RM, Chile
@@ -183,6 +195,11 @@
     Cowards y Lefutray como invitados. Juan Vejar subió al escenario con nosotros en «Toque
     de Queda», y nuestros ex compañeros Karol Araya y Nikolas Guzmán tocaron con nosotros
     «Material Grotesco». Las fotos de esa noche están en la galería.
+  about_pt: >-
+    Nossa noite especial de 2023: apresentamos ao vivo Un Nuevo Origen, com Betrayal Devours
+    Cowards e Lefutray como convidados. Juan Vejar subiu ao palco com a gente em «Toque de
+    Queda», e nossos ex-integrantes Karol Araya e Nikolas Guzmán tocaram «Material Grotesco»
+    com a gente. As fotos daquela noite estão na galeria.
   lineup:
     - name: Ley del Caos
     - name: Betrayal Devours Cowards
@@ -191,6 +208,7 @@
   name: Made of Chaos Festival II
   note: Ready to be part of the chaos?
   note_es: ¿List@s para formar parte del caos?
+  note_pt: Prontos para fazer parte do caos?
   venue: Caja Acústica
   address: Ricardo Cumming 643
   city: Santiago, RM, Chile
@@ -203,11 +221,15 @@
   about_es: >-
     Inverosímil Records y Caja Acústica trajeron por segunda vez su festival, con cuatro
     grandes bandas en un show inédito para comenzar el 2025.
+  about_pt: >-
+    A Inverosímil Records e a Caja Acústica trouxeram pela segunda vez seu festival, com
+    quatro grandes bandas num show inédito para começar 2025.
   lineup:
     - name: Diametral
     - name: Defragment
       note: Presenting their new EP
       note_es: Presentando su nuevo EP
+      note_pt: Apresentando seu novo EP
     - name: Torture Machine
     - name: Ley del Caos
 - date: 2025-11-13
@@ -225,17 +247,24 @@
     La primera edición de Legado del Caos, en MiBar, el reconocido espacio dedicado al metal
     extremo en Santiago: una reunión de bandas con una vasta trayectoria que abrieron las
     puertas del Averno en Providencia.
+  about_pt: >-
+    A primeira edição do Legado del Caos, no MiBar, o conhecido espaço dedicado ao metal
+    extremo em Santiago: um encontro de bandas com uma longa trajetória que abriram as
+    portas do inferno em Providencia.
   lineup:
     - name: Sikario
       note: Celebrating their spot in the first Wacken Metal Battle heat (North Zone), with a set of the best of their discography
       note_es: Celebrando su clasificación en el primer Heat del Wacken Metal Battle Zona Norte, con un set de lo mejor de su discografía
+      note_pt: Comemorando sua classificação no primeiro Heat do Wacken Metal Battle Zona Norte, com um set do melhor da sua discografia
     - name: Ley del Caos
       note: Celebrating 19 years with a new, darker, heavier and more technical repertoire
       note_es: Celebrando 19 años con un nuevo repertorio, más oscuro, pesado y técnico
+      note_pt: Comemorando 19 anos com um novo repertório, mais sombrio, pesado e técnico
 - date: 2025-12-27
   name: Ceniza Humana Vol. I
   note: Organized by Ley del Caos
   note_es: Organizado por Ley del Caos
+  note_pt: Organizado pelo Ley del Caos
   venue: Caja Acústica
   address: Ricardo Cumming 643
   city: Santiago, RM, Chile
@@ -252,6 +281,11 @@
     amplificar la escena del metal extremo chileno desde sus cimientos más brutales, con un
     cartel que unió distintas ramas del metal más underground y agresivo. Hubo merch oficial
     de todas las bandas, comida y bebestibles.
+  about_pt: >-
+    A primeira edição do Ceniza Humana, um evento que criamos para reunir, fortalecer e
+    amplificar a cena do metal extremo chileno desde as suas bases mais brutais, com um
+    line-up que juntou diferentes vertentes do metal mais underground e agressivo. Teve
+    merch oficial de todas as bandas, comida e bebida.
   lineup:
     - name: Keorgoroth
     - name: Ley del Caos
@@ -261,6 +295,7 @@
   name: Delterror · La Locura
   note: Launch of "La Locura", first single from Delterror's new album Terreno Hostil
   note_es: Lanzamiento de «La Locura», primer single del nuevo álbum de Delterror, Terreno Hostil
+  note_pt: Lançamento de «La Locura», primeiro single do novo álbum do Delterror, Terreno Hostil
   venue: Bar Óxido
   address: Purísima 284, Recoleta
   city: Santiago, RM, Chile
@@ -276,6 +311,11 @@
     primer adelanto de su próximo álbum Terreno Hostil, en una noche de energía y sonido
     pesado junto a destacadas bandas de la escena nacional. Marcó el inicio de una nueva etapa
     para Delterror, que además presentó en vivo otras canciones de su próximo trabajo.
+  about_pt: >-
+    A banda chilena de metal Delterror fez o show oficial de lançamento de «La Locura»,
+    primeira prévia do seu próximo álbum Terreno Hostil, numa noite de energia e som pesado
+    ao lado de grandes bandas da cena nacional. Marcou o início de uma nova fase para o
+    Delterror, que também tocou ao vivo outras músicas do próximo trabalho.
   lineup:
     - name: Delterror
     - name: Amnessia Eterna
@@ -294,6 +334,9 @@
   about_es: >-
     Sala FAQ Record y Modern Metal Prod presentaron una noche cargada de brutalidad y sonidos
     extremos.
+  about_pt: >-
+    A Sala FAQ Record e a Modern Metal Prod apresentaram uma noite carregada de brutalidade
+    e sons extremos.
   lineup:
     - name: Incorporeo
     - name: Northgarden
@@ -319,27 +362,37 @@
     ¡Una tarde histórica para el deathcore nacional! Bar Óxido será el punto de encuentro
     para una jornada cargada de brutalidad, nostalgia y energía underground. Una celebración
     de la vieja escuela y de las bandas que mantienen viva la esencia del sonido extremo.
+  about_pt: >-
+    Uma tarde histórica para o deathcore chileno! O Bar Óxido será o ponto de encontro de
+    uma jornada carregada de brutalidade, nostalgia e energia underground. Uma celebração da
+    velha escola e das bandas que mantêm viva a essência do som extremo.
   lineup:
     - name: Betrayal Devours Cowards
       note: Celebrating 16 years, with all the brutality they're known for
       note_es: Celebrando sus 16 años de trayectoria, con toda la brutalidad que los caracteriza
+      note_pt: Comemorando seus 16 anos de trajetória, com toda a brutalidade que os caracteriza
     - name: Duciel
       note: Special reunion show, a chance to hear them live once again
       note_es: Regresa con un show especial de reunión, una oportunidad imperdible
+      note_pt: Volta com um show especial de reunião, uma chance imperdível
     - name: Ley del Caos
       note: Playing our classic EP Beffect (2008) to bring back the rawness of an era
       note_es: Interpretando nuestro clásico EP Beffect (2008) para revivir la crudeza de una época
+      note_pt: Tocando nosso clássico EP Beffect (2008) para reviver a crueza de uma época
     - name: 303 ROUNDZ
       note: New blood from La Serena! Coming down from the north of the country to join the night, bringing new connections, energy and brutality to the underground
       note_es: ¡Nueva sangre desde La Serena! Llegando desde el norte del país para sumarse a esta velada, aportando nuevas conexiones, energía y brutalidad al underground
+      note_pt: Sangue novo de La Serena! Chegando do norte do país para somar a esta noite, trazendo novas conexões, energia e brutalidade ao underground
     - name: Own Omnipresence
       note: Joining the day with their classics, back on stage after a short break
       note_es: Sumándose a esta jornada de rock con sus clásicos, volviendo a los escenarios después de una pequeña pausa
+      note_pt: Somando-se a esta jornada de rock com seus clássicos, de volta aos palcos depois de uma pequena pausa
 
 - date: 2027-01-22
   name: Discopatia Fest
   note: Benefit show for Rubén's spine surgery
   note_es: Show a beneficio de Rubén y su operación de columna
+  note_pt: Show beneficente para a cirurgia de coluna do Rubén
   venue: Bar Óxido
   address: Purísima 284, Recoleta
   city: Santiago, RM, Chile
@@ -359,6 +412,10 @@
     La escena se une por una gran causa. Nos reunimos en el mítico Bar Óxido para apoyar a
     nuestro amigo Rubén y recaudar fondos para su operación de columna. ¡Ven a cabecear,
     apoyar el metal nacional y aportar a que Rubén salga adelante!
+  about_pt: >-
+    A cena se une por uma grande causa. Nos reunimos no mítico Bar Óxido para apoiar nosso
+    amigo Rubén e arrecadar fundos para sua cirurgia de coluna. Venha bater cabeça, apoiar o
+    metal chileno e ajudar o Rubén a seguir em frente!
   lineup:
     - name: Svplycivm
     - name: Diametral

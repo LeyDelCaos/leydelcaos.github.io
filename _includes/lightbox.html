@@ -21,9 +21,8 @@
   - data-youtube="ID" on a button: that video, playing
   The caption comes from the item's figcaption, or the image's alt text.
 {%- endcomment -%}
-{% assign t = site.data.i18n.en %}
 <dialog class="lightbox" aria-label="{{ site.title }}">
-  <button class="lightbox-close" type="button" data-lightbox-close data-i18n="lightbox_close">{{ t.lightbox_close }}</button>
+  <button class="lightbox-close" type="button" data-lightbox-close>{{ t.lightbox_close }}</button>
   <figure class="lightbox-figure">
     <img alt="">
     <div class="lightbox-video" hidden></div>

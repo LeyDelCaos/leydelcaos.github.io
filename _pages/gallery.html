@@ -1,122 +1,22 @@
 ---
-layout: default
-title: Gallery
+#
+# Copyright (C) 2006 - 2026 Ley del Caos
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# The page is built by _layouts/gallery.html; its title and description are in _data/i18n/<lang>.yml.
+layout: gallery
+page_id: gallery
 permalink: /gallery/
-description: "Live shows, rehearsals and behind the scenes with Ley del Caos."
 ---
-{%- comment -%}
-  Copyright (C) 2006 - 2026 Ley del Caos
-  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
-{%- endcomment -%}
-{% assign t = site.data.i18n.en %}
-<section class="hero page-hero">
-  <div class="container">
-    <p class="eyebrow">{{ site.title }}</p>
-    <h1 data-i18n="nav_gallery">{{ t.nav_gallery }}</h1>
-    <p class="lead">
-      <span data-lang="en">Photos and videos from our story: line-ups, live shows and behind the scenes.</span>
-      <span data-lang="es">Fotos y videos de nuestra historia: formaciones, eventos y detrás de escena.</span>
-    </p>
-  </div>
-</section>
-
-<section class="section container">
-  <div class="section-head"><h2 data-i18n="photos">{{ t.photos }}</h2></div>
-  {% if site.data.gallery.size > 0 %}
-    <div class="gallery">
-      {% for p in site.data.gallery %}
-        {% assign src = '/assets/img/' | append: p.src | relative_url %}
-        {% assign thumb = p.thumb | default: p.src %}
-        {% assign images = p.images %}{% unless images %}{% assign images = p.src | split: "|" %}{% endunless %}
-        {%- comment -%} An image is a path, or { src, caption, caption_es } {%- endcomment -%}
-        {% assign has_captions = false %}
-        {% capture image_urls %}{% for i in images %}{% if i.src %}{% assign has_captions = true %}{% assign i_src = i.src %}{% else %}{% assign i_src = i %}{% endif %}{{ '/assets/img/' | append: i_src | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
-        {%- if p.discography -%}
-          {%- comment -%} Every release's covers, newest first, each with its own caption {%- endcomment -%}
-          {% assign group_id = 'gallery-' | append: forloop.index %}
-          {% assign releases = site.releases | sort: "date" | reverse %}
-          {% assign cover_count = 0 %}
-          {% capture cover_links %}
-            {%- for r in releases -%}
-              {%- assign r_year = r.date | date: "%Y" -%}
-              {%- for art in r.artwork -%}
-                {%- assign cover_count = cover_count | plus: 1 -%}
-                <a hidden href="{{ '/assets/img/' | append: art.image | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ r.title }} ({{ r_year }}) · {{ art.caption }}" data-caption-es="{{ r.title }} ({{ r_year }}) · {{ art.caption_es | default: art.caption }}"></a>
-              {%- else -%}
-                {%- assign cover_count = cover_count | plus: 1 -%}
-                <a hidden href="{{ '/assets/img/' | append: r.cover | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ r.title }} ({{ r_year }})"></a>
-              {%- endfor -%}
-            {%- endfor -%}
-          {% endcapture %}
-          {% assign first = releases | first %}
-        <figure>
-          <a href="{{ '/assets/img/' | append: first.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ group_id }}" data-lightbox-skip>
-            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption | escape }}" width="600" height="600" loading="lazy">
-            <span class="gallery-count" aria-hidden="true">{{ cover_count }}</span>
-          </a>
-          {{ cover_links }}
-        {%- elsif has_captions %}
-          {%- comment -%} An album whose images have their own captions {%- endcomment -%}
-          {% assign group_id = 'gallery-' | append: forloop.index %}
-        <figure>
-          <a href="{{ src }}" target="_blank" rel="noopener" data-lightbox-group="{{ group_id }}" data-lightbox-skip>
-            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption | escape }}" width="600" height="600" loading="lazy">
-            <span class="gallery-count" aria-hidden="true">{{ images.size }}</span>
-          </a>
-          {%- for i in images %}
-          <a hidden href="{{ '/assets/img/' | append: i.src | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ p.caption }}{% if p.year %} · {{ p.year }}{% endif %}&#10;{{ i.caption }}" data-caption-es="{{ p.caption_es | default: p.caption }}{% if p.year %} · {{ p.year }}{% endif %}&#10;{{ i.caption_es | default: i.caption }}"></a>
-          {%- endfor %}
-        {%- else %}
-        <figure>
-          {%- comment -%} Opens the viewer (main.js); without JS it opens the first image {%- endcomment %}
-          <a href="{{ src }}" target="_blank" rel="noopener" data-lightbox="{{ image_urls }}">
-            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p.caption | escape }}" width="600" height="600" loading="lazy">
-            {%- if p.images.size > 1 %}<span class="gallery-count" aria-hidden="true">{{ p.images.size }}</span>{% endif %}
-          </a>
-        {%- endif %}
-          <figcaption>
-            <span data-es="{{ p.caption_es | default: p.caption | escape }}">{{ p.caption }}</span>
-            {%- if p.year %} <span class="gallery-year">{{ p.year }}</span>{% endif %}
-            {%- if p.lineup %}
-            <ul class="gallery-lineup">
-              {%- for m in p.lineup %}<li><span data-lang="en">{{ m.role }}</span><span data-lang="es">{{ m.role_es | default: m.role }}</span>: {{ m.names }}</li>{% endfor -%}
-            </ul>
-            {%- endif %}
-            {%- if p.credit %}<small class="gallery-credit" data-es="{{ p.credit_es | default: p.credit | escape }}">{{ p.credit }}</small>{% endif %}
-          </figcaption>
-        </figure>
-      {% endfor %}
-    </div>
-  {% else %}
-    <p class="empty" data-i18n="coming_soon">{{ t.coming_soon }}</p>
-  {% endif %}
-</section>
-
-{%- comment -%} Videos: a thumbnail that plays in the pop-up viewer on click, so YouTube only loads when wanted {%- endcomment -%}
-{% assign groups = "music,live,studio,teasers" | split: "," %}
-{% for group in groups %}
-  {% assign videos = site.data.videos[group] %}
-  {% if videos.size > 0 %}
-  <section class="section container">
-    {% capture group_key %}videos_{{ group }}{% endcapture %}
-    <div class="section-head"><h2 data-i18n="{{ group_key }}">{{ t[group_key] }}</h2></div>
-    <div class="video-gallery">
-      {% for v in videos %}
-        {% include video-thumb.html video=v %}
-      {% endfor %}
-    </div>
-  </section>
-  {% endif %}
-{% endfor %}

@@ -23,21 +23,45 @@
 {%- endcomment %}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://open.spotify.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-{% assign page_desc = page.description | default: site.description %}
-<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+{%- comment -%}
+  Title, description and image: a page's from t.pages[page_id]; a release's or song's from its
+  English record (translated fields in the page's language)
+{%- endcomment -%}
+{% assign page_title = page.title %}{% assign page_desc = page.description %}{% assign page_image = page.image %}
+{% if page.page_id %}
+  {% assign page_info = t.pages[page.page_id] %}
+  {% assign page_title = page_info.title %}{% assign page_desc = page_info.description %}
+{% elsif page.collection == "releases" or page.collection == "songs" %}
+  {% assign record = site[page.collection] | where: "lang", site.default_lang | where: "slug", page.slug | first %}
+  {% assign page_title = record.title %}{% assign page_image = record.image %}
+  {% capture page_desc %}{% include tx.html o=record f="description" %}{% endcapture %}
+{% endif %}
+{% if page_title == "" %}{% assign page_title = nil %}{% endif %}
+{% if page_desc == "" or page_desc == nil %}{% assign page_desc = t.pages.home.description | default: site.description %}{% endif %}
+<title>{% if page_title %}{{ page_title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page_desc | strip | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- comment -%} The same page in the other languages, for search engines {%- endcomment -%}
+{% unless page.page_id == "notfound" %}
+{% for code in site.languages %}{% assign L = site.data.languages[code] %}
+<link rel="alternate" hreflang="{{ L.html }}" href="{{ L.prefix | append: path | absolute_url }}">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ path | absolute_url }}">
+{% endunless %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:locale" content="{{ site.data.languages[lang].locale }}">
+{% for code in site.languages %}{% unless code == lang %}<meta property="og:locale:alternate" content="{{ site.data.languages[code].locale }}">
+{% endunless %}{% endfor -%}
+<meta property="og:title" content="{{ page_title | default: site.title }}">
 <meta property="og:description" content="{{ page_desc | strip | escape }}">
 {%- comment -%} Share banner (1200×630): page.image (under /assets/img/) or the default one {%- endcomment %}
-{% assign og_image = page.image | default: 'og/default.jpg' %}
+{% assign og_image = page_image | default: 'og/default.jpg' %}
 <meta property="og:image" content="{{ '/assets/img/' | append: og_image | absolute_url }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ page.title | default: site.title }} · {{ site.title }}">
+<meta property="og:image:alt" content="{{ page_title | default: site.title }} · {{ site.title }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0b0b">
 <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}" type="image/png">

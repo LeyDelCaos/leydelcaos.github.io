@@ -20,10 +20,13 @@ title: "Psicosis"
 album: un-nuevo-origen
 track: 7
 description: "Psicosis, by Ley del Caos: lyrics and videos. Track 7 of Un Nuevo Origen."
+description_es: 'Psicosis, de Ley del Caos: letra y videos. Tema 7 de Un Nuevo Origen.'
+description_pt: 'Psicosis, do Ley del Caos: letra e vídeos. Faixa 7 de Un Nuevo Origen.'
 image: og/un-nuevo-origen.jpg
 lyrics_by: Misael Parra
 note: "The story of a killer held in a psychiatric hospital, who wakes up every day without understanding anything of what he did, drugged with sedatives and anesthetics to control his fits of rage."
 note_es: "Historia basada en un asesino internado en un hospital psiquiátrico, donde despierta cada día sin comprender nada de lo que hizo, dopado con sedantes y anestésicos para controlar sus ataques de ira."
+note_pt: História baseada num assassino internado num hospital psiquiátrico, onde acorda todo dia sem entender nada do que fez, dopado com sedativos e anestésicos para controlar seus ataques de raiva.
 lyrics: |
   Aun no recuerdo, lo que ocurrió
   esto es consecuencia de no entender

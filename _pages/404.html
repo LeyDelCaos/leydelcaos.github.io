@@ -1,38 +1,23 @@
 ---
-layout: default
-title: Not found
+#
+# Copyright (C) 2006 - 2026 Ley del Caos
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# One page for every language: GitHub Pages serves it for any missing address.
+layout: notfound
+page_id: notfound
 permalink: /404.html
 sitemap: false
 ---
-{%- comment -%}
-  Copyright (C) 2006 - 2026 Ley del Caos
-  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
-{%- endcomment -%}
-{% assign t = site.data.i18n.en %}
-<section class="notfound">
-  <div class="container narrow">
-    {%- comment -%} The band's original logo (white artwork, inverted on the light theme) {%- endcomment -%}
-    <img class="notfound-logo" src="{{ '/assets/img/logo-original.webp' | relative_url }}" alt="Ley del Caos" width="1000" height="390">
-    <p class="notfound-code">404</p>
-    <h1><span data-lang="en">Lost in the chaos</span><span data-lang="es">Perdido en el caos</span></h1>
-    <p class="lead" style="margin-inline: auto">
-      <span data-lang="en">This page doesn't exist or was moved.</span>
-      <span data-lang="es">Esta página no existe o se movió.</span>
-    </p>
-    <div class="hero-actions">
-      <a class="btn" href="{{ '/' | relative_url }}"><span data-lang="en">Go home</span><span data-lang="es">Ir al inicio</span></a>
-    </div>
-  </div>
-</section>

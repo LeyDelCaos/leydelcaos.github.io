@@ -16,47 +16,16 @@
 //
 
 
-// ── Language (EN default, ES optional) ──────────────────
+// ── Language ────────────────────────────────────────────
+// Each page is in one language; its interface text comes from _data/i18n/<lang>.yml
 const I18N = JSON.parse(document.getElementById('i18n-data')?.textContent || '{}');
+const t = key => I18N[key] || key;
 
-// A language picked with the EN/ES toggle wins; otherwise follow the system language
-function systemLang() {
-  const first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-  return first.slice(0, 2).toLowerCase() === 'es' ? 'es' : 'en';
-}
-
-function getLang() {
-  try {
-    const saved = localStorage.getItem('lang');
-    return saved === 'es' || saved === 'en' ? saved : systemLang();
-  } catch { return systemLang(); }
-}
-
-function t(key) {
-  const lang = document.documentElement.lang;
-  return (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || key;
-}
-
-function applyLang(lang, remember = true) {
-  document.documentElement.lang = lang;
-  if (remember) try { localStorage.setItem('lang', lang); } catch {}
-
-  // Interface strings from _data/i18n.yml
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-
-  // Per-item translations: data-es="…" (titles, notes, descriptions)
-  document.querySelectorAll('[data-es]').forEach(el => {
-    if (!el.dataset.en) el.dataset.en = el.textContent;
-    el.textContent = lang === 'es' ? el.dataset.es : el.dataset.en;
-  });
-}
-
-document.getElementById('lang-toggle')?.addEventListener('click', () => {
-  applyLang(document.documentElement.lang === 'es' ? 'en' : 'es');
+// Remember the language picked in Settings, so boot.js doesn't send the visitor elsewhere
+document.addEventListener('click', e => {
+  const choice = e.target.closest('[data-lang-choice]');
+  if (choice) try { localStorage.setItem('lang', choice.dataset.langChoice); } catch {}
 });
-
-if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system language keeps deciding
-
 
 // ── Theme: dark (default) ⇄ light ───────────────────────
 (() => {
@@ -79,7 +48,6 @@ if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system
     label();
     paintBar();
   });
-  document.getElementById('lang-toggle')?.addEventListener('click', label);
   label();
   paintBar();
 })();
@@ -183,15 +151,14 @@ document.addEventListener('click', e => {
   const counter = box.querySelector('.lightbox-counter');
   let items = [], index = 0;
 
-  // Visible caption text of a figure (skips the hidden language)
+  // Caption of an image: data-caption, or the text of its figure's caption
   const captionOf = link => {
-    if (link.dataset.caption) return document.documentElement.lang === 'es' && link.dataset.captionEs || link.dataset.caption;
+    if (link.dataset.caption) return link.dataset.caption;
     const cap = link.closest('figure')?.querySelector('figcaption');
     if (!cap) return link.querySelector('img')?.alt || '';
-    // A copy in the current language, without links; also shows what the grid hides
-    const lang = document.documentElement.lang;
+    // A copy without links; also shows what the grid hides
     const copy = cap.cloneNode(true);
-    copy.querySelectorAll(`[data-lang]:not([data-lang="${lang}"]), a`).forEach(el => el.remove());
+    copy.querySelectorAll('a').forEach(el => el.remove());
     const clean = el => el.textContent.replace(/\s+/g, ' ').replace(/ ·\s*$/, '').trim();
     const parts = [...copy.children];
     const lines = [parts.filter(el => !el.matches('ul, small')).map(clean).filter(Boolean).join(' · ')];
@@ -343,10 +310,10 @@ document.addEventListener('click', e => {
   let index = null, loading = null, lastFocus = null, active = -1;
 
   // Lowercase, without accents: "cancion" finds "Canción", "pos" finds "Posesión"
-  const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const load = () => loading || (loading = fetch(box.dataset.index)
     .then(r => r.json())
-    .then(data => { index = data.map(e => ({ ...e, ft: fold(e.t + ' ' + (e.t_es || '')), fs: fold((e.s || '') + ' ' + (e.s_es || '')), fx: fold(e.x) })); })
+    .then(data => { index = data.map(e => ({ ...e, ft: fold(e.t), fs: fold(e.s), fx: fold(e.x) })); })
     .catch(() => { loading = null; }));
 
   const score = (e, terms) => {
@@ -366,7 +333,6 @@ document.addEventListener('click', e => {
     list.replaceChildren();
     active = -1;
     if (!terms.length || !index) { empty.hidden = true; return; }
-    const es = document.documentElement.lang === 'es';
     const hits = index.map(e => [score(e, terms), e]).filter(([s]) => s > 0)
       .sort((a, b) => b[0] - a[0]).slice(0, 30);
     empty.hidden = hits.length > 0;
@@ -378,10 +344,9 @@ document.addEventListener('click', e => {
       kind.className = 'search-kind';
       kind.textContent = t('search_kind_' + e.k);
       const title = document.createElement('strong');
-      title.textContent = (es && e.t_es) || e.t;
+      title.textContent = e.t;
       a.append(kind, title);
-      const sub = (es && e.s_es) || e.s;
-      if (sub) { const small = document.createElement('small'); small.textContent = sub; a.append(small); }
+      if (e.s) { const small = document.createElement('small'); small.textContent = e.s; a.append(small); }
       a.addEventListener('click', close);  // same-page links (a show on /shows/) still close the search
       li.append(a);
       list.append(li);
@@ -454,7 +419,7 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => {
   const btn = e.target.closest('.copy-email');
   if (!btn || !navigator.clipboard) return;
-  const label = btn.querySelector('[data-i18n]');
+  const label = btn.querySelector('span');
   navigator.clipboard.writeText(btn.dataset.email).then(() => {
     label.textContent = t('email_copied');
     btn.classList.add('copied');
@@ -464,9 +429,8 @@ document.addEventListener('click', e => {
 
 // ── Merch: Instagram can't prefill a message, so copy the order and open the chat
 document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListener('click', () => {
-  const es = document.documentElement.lang === 'es';
   const size = btn.closest('.card-body')?.querySelector('[data-merch-size]')?.value;
-  const item = (es ? btn.dataset.nameEs : btn.dataset.name) + (size ? ` (${t('size')} ${size})` : '');
+  const item = btn.dataset.name + (size ? ` (${t('size')} ${size})` : '');
   const text = `${t('order_message')}: ${item}, ${btn.dataset.price}`;
   navigator.clipboard?.writeText(text).catch(() => {});
   const label = btn.querySelector('span');

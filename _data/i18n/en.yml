@@ -1,0 +1,182 @@
+#
+# Copyright (C) 2006 - 2026 Ley del Caos
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Interface text in English. Every language file has the same keys; templates read them
+# as t.key for the page's language. %name% marks are filled in by the template.
+
+nav_band: Band
+nav_music: Music
+nav_shows: Shows
+nav_gallery: Gallery
+nav_merch: Merch
+nav_contact: Contact us
+nav_legal: Legal
+nav_menu: Menu
+search: Search
+settings: Settings
+settings_theme: Theme
+settings_language: Language
+search_placeholder: Songs, shows, bands, merch…
+search_none: Nothing found
+search_close: Close search
+search_kind_page: Page
+search_kind_release: Music
+search_kind_song: Song
+search_kind_show: Show
+search_kind_merch: Merch
+search_kind_member: Band
+search_kind_photo: Gallery
+search_kind_video: Video
+theme_light: 'Theme: light'
+theme_dark: 'Theme: dark'
+footer_made_by: Website by
+footer_rights: All rights reserved.
+footer_legal: Legal
+btn_listen: Listen now
+btn_shows: Upcoming shows
+btn_tickets: Tickets
+coming_soon: Coming soon
+sold_out: Sold out
+no_shows: No shows announced yet. Follow us to be the first to know.
+past_shows: Past shows
+upcoming_shows: Upcoming shows
+presale: Presale
+general: General
+whatsapp_offer: 'Via WhatsApp:'
+whatsapp_message: Hi! I'd like tickets for
+whatsapp_via: via WhatsApp
+more_info: More info
+lineup: Line-up
+view_flyer: View full flyer
+tracklist: Tracklist
+story: The story
+credits: Credits
+artwork: Artwork
+cover_art: Cover
+other_artwork: Other artworks
+physical_only: Physical edition only
+back_to_music: All music
+release_details: More about this release
+copy_link: Copy link
+link_copied: Link copied!
+video_official: Official video
+video_lyric: Official lyric video
+video_playthrough: Official playthrough
+video_live: Live video
+video_visual: Official visual effect video
+video_studio: Studio report
+video_audio: Official audio
+video_teaser: Teaser
+video_release: See release
+photos: Photos
+videos_music: Music videos
+videos_live: Live
+videos_studio: In the studio
+videos_teasers: Teasers
+making_of: How it was recorded
+size: Size
+buy_instagram: Buy on Instagram
+order_message: Hi! I'd like to buy
+order_copied: 'Message copied: paste it in the chat'
+song: Song
+lyrics: Lyrics
+about_song: About the song
+about_lyrics: About the lyrics
+lyrics_by: Lyrics by
+all_songs: Songs and lyrics
+lightbox_close: Close
+lightbox_prev: Previous image
+lightbox_next: Next image
+videos: Videos
+songs: The songs
+recording_lineup: Recording line-up
+from_album: From the album
+copy_email: Copy email
+email_copied: Email copied!
+
+# Page text
+lang_menu: Language
+explicit: Explicit
+cover_alt: cover
+flyer_alt: flyer
+official_website: Official website
+anniversary_years: Years
+anniversary_sub: sowing chaos
+anniversary_lead: In the extreme scene since %since%, from Beffect to Un Nuevo Origen. And this is just the beginning.
+our_story: Our story
+all_shows: All shows →
+discography: Discography
+all_music: All music →
+latest_release: Latest release
+earlier_releases: Earlier releases
+band_lead: Groove, thrash and death metal from Santiago, Chile, since %since%.
+members: Members
+band_photo_alt: Ley del Caos, %year%
+email: Email
+contact_email_text: Booking, events, press and collaborations.
+write_to_us: Write to us
+follow_us: Follow us
+listen_on: Listen on
+watch_us_on: Watch us on
+music_lead: Albums, EPs and singles. Listen on your favorite platform.
+shows_lead: Catch us live.
+gallery_lead: 'Photos and videos from our story: line-ups, live shows and behind the scenes.'
+merch_lead: Official merch. Wear the chaos.
+notfound_title: Lost in the chaos
+notfound_text: This page doesn't exist or was moved.
+go_home: Go home
+released_on: Released %month% %day%, %year%
+remastered_in: Remastered in %year%
+track_of: Track %n% of
+second_voice: 'Second voice:'
+more_from: More from %title%
+go_to: Go to %title% →
+cover_caption: Cover
+legal_lead: Copyright, trademarks, credits and third-party services.
+
+# Dates
+months: [January, February, March, April, May, June, July, August, September, October, November, December]
+months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+days: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
+
+# Title and description of each page (for the browser tab, search engines and link previews)
+pages:
+  home:
+    title: ""
+    description: 'Official website of Ley del Caos, Chilean metal band since 2006: music, shows, merch and more.'
+  band:
+    title: Band
+    description: The story and members of Ley del Caos, Chilean metal band since 2006.
+  music:
+    title: Music
+    description: Albums, EPs and singles by Ley del Caos. Listen on Spotify, YouTube Music and more.
+  shows:
+    title: Shows
+    description: 'Upcoming shows by Ley del Caos: dates, venues and tickets.'
+  gallery:
+    title: Gallery
+    description: Live shows, rehearsals and behind the scenes with Ley del Caos.
+  merch:
+    title: Merch
+    description: Official Ley del Caos merch.
+  contact:
+    title: Contact
+    description: Booking, press and contact for Ley del Caos.
+  legal:
+    title: Legal
+    description: Copyright, trademarks, credits and third-party services on the Ley del Caos website.
+  notfound:
+    title: Not found

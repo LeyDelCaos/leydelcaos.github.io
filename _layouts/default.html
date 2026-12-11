@@ -14,8 +14,10 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 {%- endcomment -%}
+{% include lang.html %}
 <!doctype html>
-<html lang="{{ site.lang }}">
+{%- comment -%} The page's language and the site's ones, for boot.js (sends visitors to their language) {%- endcomment %}
+<html lang="{{ site.data.languages[lang].html }}" data-page-lang="{{ lang }}" data-default-lang="{{ site.default_lang }}" data-langs="{% for code in site.languages %}{{ code }}:{{ site.data.languages[code].prefix }}{% unless forloop.last %},{% endunless %}{% endfor %}"{% if page.page_id == "notfound" %} data-not-found{% endif %}>
 <head>
   <script src="{{ '/assets/js/boot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% include head.html %}
@@ -28,7 +30,8 @@
   {% include footer.html %}
   {% include lightbox.html %}
   {% include search.html %}
-  <script id="i18n-data" type="application/json">{{ site.data.i18n | jsonify }}</script>
+  {%- comment -%} Interface text of this page's language, for main.js {%- endcomment %}
+  <script id="i18n-data" type="application/json">{{ t | jsonify }}</script>
   <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

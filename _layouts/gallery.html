@@ -1,0 +1,119 @@
+---
+layout: default
+---
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{% include lang.html %}
+<section class="hero page-hero">
+  <div class="container">
+    <p class="eyebrow">{{ site.title }}</p>
+    <h1>{{ t.nav_gallery }}</h1>
+    <p class="lead">{{ t.gallery_lead }}</p>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head"><h2>{{ t.photos }}</h2></div>
+  {% if site.data.gallery.size > 0 %}
+    <div class="gallery">
+      {% for p in site.data.gallery %}
+        {% assign src = '/assets/img/' | append: p.src | relative_url %}
+        {% assign thumb = p.thumb | default: p.src %}
+        {% assign images = p.images %}{% unless images %}{% assign images = p.src | split: "|" %}{% endunless %}
+        {% capture p_caption %}{% include tx.html o=p f="caption" %}{% endcapture %}
+        {%- comment -%} An image is a path, or { src, caption, caption_es, caption_pt } {%- endcomment -%}
+        {% assign has_captions = false %}
+        {% capture image_urls %}{% for i in images %}{% if i.src %}{% assign has_captions = true %}{% assign i_src = i.src %}{% else %}{% assign i_src = i %}{% endif %}{{ '/assets/img/' | append: i_src | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
+        {%- if p.discography -%}
+          {%- comment -%} Every release's covers, newest first, each with its own caption {%- endcomment -%}
+          {% assign group_id = 'gallery-' | append: forloop.index %}
+          {% assign gallery_releases = releases | sort: "date" | reverse %}
+          {% assign cover_count = 0 %}
+          {% capture cover_links %}
+            {%- for r in gallery_releases -%}
+              {%- assign r_year = r.date | date: "%Y" -%}
+              {%- for art in r.artwork -%}
+                {%- assign cover_count = cover_count | plus: 1 -%}
+                {%- capture art_caption %}{% include tx.html o=art f="caption" %}{% endcapture %}
+                <a hidden href="{{ '/assets/img/' | append: art.image | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ r.title }} ({{ r_year }}) · {{ art_caption | escape }}"></a>
+              {%- else -%}
+                {%- assign cover_count = cover_count | plus: 1 -%}
+                <a hidden href="{{ '/assets/img/' | append: r.cover | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ r.title }} ({{ r_year }})"></a>
+              {%- endfor -%}
+            {%- endfor -%}
+          {% endcapture %}
+          {% assign first = gallery_releases | first %}
+        <figure>
+          <a href="{{ '/assets/img/' | append: first.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="{{ group_id }}" data-lightbox-skip>
+            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p_caption | escape }}" width="600" height="600" loading="lazy">
+            <span class="gallery-count" aria-hidden="true">{{ cover_count }}</span>
+          </a>
+          {{ cover_links }}
+        {%- elsif has_captions %}
+          {%- comment -%} An album whose images have their own captions {%- endcomment -%}
+          {% assign group_id = 'gallery-' | append: forloop.index %}
+        <figure>
+          <a href="{{ src }}" target="_blank" rel="noopener" data-lightbox-group="{{ group_id }}" data-lightbox-skip>
+            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p_caption | escape }}" width="600" height="600" loading="lazy">
+            <span class="gallery-count" aria-hidden="true">{{ images.size }}</span>
+          </a>
+          {%- for i in images %}
+          {%- capture i_caption %}{% include tx.html o=i f="caption" %}{% endcapture %}
+          <a hidden href="{{ '/assets/img/' | append: i.src | relative_url }}" data-lightbox-group="{{ group_id }}" data-caption="{{ p_caption | escape }}{% if p.year %} · {{ p.year }}{% endif %}&#10;{{ i_caption | escape }}"></a>
+          {%- endfor %}
+        {%- else %}
+        <figure>
+          {%- comment -%} Opens the viewer (main.js); without JS it opens the first image {%- endcomment %}
+          <a href="{{ src }}" target="_blank" rel="noopener" data-lightbox="{{ image_urls }}">
+            <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="{{ p_caption | escape }}" width="600" height="600" loading="lazy">
+            {%- if p.images.size > 1 %}<span class="gallery-count" aria-hidden="true">{{ p.images.size }}</span>{% endif %}
+          </a>
+        {%- endif %}
+          <figcaption>
+            <span>{{ p_caption }}</span>
+            {%- if p.year %} <span class="gallery-year">{{ p.year }}</span>{% endif %}
+            {%- if p.lineup %}
+            <ul class="gallery-lineup">
+              {%- for m in p.lineup %}<li>{% include tx.html o=m f="role" %}: {{ m.names }}</li>{% endfor -%}
+            </ul>
+            {%- endif %}
+            {%- if p.credit %}<small class="gallery-credit">{% include tx.html o=p f="credit" %}</small>{% endif %}
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">{{ t.coming_soon }}</p>
+  {% endif %}
+</section>
+
+{%- comment -%} Videos: a thumbnail that plays in the pop-up viewer on click, so YouTube only loads when wanted {%- endcomment -%}
+{% assign groups = "music,live,studio,teasers" | split: "," %}
+{% for group in groups %}
+  {% assign videos = site.data.videos[group] %}
+  {% if videos.size > 0 %}
+  <section class="section container">
+    {% capture group_key %}videos_{{ group }}{% endcapture %}
+    <div class="section-head"><h2>{{ t[group_key] }}</h2></div>
+    <div class="video-gallery">
+      {% for v in videos %}
+        {% include video-thumb.html video=v %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}

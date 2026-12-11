@@ -52,8 +52,6 @@
 /* ── Base ───────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Bilingual content blocks: <span data-lang="en|es"> */
-html[lang="en"] [data-lang="es"], html[lang="es"] [data-lang="en"] { display: none; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -109,9 +107,9 @@ main { min-height: 70vh; padding-bottom: 80px; }
 html:not([data-theme="light"]) .theme-toggle .ic-dark,
 html[data-theme="light"] .theme-toggle .ic-light { display: block; }
 .lang-toggle { display: inline-flex; padding: 2px; font-size: .75rem; font-weight: 700; }
-.lang-toggle span { padding: 4px 8px; border-radius: 2px; }
-html[lang="en"] .lang-toggle [data-lang-opt="en"],
-html[lang="es"] .lang-toggle [data-lang-opt="es"] { background: var(--accent); color: var(--on-accent); }
+.lang-toggle a { padding: 4px 8px; border-radius: 2px; color: var(--muted); }
+.lang-toggle a:hover { color: var(--text); }
+.lang-toggle a[aria-current] { background: var(--accent); color: var(--on-accent); }
 .menu-toggle { display: none; width: 40px; height: 40px; padding: 8px; }
 .nav-links { margin-left: auto; }
 .search-toggle {

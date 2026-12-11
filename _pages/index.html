@@ -1,126 +1,22 @@
 ---
-layout: default
+#
+# Copyright (C) 2006 - 2026 Ley del Caos
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# The page is built by _layouts/home.html; its title and description are in _data/i18n/<lang>.yml.
+layout: home
+page_id: home
 permalink: /
-description: "Official website of Ley del Caos, Chilean metal band since 2006: music, shows, merch and more."
 ---
-{%- comment -%}
-  Copyright (C) 2006 - 2026 Ley del Caos
-  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
-{%- endcomment -%}
-{% assign t = site.data.i18n.en %}
-{%- comment -%} Intro: the logo opens big and shrinks into the hero logo (boot.js + main.js) {%- endcomment %}
-<div class="intro-overlay" data-intro aria-hidden="true">
-  <img class="intro-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="1600" height="1090">
-</div>
-<section class="hero hero-home has-photo">
-  <img class="hero-photo-bg" src="{{ '/assets/img/band/band-hero.webp' | relative_url }}" alt="" width="900" height="1300" aria-hidden="true">
-  <img class="hero-photo" src="{{ '/assets/img/band/band-hero.webp' | relative_url }}" alt="" width="900" height="1300" fetchpriority="high">
-  <div class="container">
-    <img class="hero-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="{{ site.title }} logo" width="1600" height="1090">
-    <p class="eyebrow"><span data-lang="en">Official website</span><span data-lang="es">Sitio oficial</span></p>
-    <h1>{{ site.title }}</h1>
-    <p class="tagline">Compra tu Cajón de Gusanos y Putrefacción</p>
-    <div class="hero-actions">
-      <a class="btn" href="{{ '/music/' | relative_url }}" data-i18n="btn_listen">{{ t.btn_listen }}</a>
-      <a class="btn btn-ghost" href="{{ '/shows/' | relative_url }}" data-i18n="btn_shows">{{ t.btn_shows }}</a>
-    </div>
-    {%- comment -%} Follow, listen and watch: logo-only, the full list is on the contact page {%- endcomment -%}
-    {% assign all_links = site.social | concat: site.streaming | concat: site.video %}
-    {% include social-links.html links=all_links icon_only=true %}
-  </div>
-</section>
-
-{%- comment -%} Years since the band started; updates itself every January {%- endcomment -%}
-{% assign this_year = 'now' | date: '%Y' | plus: 0 %}
-{% assign band_years = this_year | minus: site.copyright.since %}
-<section class="anniversary">
-  <div class="container anniversary-inner">
-    <div class="anniversary-number" aria-hidden="true">{{ band_years }}</div>
-    <div class="anniversary-text">
-      <p class="eyebrow">{{ site.copyright.since }} — {{ this_year }}</p>
-      <h2>
-        <span class="sr-only">{{ band_years }}</span>
-        <span class="anniversary-word"><span data-lang="en">Years</span><span data-lang="es">Años</span></span>
-        <span class="anniversary-sub"><span data-lang="en">sowing chaos</span><span data-lang="es">sembrando el caos</span></span>
-      </h2>
-      <p class="lead">
-        <span data-lang="en">In the extreme scene since {{ site.copyright.since }}, from Beffect to Un Nuevo Origen. And this is just the beginning.</span>
-        <span data-lang="es">En la escena extrema desde {{ site.copyright.since }}, de Beffect a Un Nuevo Origen. Y esto recién comienza.</span>
-      </p>
-      <a class="btn btn-ghost" href="{{ '/band/' | relative_url }}"><span data-lang="en">Our story</span><span data-lang="es">Nuestra historia</span></a>
-    </div>
-  </div>
-</section>
-
-{%- comment -%} Upcoming shows first: they are what changes most often {%- endcomment -%}
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2 data-i18n="upcoming_shows">{{ t.upcoming_shows }}</h2>
-      <a href="{{ '/shows/' | relative_url }}"><span data-lang="en">All shows →</span><span data-lang="es">Todos los eventos →</span></a>
-    </div>
-    {% assign shows = site.data.shows | sort: "date" %}
-    <ul class="shows" data-shows="upcoming" data-limit="3">
-      {% for s in shows %}{% include show-item.html show=s %}{% endfor %}
-    </ul>
-    <p class="empty" data-shows-empty hidden data-i18n="no_shows">{{ t.no_shows }}</p>
-  </div>
-</section>
-
-{%- comment -%} Discography: the newest release featured, then the rest, newest first {%- endcomment -%}
-{% assign releases = site.releases | sort: "date" | reverse %}
-{% assign latest = releases | first %}
-{% if latest %}
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2><span data-lang="en">Discography</span><span data-lang="es">Discografía</span></h2>
-      <a href="{{ '/music/' | relative_url }}"><span data-lang="en">All music →</span><span data-lang="es">Toda la música →</span></a>
-    </div>
-
-    <article class="release-featured">
-      <a class="release-featured-cover" href="{{ latest.url | relative_url }}">
-        <img src="{{ '/assets/img/' | append: latest.cover | relative_url }}" alt="{{ latest.title }} cover" width="1000" height="1000" loading="lazy">
-      </a>
-      <div class="release-featured-body">
-        <span class="tag"><span data-lang="en">Latest release</span><span data-lang="es">Último lanzamiento</span></span>
-        <h3><a class="release-link" href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h3>
-        <p class="release-meta">{{ latest.type }} · {{ latest.date | date: "%Y" }}</p>
-        <div class="card-actions">
-          {% for link in latest.links %}{% if link[1] != "" %}
-            {% assign platform = link[0] %}{% assign url = link[1] %}
-            {% include platform-link.html platform=platform url=url %}
-          {% endif %}{% endfor %}
-        </div>
-        <a class="btn btn-sm btn-ghost release-more" href="{{ latest.url | relative_url }}"><span data-i18n="release_details">{{ t.release_details }}</span> →</a>
-      </div>
-    </article>
-
-    {% if releases.size > 1 %}
-    <p class="discography-label"><span data-lang="en">Earlier releases</span><span data-lang="es">Lanzamientos anteriores</span></p>
-    <div class="discography">
-      {% for r in releases offset: 1 limit: 6 %}
-        {% assign r_cover = r.cover_small | default: r.cover %}
-        <a class="disc-item" href="{{ r.url | relative_url }}">
-          <img src="{{ '/assets/img/' | append: r_cover | relative_url }}" alt="{{ r.title }} cover" width="480" height="480" loading="lazy">
-          <span class="disc-title">{{ r.title }}</span>
-          <span class="disc-meta">{{ r.type }} · {{ r.date | date: "%Y" }}</span>
-        </a>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </div>
-</section>
-{% endif %}

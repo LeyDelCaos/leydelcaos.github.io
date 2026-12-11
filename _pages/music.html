@@ -1,66 +1,22 @@
 ---
-layout: default
-title: Music
+#
+# Copyright (C) 2006 - 2026 Ley del Caos
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# The page is built by _layouts/music.html; its title and description are in _data/i18n/<lang>.yml.
+layout: music
+page_id: music
 permalink: /music/
-description: "Albums, EPs and singles by Ley del Caos. Listen on Spotify, YouTube Music and more."
 ---
-{%- comment -%}
-  Copyright (C) 2006 - 2026 Ley del Caos
-  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
-{%- endcomment -%}
-{% assign t = site.data.i18n.en %}
-<section class="hero page-hero">
-  <div class="container">
-    <p class="eyebrow">{{ site.title }}</p>
-    <h1 data-i18n="nav_music">{{ t.nav_music }}</h1>
-    <p class="lead">
-      <span data-lang="en">Albums, EPs and singles. Listen on your favorite platform.</span>
-      <span data-lang="es">Discos, EPs y singles. Escúchalos en tu plataforma favorita.</span>
-    </p>
-  </div>
-</section>
-
-<section class="container">
-  {% assign releases = site.releases | sort: "date" | reverse %}
-  {% if releases.size > 0 %}
-    <div class="grid grid-wide">
-      {% for r in releases %}{% include release-card.html release=r %}{% endfor %}
-    </div>
-  {% else %}
-    <p class="empty" data-i18n="coming_soon">{{ t.coming_soon }}</p>
-  {% endif %}
-</section>
-
-{%- comment -%} Every album's or EP's songs, linked to their page (song page or single) {%- endcomment -%}
-{% assign albums = releases | where_exp: "r", "r.tracks.size > 1" %}
-{% if albums.size > 0 %}
-<section class="section container">
-  <div class="section-head"><h2 data-i18n="all_songs">{{ t.all_songs }}</h2></div>
-  <div class="song-index">
-    {% for r in albums %}
-      <div>
-        <h3><a class="release-link" href="{{ r.url | relative_url }}">{{ r.title }}</a> <small>{{ r.date | date: "%Y" }}</small></h3>
-        <ol class="tracklist">
-          {% for track in r.tracks %}
-            {% assign song = site.songs | where: "title", track.title | first %}
-            {% assign target = song.url | default: track.page %}
-            <li><span class="track-title">{% if target %}<a href="{{ target | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}{% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}{% if track.explicit %} <span class="explicit" title="Explicit">E</span>{% endif %}</span></li>
-          {% endfor %}
-        </ol>
-      </div>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}

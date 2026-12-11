@@ -17,45 +17,48 @@
 
 # Gallery photos, newest first. Files live in /assets/img/gallery/:
 #   src: the full photo (opens when clicked) · thumb: square 600×600 crop for the grid
-#   caption / caption_es: what the photo shows (also its alt text) · year: optional
-#   credit / credit_es: who made the image, shown under the caption (optional)
-#   lineup: for line-up photos, who plays what: list of { role, role_es, names } (optional)
+#   caption / caption_es / caption_pt: what the photo shows (also its alt text) · year: optional
+#   credit / credit_es / credit_pt: who made the image, shown under the caption (optional)
+#   lineup: for line-up photos, who plays what: list of { role, role_es, role_pt, names } (optional)
 #   images: for an album, the list of its images (src is then the first one); they open
-#           together in the viewer. Each one is a path, or { src, caption, caption_es } (optional)
+#           together in the viewer. Each one is a path, or { src, caption, caption_es, caption_pt } (optional)
 #   discography: true makes it an album of every release's covers, built from _releases (optional)
 - src: gallery/2026-band.webp
   thumb: gallery/2026-band-thumb.webp
   caption: Line-up 2026
   caption_es: Formación 2026
+  caption_pt: Formação 2026
   year: 2026
   lineup:
-    - { role: Vocals, role_es: Voz, names: Misael Parra }
-    - { role: Guitars, role_es: Guitarras, names: Christian Román · Daniel Soto }
-    - { role: Bass, role_es: Bajo, names: Eduardo Correa }
-    - { role: Drums, role_es: Batería, names: Nikolas Guzmán }
+    - { role: Vocals, role_es: Voz, role_pt: Voz, names: Misael Parra }
+    - { role: Guitars, role_es: Guitarras, role_pt: Guitarras, names: Christian Román · Daniel Soto }
+    - { role: Bass, role_es: Bajo, role_pt: Baixo, names: Eduardo Correa }
+    - { role: Drums, role_es: Batería, role_pt: Bateria, names: Nikolas Guzmán }
 - src: releases/un-nuevo-origen-launch-1.webp
   thumb: releases/un-nuevo-origen-launch-5-thumb.webp
   caption: Un Nuevo Origen launch
   caption_es: Lanzamiento de Un Nuevo Origen
+  caption_pt: Lançamento de Un Nuevo Origen
   year: 2023
   images:
-    - { src: releases/un-nuevo-origen-launch-1.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento" }
-    - { src: releases/un-nuevo-origen-launch-2.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento" }
-    - { src: releases/un-nuevo-origen-launch-3.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento" }
-    - { src: releases/un-nuevo-origen-launch-4.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento" }
-    - { src: releases/un-nuevo-origen-launch-5.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock" }
-    - { src: releases/un-nuevo-origen-launch-6.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock" }
-    - { src: releases/un-nuevo-origen-launch-7.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock" }
+    - { src: releases/un-nuevo-origen-launch-1.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: Foto promocional do lançamento }
+    - { src: releases/un-nuevo-origen-launch-2.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: Foto promocional do lançamento }
+    - { src: releases/un-nuevo-origen-launch-3.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: Foto promocional do lançamento }
+    - { src: releases/un-nuevo-origen-launch-4.webp, caption: "Promo photo for the launch", caption_es: "Foto promocional del lanzamiento", caption_pt: Foto promocional do lançamento }
+    - { src: releases/un-nuevo-origen-launch-5.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock", caption_pt: "Ao vivo no lançamento, Salas Crearock" }
+    - { src: releases/un-nuevo-origen-launch-6.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock", caption_pt: "Ao vivo no lançamento, Salas Crearock" }
+    - { src: releases/un-nuevo-origen-launch-7.webp, caption: "Live at the launch, Salas Crearock", caption_es: "En vivo en el lanzamiento, Salas Crearock", caption_pt: "Ao vivo no lançamento, Salas Crearock" }
 - src: gallery/2023-un-nuevo-origen-launch.webp
   thumb: gallery/2023-band-thumb.webp
   caption: Line-up 2023
   caption_es: Formación 2023
+  caption_pt: Formação 2023
   year: 2023
   lineup:
-    - { role: Vocals, role_es: Voz, names: Misael Parra }
-    - { role: Guitars, role_es: Guitarras, names: Christian Román · Daniel Soto }
-    - { role: Bass, role_es: Bajo, names: Eduardo Correa }
-    - { role: Drums, role_es: Batería, names: Christopher Aguilera }
+    - { role: Vocals, role_es: Voz, role_pt: Voz, names: Misael Parra }
+    - { role: Guitars, role_es: Guitarras, role_pt: Guitarras, names: Christian Román · Daniel Soto }
+    - { role: Bass, role_es: Bajo, role_pt: Baixo, names: Eduardo Correa }
+    - { role: Drums, role_es: Batería, role_pt: Bateria, names: Christopher Aguilera }
 - src: releases/tierra-bendita-art-1.webp
   thumb: releases/tierra-bendita-art-1-thumb.webp
   images:
@@ -63,8 +66,10 @@
     - releases/tierra-bendita-art-2.webp
   caption: Tierra Bendita artworks
   caption_es: Artes de Tierra Bendita
+  caption_pt: Artes de Tierra Bendita
   credit: By Eduardo Correa
   credit_es: De Eduardo Correa
+  credit_pt: Por Eduardo Correa
 - src: releases/posesion-infernal-art-1.webp
   thumb: releases/posesion-infernal-art-2-thumb.webp
   images:
@@ -72,8 +77,10 @@
     - releases/posesion-infernal-art-2.webp
   caption: Posesión Infernal artworks
   caption_es: Artes de Posesión Infernal
+  caption_pt: Artes de Posesión Infernal
   credit: By Eduardo Correa
   credit_es: De Eduardo Correa
+  credit_pt: Por Eduardo Correa
 - src: releases/un-nuevo-origen-art-1.webp
   thumb: releases/un-nuevo-origen-art-2-thumb.webp
   images:
@@ -83,27 +90,34 @@
     - releases/un-nuevo-origen-art-4.webp
   caption: Un Nuevo Origen artworks
   caption_es: Artes de Un Nuevo Origen
+  caption_pt: Artes de Un Nuevo Origen
   credit: By Misael Parra
   credit_es: De Misael Parra
+  credit_pt: Por Misael Parra
 - src: releases/un-nuevo-origen.webp
   thumb: releases/un-nuevo-origen-480.webp
   discography: true
   caption: Discography covers
   caption_es: Portadas de la discografía
+  caption_pt: Capas da discografia
 - src: gallery/2009-escudo-power-party-vol20.webp
   thumb: gallery/2009-escudo-power-party-vol20-thumb.webp
   caption: "Escudo Power Party Vol. 20 compilation CD, with \"Gore Orgasmo\""
   caption_es: "CD recopilatorio Escudo Power Party Vol. 20, con «Gore Orgasmo»"
+  caption_pt: CD coletânea Escudo Power Party Vol. 20, com «Gore Orgasmo»
   year: 2009
   credit: Cover art by Escudo · image upscaled with AI
   credit_es: Arte de portada de Escudo · imagen reescalada con IA
+  credit_pt: Capa da Escudo · imagem ampliada com IA
 - src: gallery/2009-rock-guitarras-misael.webp
   thumb: gallery/2009-rock-guitarras-misael-thumb.webp
   caption: Misael Parra live at Escudo Power Party Vol. 20, Rock Guitarras
   caption_es: Misael Parra en vivo en Escudo Power Party Vol. 20, Rock Guitarras
+  caption_pt: Misael Parra ao vivo no Escudo Power Party Vol. 20, Rock Guitarras
   year: 2009
 - src: gallery/2009-rock-guitarras-nikolas.webp
   thumb: gallery/2009-rock-guitarras-nikolas-thumb.webp
   caption: Nikolas Guzmán live at Escudo Power Party Vol. 20, Rock Guitarras
   caption_es: Nikolas Guzmán en vivo en Escudo Power Party Vol. 20, Rock Guitarras
+  caption_pt: Nikolas Guzmán ao vivo no Escudo Power Party Vol. 20, Rock Guitarras
   year: 2009

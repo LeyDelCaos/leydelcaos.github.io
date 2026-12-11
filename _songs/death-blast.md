@@ -20,11 +20,15 @@ title: "Death Blast"
 album: beffect
 track: 2
 description: "Death Blast, by Ley del Caos: lyrics and videos. Track 2 of Beffect."
+description_es: 'Death Blast, de Ley del Caos: letra y videos. Tema 2 de Beffect.'
+description_pt: 'Death Blast, do Ley del Caos: letra e vídeos. Faixa 2 de Beffect.'
 image: og/beffect.jpg
 about: "The second song of Beffect. It is part of Beffect, our first official EP, recorded with Roberto Pérez at Estudios Backstage and released on July 30, 2008, and remastered by Daniel Soto in 2022."
 about_es: "La segunda canción de Beffect. Es parte de Beffect, nuestro primer EP oficial, grabado con Roberto Pérez en Estudios Backstage, publicado el 30 de julio de 2008 y remasterizado por Daniel Soto en 2022."
+about_pt: A segunda música do Beffect. Faz parte do Beffect, nosso primeiro EP oficial, gravado com Roberto Pérez nos Estudios Backstage, lançado em 30 de julho de 2008 e remasterizado por Daniel Soto em 2022.
 note: "War, disease and nuclear destruction sweep across humanity: bombs, bullets and plagues fill the streets with bodies, in a holocaust that no one survives."
 note_es: "La guerra, la enfermedad y la destrucción nuclear arrasan con la humanidad: bombas, balas y pestes llenan las calles de cuerpos, en un holocausto del que nadie sobrevive."
+note_pt: 'A guerra, a doença e a destruição nuclear arrasam a humanidade: bombas, balas e pestes enchem as ruas de corpos, num holocausto do qual ninguém sobrevive.'
 lyrics: |
   Volando en el aire
   Se siente la muerte

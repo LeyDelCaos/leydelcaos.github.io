@@ -20,10 +20,13 @@ title: "Degradado"
 album: un-nuevo-origen
 track: 6
 description: "Degradado, by Ley del Caos: lyrics and videos. Track 6 of Un Nuevo Origen."
+description_es: 'Degradado, de Ley del Caos: letra y videos. Tema 6 de Un Nuevo Origen.'
+description_pt: 'Degradado, do Ley del Caos: letra e vídeos. Faixa 6 de Un Nuevo Origen.'
 image: og/un-nuevo-origen.jpg
 lyrics_by: Misael Parra
 note: "The point of view of someone with depression after being locked in during the pandemic."
 note_es: "La letra relata la perspectiva de una persona con depresión a causa de estar encerrado por la pandemia."
+note_pt: A letra conta o ponto de vista de uma pessoa com depressão por ficar trancada durante a pandemia.
 lyrics: |
   Es nuestra razón de ser
   Un sentimiento que nos impulsa
