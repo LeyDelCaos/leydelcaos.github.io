@@ -434,6 +434,16 @@ a.card:hover { transform: translateY(-2px); }
 }
 
 /* Release page */
+/* Release and song pages: the cover, blurred, fills the header behind it */
+.release-hero-bg {
+  position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: blur(32px) saturate(1.25) brightness(.55); transform: scale(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+[data-theme="light"] .release-hero-bg { filter: blur(40px) saturate(1.1) brightness(1.15); opacity: .45; }
+.release-hero .container { position: relative; z-index: 1; }
 .release-head { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 40px; align-items: center; }
 .release-cover { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 60px -30px var(--accent); }
 .release-cover img { width: 100%; height: auto; }
