@@ -31,6 +31,9 @@ layout: default
 {% assign album_track = album.tracks | where: "title", s.title | first %}
 
 <section class="hero page-hero release-hero">
+  {%- comment -%} Its album's cover, blurred, behind the header {%- endcomment -%}
+  {% assign hero_bg = album.cover_small | default: album.cover %}
+  {% if hero_bg and hero_bg != "" %}<img class="release-hero-bg" src="{{ '/assets/img/' | append: hero_bg | relative_url }}" alt="" aria-hidden="true">{% endif %}
   <div class="container release-head song-head">
     {% if album.cover %}
       <a class="release-cover" href="{{ '/assets/img/' | append: album.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="cover">
