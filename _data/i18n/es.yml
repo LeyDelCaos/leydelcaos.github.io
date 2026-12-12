@@ -182,3 +182,52 @@ pages:
     description: Derechos de autor, marcas, créditos y servicios de terceros del sitio de Ley del Caos.
   notfound:
     title: No encontrado
+  kombat:
+    title: Kombat of Chaos
+    description: Un secreto.
+
+# Kombat of Chaos, the hidden game (/kombat/): its screens, in capitals on screen
+kombat:
+  of_chaos: 'of Chaos'
+  insert_coin: 'Inserte moneda'
+  press_start: 'Presiona start'
+  one_player: '1 jugador'
+  two_players: '2 jugadores'
+  how_to_play: 'Cómo jugar'
+  exit: 'Volver al sitio'
+  select: 'Elige tu luchador'
+  your_destiny: 'Tu destino'
+  round: 'Round'
+  fight: '¡A pelear!'
+  ko: 'K.O.'
+  time: 'Tiempo'
+  wins: 'gana'
+  perfect: 'Caos total'
+  finish_it: '¡Acábalo!'
+  finisher: 'Caos final'
+  finisher_hint: 'Abajo + especial'
+  continue: '¿Continuar?'
+  game_over: 'Fin del juego'
+  congrats: 'El caos es tuyo'
+  unlocked: 'Luchador secreto desbloqueado: Deivid21'
+  locked: 'Un luchador secreto espera'
+  role_voice: 'Voz'
+  role_guitar: 'Guitarra'
+  role_bass: 'Bajo'
+  role_drums: 'Batería'
+  role_light: 'Luces'
+  role_boss: 'El fin'
+  howto:
+    - 'J1: W A S D MOVER · J GOLPE · K PATADA'
+    - 'L BLOQUEO · I ESPECIAL · ENTER START'
+    - 'J2: FLECHAS · TECLADO NUMÉRICO 1 2 3 5'
+    - 'ABAJO + GOLPE: GANCHO'
+    - 'ABAJO + PATADA: PATADA BAJA'
+    - 'ABAJO + BLOQUEO: BLOQUEO BAJO'
+    - 'AL FINAL: ABAJO + ESPECIAL = CAOS FINAL'
+    - 'M: SONIDO · ESC: VOLVER AL SITIO'
+    - 'HOMENAJE DE FANS. MORTAL KOMBAT ES MARCA DE WARNER BROS.'
+  ending:
+    - 'EL CAOS HA CAÍDO.'
+    - 'LEY DEL CAOS SIGUE EN PIE.'
+    - 'GRACIAS POR JUGAR.'

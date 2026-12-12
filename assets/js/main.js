@@ -454,3 +454,23 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
   setTimeout(() => { label.textContent = t('buy_instagram'); }, 4000);
 }));
 
+// ── A secret: the Konami code, or seven taps on the footer logo ──
+(() => {
+  const d = document.documentElement;
+  const prefix = ((d.dataset.langs || '').split(',').find(p => p.startsWith(d.dataset.pageLang + ':')) || ':').split(':')[1];
+  const open = () => { location.href = prefix + '/kombat/'; };
+  const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+  let at = 0;
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    at = e.code === code[at] ? at + 1 : (e.code === code[0] ? 1 : 0);
+    if (at === code.length) open();
+  });
+  const logo = document.querySelector('.footer-logo');
+  let taps = 0, last = 0;
+  logo?.addEventListener('click', () => {
+    const now = Date.now();
+    taps = now - last < 600 ? taps + 1 : 1; last = now;
+    if (taps >= 7) open();
+  });
+})();

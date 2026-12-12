@@ -23,6 +23,7 @@
 {%- endcomment %}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; frame-src https://open.spotify.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+{% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 {%- comment -%}
   Title, description and image: a page's from t.pages[page_id]; a release's or song's from its
   English record (translated fields in the page's language)

@@ -1,0 +1,51 @@
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{%- comment -%}
+  Kombat of Chaos, the hidden game. A page of its own, without the site's header and footer:
+  the canvas, the touch pad for phones, and the screens' text in this language. Reached from
+  the Konami code anywhere on the site, or seven taps on the footer logo (main.js). Search
+  engines are asked to skip it, and it is left out of the sitemap and the site search.
+{%- endcomment -%}
+{% include lang.html %}
+<!doctype html>
+<html lang="{{ site.data.languages[lang].html }}">
+<head>
+  {% include head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/kombat.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body class="kombat-page" data-home="{{ lp | append: '/' | relative_url }}" data-logo="{{ '/assets/img/logo.webp' | relative_url }}" data-photos="{{ '/assets/img/kombat/' | relative_url }}">
+  <main class="kombat-cabinet">
+    <canvas id="kombat" width="384" height="224" aria-label="{{ t.pages.kombat.title }}"></canvas>
+  </main>
+  {%- comment -%} Touch pad: shown on touch screens only (kombat.css) {%- endcomment %}
+  <div class="kombat-pad" aria-hidden="true">
+    <div class="pad-dir">
+      <button type="button" data-pad="up">▲</button><button type="button" data-pad="left">◀</button>
+      <button type="button" data-pad="right">▶</button><button type="button" data-pad="down">▼</button>
+    </div>
+    <button type="button" class="pad-start" data-pad="start">START</button>
+    <div class="pad-act">
+      <button type="button" data-pad="punch">P</button><button type="button" data-pad="kick">K</button>
+      <button type="button" data-pad="block">B</button><button type="button" data-pad="special">S</button>
+    </div>
+  </div>
+  <script id="kombat-text" type="application/json">{{ t.kombat | jsonify }}</script>
+  {% assign kombat_js = "sprites,audio,game" | split: "," %}
+  {% for js in kombat_js %}<script src="{{ '/assets/js/kombat/' | append: js | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endfor %}
+</body>
+</html>

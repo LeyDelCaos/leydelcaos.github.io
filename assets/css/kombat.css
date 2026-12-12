@@ -1,0 +1,55 @@
+/*
+ * Copyright (C) 2006 - 2026 Ley del Caos
+ * Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/* Kombat of Chaos: the screen of an arcade cabinet, filling the window */
+html, body.kombat-page { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body.kombat-page::before { display: none; }  /* no film grain over the game */
+.kombat-page { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.kombat-cabinet { position: fixed; inset: 0; display: grid; place-items: center; min-height: 0; padding: 0; }
+#kombat {
+  width: min(100vw, calc(100vh * 384 / 224)); height: auto; aspect-ratio: 384 / 224;
+  image-rendering: pixelated; image-rendering: crisp-edges; background: #000;
+}
+/* CRT: scanlines and a soft vignette over the picture */
+.kombat-cabinet::after {
+  content: ""; position: absolute; pointer-events: none;
+  width: min(100vw, calc(100vh * 384 / 224)); aspect-ratio: 384 / 224;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, .55) 100%);
+}
+
+/* Touch pad: a d-pad on the left, four buttons on the right, START in the middle */
+.kombat-pad { display: none; }
+@media (pointer: coarse) {
+  .kombat-pad { display: block; position: fixed; inset: auto 0 0 0; height: 0; z-index: 2; }
+  .kombat-pad button {
+    position: absolute; width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35);
+    background: rgba(40, 0, 0, .45); color: rgba(255, 255, 255, .8); font: 700 16px/1 system-ui, sans-serif; padding: 0;
+    touch-action: none;
+  }
+  .kombat-pad button.on { background: rgba(224, 38, 43, .7); }
+  .pad-dir button[data-pad="up"] { left: 70px; bottom: 132px; }
+  .pad-dir button[data-pad="left"] { left: 14px; bottom: 76px; }
+  .pad-dir button[data-pad="right"] { left: 126px; bottom: 76px; }
+  .pad-dir button[data-pad="down"] { left: 70px; bottom: 20px; }
+  .pad-act button[data-pad="punch"] { right: 82px; bottom: 96px; }
+  .pad-act button[data-pad="kick"] { right: 14px; bottom: 128px; }
+  .pad-act button[data-pad="block"] { right: 82px; bottom: 28px; background: rgba(0, 30, 60, .5); }
+  .pad-act button[data-pad="special"] { right: 14px; bottom: 60px; background: rgba(60, 40, 0, .5); }
+  .pad-start { left: 50%; bottom: 16px; transform: translateX(-50%); width: 84px !important; height: 30px !important; border-radius: 15px !important; font-size: 12px !important; }
+}

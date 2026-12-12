@@ -182,3 +182,52 @@ pages:
     description: Copyright, trademarks, credits and third-party services on the Ley del Caos website.
   notfound:
     title: Not found
+  kombat:
+    title: Kombat of Chaos
+    description: A secret.
+
+# Kombat of Chaos, the hidden game (/kombat/): its screens, in capitals on screen
+kombat:
+  of_chaos: 'of Chaos'
+  insert_coin: 'Insert coin'
+  press_start: 'Press start'
+  one_player: '1 player'
+  two_players: '2 players'
+  how_to_play: 'How to play'
+  exit: 'Back to the site'
+  select: 'Choose your fighter'
+  your_destiny: 'Your destiny'
+  round: 'Round'
+  fight: 'Fight!'
+  ko: 'K.O.'
+  time: 'Time'
+  wins: 'wins'
+  perfect: 'Total chaos'
+  finish_it: 'End it!'
+  finisher: 'Caos final'
+  finisher_hint: 'Down + special'
+  continue: 'Continue?'
+  game_over: 'Game over'
+  congrats: 'Chaos is yours'
+  unlocked: 'Secret fighter unlocked: Deivid21'
+  locked: 'A secret fighter is waiting'
+  role_voice: 'Voice'
+  role_guitar: 'Guitar'
+  role_bass: 'Bass'
+  role_drums: 'Drums'
+  role_light: 'Lights'
+  role_boss: 'The end'
+  howto:
+    - 'P1: W A S D MOVE · J PUNCH · K KICK'
+    - 'L BLOCK · I SPECIAL · ENTER START'
+    - 'P2: ARROWS · NUMPAD 1 2 3 5'
+    - 'DOWN + PUNCH: UPPERCUT'
+    - 'DOWN + KICK: LOW KICK'
+    - 'DOWN + BLOCK: LOW BLOCK'
+    - 'AT THE END: DOWN + SPECIAL = CAOS FINAL'
+    - 'M: SOUND · ESC: BACK TO THE SITE'
+    - 'FAN HOMAGE. MORTAL KOMBAT IS A WARNER BROS. TRADEMARK'
+  ending:
+    - 'EL CAOS HAS FALLEN.'
+    - 'LEY DEL CAOS STANDS.'
+    - 'THANK YOU FOR PLAYING.'
