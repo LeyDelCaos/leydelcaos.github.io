@@ -61,6 +61,11 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+/* Chaos Mode (world.js): the volcanic scene sits behind the page, which turns see-through */
+.chaos-world { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+html.chaos { background: var(--bg); }
+html.chaos body { background: transparent; }
+html.chaos .chaos-world { opacity: 1; }
 /* Film grain over the whole page */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none;
@@ -135,6 +140,19 @@ html[data-theme="light"] .theme-toggle .ic-light { display: block; }
 }
 .settings-panel[hidden] { display: none; }
 .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px; font-size: .85rem; color: var(--muted); }
+/* On/off switch (Chaos Mode) */
+.switch {
+  position: relative; width: 40px; height: 22px; padding: 0; flex: none; cursor: pointer;
+  background: var(--surface-high); border: 1px solid var(--border); border-radius: 999px; transition: background .2s, border-color .2s;
+}
+.switch span {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--muted); transition: transform .2s, background .2s;
+}
+.switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.switch[aria-checked="true"] span { transform: translateX(18px); background: var(--on-accent); }
+.switch:disabled { opacity: .4; cursor: not-allowed; }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .settings-link {
   display: flex; justify-content: space-between; padding: 10px 8px; border-top: 1px solid var(--border);
   color: var(--text); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em;

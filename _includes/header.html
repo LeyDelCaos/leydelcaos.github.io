@@ -52,6 +52,11 @@
           </button>
         </div>
         <div class="settings-row">
+          <span>{{ t.settings_chaos }}</span>
+          {%- comment -%} Chaos Mode: the volcanic background (world.js), dark theme only {%- endcomment %}
+          <button class="switch" type="button" role="switch" aria-checked="false" data-chaos-toggle title="{{ t.chaos_hint }}" aria-label="{{ t.settings_chaos }}"><span></span></button>
+        </div>
+        <div class="settings-row">
           <span>{{ t.settings_language }}</span>
           {%- comment -%} The same page in each language; main.js remembers the choice {%- endcomment %}
           <nav class="lang-toggle" aria-label="{{ t.settings_language }}">
