@@ -462,9 +462,28 @@ a.card:hover { transform: translateY(-2px); }
 }
 [data-theme="light"] .release-hero-bg { filter: blur(40px) saturate(1.1) brightness(1.15); opacity: .45; }
 .release-hero .container { position: relative; z-index: 1; }
-.release-head { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 40px; align-items: center; }
+.release-head { display: grid; grid-template-columns: minmax(0, 440px) 1fr; gap: 40px; align-items: center; }
 .release-cover { display: block; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 60px -30px var(--accent); }
 .release-cover img { width: 100%; height: auto; }
+/* The record peeks out to the right of the cover, and slides out a little more on hover */
+.release-art { position: relative; width: 78%; }
+.release-art .release-cover { position: relative; z-index: 1; }
+.release-vinyl {
+  position: absolute; top: 3%; left: 3%; width: 94%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; transform: translateX(28%) rotate(0deg);
+  background:
+    conic-gradient(from 30deg, transparent 0 10%, rgba(255, 255, 255, .09) 14%, transparent 20% 60%, rgba(255, 255, 255, .06) 64%, transparent 70%),
+    repeating-radial-gradient(circle, #0c0c0c 0 2px, #161616 2px 3px),
+    #0c0c0c;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  animation: vinyl-out .9s cubic-bezier(.2, .7, .2, 1) .2s backwards;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.release-vinyl img { width: 34%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 3px #050505; }
+.release-vinyl::after { content: ""; position: absolute; width: 2.4%; aspect-ratio: 1; border-radius: 50%; background: var(--bg); }
+.release-art:hover .release-vinyl { transform: translateX(36%) rotate(40deg); }
+@keyframes vinyl-out { from { transform: translateX(0) rotate(-60deg); } }
+@media (prefers-reduced-motion: reduce) { .release-vinyl { animation: none; transition: none; } }
 .release-info h1 { font-size: clamp(3rem, 9vw, 5.5rem); margin: 10px 0 6px; }
 .release-meta { color: var(--muted); margin: 0 0 18px; }
 .release-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
@@ -505,6 +524,7 @@ a.card:hover { transform: translateY(-2px); }
   .release-head, .release-listen { grid-template-columns: 1fr; }
   .release-head { gap: 24px; }
   .release-cover { max-width: 420px; }
+  .release-art { max-width: 330px; }
 }
 
 /* Shows */
