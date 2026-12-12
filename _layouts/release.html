@@ -34,9 +34,13 @@ layout: default
   {% if hero_bg and hero_bg != "" %}<img class="release-hero-bg" src="{{ '/assets/img/' | append: hero_bg | relative_url }}" alt="" aria-hidden="true">{% endif %}
   <div class="container release-head">
     {% if r.cover and r.cover != "" %}
-      <a class="release-cover" href="{{ '/assets/img/' | append: r.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="cover">
-        <img src="{{ '/assets/img/' | append: r.cover | relative_url }}" alt="{{ r.title }} {{ t.cover_alt }}" width="1000" height="1000">
-      </a>
+      {%- comment -%} The cover with its record peeking out behind it; the label is the small cover {%- endcomment %}
+      <div class="release-art">
+        <span class="release-vinyl" aria-hidden="true"><img src="{{ '/assets/img/' | append: hero_bg | relative_url }}" alt="" loading="lazy"></span>
+        <a class="release-cover" href="{{ '/assets/img/' | append: r.cover | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="cover">
+          <img src="{{ '/assets/img/' | append: r.cover | relative_url }}" alt="{{ r.title }} {{ t.cover_alt }}" width="1000" height="1000">
+        </a>
+      </div>
     {% endif %}
     <div class="release-info">
       <p class="eyebrow">{{ site.title }}</p>
