@@ -20,6 +20,7 @@
   no_release=true hides the link to the release (on its own page)
   Or, without a video hash: id=…, title=…, type=…
   large=true: a big thumbnail (maxres, falling back to hq)
+  group=…: its group in _data/videos.yml, for the gallery's filters (optional)
   The year (and Spanish title) are looked up in _data/videos.yml when not given.
 {%- endcomment -%}
 {% assign v = include.video %}
@@ -35,7 +36,7 @@
 {% unless include.title %}{% capture v_title %}{% include tx.html o=v_known f="title" %}{% endcapture %}{% if v_title == "" %}{% assign v_title = v.title %}{% endif %}{% endunless %}
 {% capture v_key %}video_{{ v_type }}{% endcapture %}
 {% assign hq = 'https://i.ytimg.com/vi/' | append: v_id | append: '/hqdefault.jpg' %}
-<figure{% if include.large %} class="video-large"{% endif %}>
+<figure{% if include.large %} class="video-large"{% endif %}{% if include.group %} data-group="{{ include.group }}"{% endif %}>
   <button class="video-thumb" type="button" data-youtube="{{ v_id }}" aria-label="▶ {{ v_title }} · {{ t[v_key] }}">
     {%- if include.large %}
     <img src="https://i.ytimg.com/vi/{{ v_id }}/maxresdefault.jpg" data-fallback="{{ hq }}" alt="" width="1280" height="720" loading="lazy">
