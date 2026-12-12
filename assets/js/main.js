@@ -244,6 +244,22 @@ document.addEventListener('click', e => {
   });
 })();
 
+// ── Gallery: filter the videos by group (all shown without JavaScript) ──
+(() => {
+  const bar = document.querySelector('[data-video-filters]');
+  const grid = document.querySelector('[data-video-grid]');
+  if (!bar || !grid) return;
+  const chips = [...bar.querySelectorAll('[data-filter]')];
+  bar.hidden = false;
+  bar.addEventListener('click', e => {
+    const chip = e.target.closest('[data-filter]');
+    if (!chip) return;
+    const group = chip.dataset.filter;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    grid.querySelectorAll('figure[data-group]').forEach(f => { f.hidden = group !== 'all' && f.dataset.group !== group; });
+  });
+})();
+
 // ── Home intro: the big logo shrinks into the hero logo, every time the page opens ──
 (() => {
   const root = document.documentElement;
