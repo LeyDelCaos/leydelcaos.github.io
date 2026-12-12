@@ -1,0 +1,97 @@
+#
+# Copyright (C) 2006 - 2026 Ley del Caos
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Live check of the published site. It runs on every push to main-staging (this branch is
+# main plus this file): push here after a deploy of main has finished, and read the log.
+# It tests the real site, not the repository.
+name: Live check
+on:
+  push:
+    branches: [main-staging]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://leydelcaos.github.io
+    steps:
+      - name: Search indexes are valid JSON
+        run: |
+          for p in search.json es/search.json pt/search.json; do
+            curl -s "$SITE/$p?v=$RANDOM" -o idx.json
+            python3 -c "import json; print('$p', 'OK', len(json.load(open('idx.json'))))" || { echo "$p INVALID"; exit 1; }
+          done
+
+      - name: Share previews and the hidden page
+        run: |
+          for path in / /es/ /pt/band/ /music/beffect/ /es/songs/psicosis/; do
+            curl -s -A "facebookexternalhit/1.1" "$SITE$path" -o page.html
+            img=$(grep -o 'og:image" content="[^"]*' page.html | cut -d'"' -f3)
+            code=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$img")
+            echo "SHARE $path -> $img [$code]"
+          done
+          curl -s "$SITE/sitemap.xml" | grep -q kombat && echo "SITEMAP lists the hidden page" || echo "SITEMAP OK (no hidden page)"
+          curl -s "$SITE/es/kombat/" | grep -o '<meta name="robots"[^>]*>'
+
+      - name: In a browser
+        run: |
+          npm init -y >/dev/null && npm i -s playwright@1.49 >/dev/null && npx playwright install chromium >/dev/null
+          cat > check.js <<'JS'
+          const { chromium } = require('playwright');
+          const SITE = process.env.SITE;
+          (async () => {
+            const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+            const page = async (locale = 'en-US') => {
+              const p = await b.newPage({ viewport: { width: 1366, height: 800 }, locale });
+              p.on('pageerror', e => console.log('PAGEERROR', p.url(), e.message));
+              p.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', p.url(), m.text()); });
+              return p;
+            };
+            const go = async (p, u) => { await p.goto(SITE + u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now()); await p.waitForTimeout(5000); };
+
+            // A Spanish browser opening the English home goes to /es/
+            let p = await page('es-CL');
+            await go(p, '/');
+            console.log('LANGUAGE es-CL / ->', new URL(p.url()).pathname);
+
+            // Search, in each language
+            for (const u of ['/', '/es/', '/pt/music/']) {
+              await go(p, u);
+              await p.click('[data-search-open]'); await p.fill('[data-search-input]', 'origen'); await p.waitForTimeout(1500);
+              console.log('SEARCH', u, (await p.innerText('[data-search-results]')).replace(/\s+/g, ' ').slice(0, 90));
+            }
+
+            // Chaos Mode, the vinyl and the video filters
+            p = await page();
+            await go(p, '/'); await p.waitForTimeout(3000);  // after the home intro
+            console.log('CHAOS', await p.evaluate(() => [document.documentElement.classList.contains('chaos'), !!document.querySelector('canvas.chaos-world')]));
+            await go(p, '/music/un-nuevo-origen/');
+            console.log('VINYL', await p.evaluate(() => !!document.querySelector('.release-vinyl img')?.naturalWidth));
+            await go(p, '/gallery/');
+            await p.click('[data-filter=live]');
+            console.log('FILTERS live', await p.evaluate(() => [...document.querySelectorAll('[data-video-grid] figure')].filter(f => !f.hidden).length));
+
+            // The secret: the Konami code on a Spanish page opens the Spanish game
+            p = await page('es-CL');
+            await go(p, '/es/');
+            for (const k of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA']) await p.keyboard.press(k);
+            await p.waitForURL('**/es/kombat/**'); await p.waitForTimeout(2000);
+            await p.keyboard.press('Enter'); await p.waitForTimeout(400); await p.keyboard.press('Enter'); await p.waitForTimeout(400);
+            console.log('KOMBAT', new URL(p.url()).pathname, await p.evaluate(() => window.KombatDebug && KombatDebug.scene));
+            await b.close();
+          })();
+          JS
+          node check.js
