@@ -29,6 +29,8 @@ search: Search
 settings: Settings
 settings_theme: Theme
 settings_language: Language
+settings_chaos: Chaos Mode
+chaos_hint: 'Volcanic background (dark theme only)'
 search_placeholder: Songs, shows, bands, merch…
 search_none: Nothing found
 search_close: Close search

@@ -29,6 +29,8 @@ search: Buscar
 settings: Ajustes
 settings_theme: Tema
 settings_language: Idioma
+settings_chaos: Modo Caos
+chaos_hint: 'Fundo vulcânico (só no tema escuro)'
 search_placeholder: Músicas, shows, bandas, merch…
 search_none: Nada encontrado
 search_close: Fechar busca
