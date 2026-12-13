@@ -30,6 +30,7 @@ A switch in Settings draws a volcanic valley behind the page with WebGL (`assets
 
 Distributed under the [Apache License 2.0](LICENSE).
 
-Copyright (C) 2006 - 2026 Ley del Caos · Website by [Deivid Ignacio Parra (Deivid21)](https://deivid21.github.io)
+Copyright (C) 2006 - 2026 Ley del Caos\
+Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
 
 Band name, logo, photos and music are property of Ley del Caos and are not covered by this license.
