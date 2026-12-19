@@ -63,7 +63,7 @@ document.addEventListener('click', e => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 
-// ── Settings menu: theme, language, Contact and Legal ───
+// ── Settings menu: theme, Chaos Mode and language ───
 (() => {
   const btn = document.querySelector('[data-settings-toggle]');
   const panel = document.getElementById('settings-panel');

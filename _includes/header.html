@@ -14,9 +14,8 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 {%- endcomment -%}
-{% assign nav = "band,music,shows,gallery,merch" | split: "," %}
-{%- comment -%} Contact, Legal, theme and language live in the settings menu, to keep the bar light {%- endcomment -%}
-{% assign settings_links = "contact,legal" | split: "," %}
+{% assign nav = "band,music,shows,gallery,merch,contact,legal" | split: "," %}
+{%- comment -%} The theme, Chaos Mode and the language live in the settings menu {%- endcomment -%}
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="{{ lp | append: '/' | relative_url }}">
@@ -65,11 +64,6 @@
             {%- endfor %}
           </nav>
         </div>
-        {% for item in settings_links %}
-          {% capture item_url %}/{{ item }}/{% endcapture %}
-          {% capture item_key %}nav_{{ item }}{% endcapture %}
-          <a class="settings-link{% if path == item_url %} active{% endif %}" href="{{ lp | append: item_url | relative_url }}"{% if path == item_url %} aria-current="page"{% endif %}><span>{{ t[item_key] }}</span><span aria-hidden="true">→</span></a>
-        {% endfor %}
       </div>
     </div>
   </div>
