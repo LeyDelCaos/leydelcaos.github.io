@@ -1,6 +1,6 @@
 # Ley del Caos
 
-Source of [leydelcaos.github.io](https://leydelcaos.github.io), the official website of Ley del Caos, built with Jekyll and GitHub Pages.
+Source of [leydelcaos.com](https://leydelcaos.com), the official website of Ley del Caos, built with Jekyll and GitHub Pages.
 
 ## Local preview
 

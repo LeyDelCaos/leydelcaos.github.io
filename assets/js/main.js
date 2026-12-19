@@ -457,7 +457,7 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
 // ── A secret: the Konami code, or seven taps on the footer logo, opens Kombat of Chaos ──
 // The game lives in its own repository (LeyDelCaos/kombat-of-chaos), in the same languages.
 (() => {
-  const GAME = 'https://leydelcaos.github.io/kombat-of-chaos';
+  const GAME = 'https://leydelcaos.com/kombat-of-chaos';
   const d = document.documentElement;
   const prefix = ((d.dataset.langs || '').split(',').find(p => p.startsWith(d.dataset.pageLang + ':')) || ':').split(':')[1];
   const open = () => { location.href = GAME + prefix + '/'; };
