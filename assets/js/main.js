@@ -52,27 +52,40 @@ document.addEventListener('click', e => {
   paintBar();
 })();
 
-// ── Mobile menu ─────────────────────────────────────────
+// ── Side menu: opens from the right ─────────────────────
 (() => {
-  const btn = document.getElementById('menu-toggle');
-  const links = document.getElementById('nav-links');
-  if (!btn || !links) return;
-  const set = open => { links.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
-  btn.addEventListener('click', () => set(!links.classList.contains('open')));
-  links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  const menu = document.getElementById('site-menu');
+  const toggle = document.getElementById('menu-toggle');
+  const backdrop = document.querySelector('.menu-backdrop');
+  if (!menu || !toggle || !backdrop) return;
+  let closeTimer;
+  const open = () => {
+    clearTimeout(closeTimer);
+    menu.hidden = backdrop.hidden = false;
+    requestAnimationFrame(() => document.documentElement.classList.add('menu-open'));
+    toggle.setAttribute('aria-expanded', 'true');
+    menu.querySelector('.menu-links a')?.focus({ preventScroll: true });
+  };
+  const close = (focusBack = true) => {
+    if (menu.hidden) return;
+    document.documentElement.classList.remove('menu-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    closeTimer = setTimeout(() => { menu.hidden = backdrop.hidden = true; }, 250);
+    if (focusBack) toggle.focus({ preventScroll: true });
+  };
+  toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
+  document.querySelectorAll('[data-menu-close]').forEach(el => el.addEventListener('click', () => close()));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  menu.addEventListener('click', e => { if (e.target.closest('.menu-links a')) close(false); });
 })();
 
-// ── Settings menu: theme, language, Contact and Legal ───
+// ── Settings menu: theme, Chaos Mode and language ───
 (() => {
   const btn = document.querySelector('[data-settings-toggle]');
   const panel = document.getElementById('settings-panel');
   if (!btn || !panel) return;
   const set = open => { panel.hidden = !open; btn.setAttribute('aria-expanded', open); };
-  btn.addEventListener('click', () => {
-    set(panel.hidden);
-    document.getElementById('nav-links')?.classList.remove('open');
-  });
+  btn.addEventListener('click', () => set(panel.hidden));
   document.addEventListener('click', e => { if (!e.target.closest('.settings')) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
@@ -384,7 +397,6 @@ document.addEventListener('click', e => {
     box.setAttribute('aria-label', t('search'));
     box.hidden = false;
     document.documentElement.classList.add('search-open');
-    document.getElementById('nav-links')?.classList.remove('open');
     input.focus();
     input.select();
     load().then(render);
@@ -459,11 +471,7 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
 // Settings shows only where that's possible, and on iPhone/iPad it explains how to do it by hand.
 (() => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-  const buttons = document.querySelectorAll('[data-install]');
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (!buttons.length || standalone) return;
-
-  const show = on => buttons.forEach(b => { b.hidden = !on; });
   let toast, timer;
   const notify = key => {
     if (!toast) {
@@ -477,6 +485,10 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
     clearTimeout(timer);
     timer = setTimeout(() => toast.classList.remove('show'), 4000);
   };
+
+  const buttons = document.querySelectorAll('[data-install]');
+  if (!buttons.length || standalone) return;
+  const show = on => buttons.forEach(b => { b.hidden = !on; });
 
   let prompt = null;
   // Chrome, Edge, Samsung Internet…: keep the browser's install prompt for the button
