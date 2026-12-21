@@ -153,6 +153,23 @@ html[data-theme="light"] .theme-toggle .ic-light { display: block; }
 .switch[aria-checked="true"] span { transform: translateX(18px); background: var(--on-accent); }
 .switch:disabled { opacity: .4; cursor: not-allowed; }
 .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Install app (settings menu), shown only where the browser can install the site */
+.settings-install {
+  display: flex; align-items: center; gap: 10px; margin-top: 4px; padding: 10px 8px;
+  background: none; border: 0; border-top: 1px solid var(--border); color: var(--accent);
+  font: inherit; font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer;
+}
+.settings-install[hidden] { display: none; }
+.settings-install:hover { color: var(--accent-strong); }
+.settings-install svg { width: 18px; height: 18px; flex: none; }
+/* Short message at the bottom of the screen (install help) */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 60; max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 18px; background: var(--surface-highest); border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text); font-size: .9rem; text-align: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+  opacity: 0; transform: translate(-50%, 12px); transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .search-toggle svg { width: 16px; height: 16px; }
 .menu-toggle svg { width: 100%; height: 100%; }
 

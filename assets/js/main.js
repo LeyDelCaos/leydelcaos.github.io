@@ -476,3 +476,56 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
     if (taps >= 7) open();
   });
 })();
+
+// ── Install as an app ───────────────────────────────────
+// The service worker (sw.js) lets browsers offer installing; the "Install app" button in
+// Settings shows only where that's possible, and on iPhone/iPad it explains how to do it by hand.
+(() => {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  const buttons = document.querySelectorAll('[data-install]');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (!buttons.length || standalone) return;
+
+  const show = on => buttons.forEach(b => { b.hidden = !on; });
+  let toast, timer;
+  const notify = key => {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = t(key);
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 4000);
+  };
+
+  let prompt = null;
+  // Chrome, Edge, Samsung Internet…: keep the browser's install prompt for the button
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    prompt = e;
+    show(true);
+  });
+  window.addEventListener('appinstalled', () => {
+    prompt = null;
+    show(false);
+    notify('install_done');
+  });
+  // Safari on iPhone/iPad has no prompt: the button explains the Share menu instead
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) show(true);
+
+  buttons.forEach(b => b.addEventListener('click', async () => {
+    if (prompt) {
+      prompt.prompt();
+      const { outcome } = await prompt.userChoice;
+      if (outcome === 'accepted') show(false);
+      prompt = null;
+    } else if (ios) {
+      notify('install_ios');
+    }
+  }));
+})();

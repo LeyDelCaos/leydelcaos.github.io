@@ -64,6 +64,11 @@
             {%- endfor %}
           </nav>
         </div>
+        {%- comment -%} Shown by main.js only where the browser can install the site (or on iPhone/iPad, to explain how) {%- endcomment %}
+        <button class="settings-install" type="button" data-install hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3M10.5 18.5h3"/></svg>
+          {{ t.install_app }}
+        </button>
       </div>
     </div>
   </div>
