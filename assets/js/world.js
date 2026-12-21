@@ -45,7 +45,7 @@
   const VERTEX = 'attribute vec2 a_position; void main() { gl_Position = vec4(a_position, 0., 1.); }';
   const FRAGMENT = `
     precision highp float;
-    uniform vec2 u_resolution, u_mouse;
+    uniform vec2 u_resolution;
     uniform float u_time, u_scroll, u_chaos;
 
     float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -89,8 +89,8 @@
     void main() {
       vec2 uv = (2. * gl_FragCoord.xy - u_resolution) / u_resolution.y;
       float z = u_scroll * 49.;
-      vec3 ro = vec3(1.1 * sin(z * .064) + u_mouse.x * .22, 3.5 + .25 * sin(z * .085) + u_mouse.y * .10, z);
-      vec3 f = normalize(vec3(u_mouse.x * .13, .13 + u_mouse.y * .06, 1.));
+      vec3 ro = vec3(1.1 * sin(z * .064), 3.5 + .25 * sin(z * .085), z);
+      vec3 f = normalize(vec3(0., .13, 1.));
       vec3 r = normalize(cross(vec3(0, 1, 0), f)), up = cross(f, r);
       vec3 rd = normalize(f * 1.45 + r * uv.x + up * uv.y);
       vec3 atmosphere = sky(rd, ro);
@@ -153,7 +153,7 @@
 
   let gl = null, uniforms = null, failed = false, lost = false;
   let running = false, raf = 0, last = 0, time = 0;
-  let progress = 0, scroll = 0, mouse = [0, 0], smooth = [0, 0];
+  let progress = 0, scroll = 0;
   let heat = 0, scale = .85, frames = 0, sample = 0;
 
   function compile(type, src) {
@@ -181,7 +181,7 @@
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
       uniforms = {};
-      ['resolution', 'time', 'scroll', 'chaos', 'mouse'].forEach(n => { uniforms[n] = gl.getUniformLocation(program, 'u_' + n); });
+      ['resolution', 'time', 'scroll', 'chaos'].forEach(n => { uniforms[n] = gl.getUniformLocation(program, 'u_' + n); });
       return true;
     } catch (e) {
       console.warn('Chaos Mode off:', e.message);
@@ -205,7 +205,6 @@
     gl.uniform1f(uniforms.time, time);
     gl.uniform1f(uniforms.scroll, scroll);
     gl.uniform1f(uniforms.chaos, heat);
-    gl.uniform2f(uniforms.mouse, smooth[0], smooth[1]);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 
@@ -216,8 +215,6 @@
     time += dt;
     const k = 1 - Math.exp(-dt * 4);
     scroll += (progress - scroll) * k;
-    smooth[0] += (mouse[0] - smooth[0]) * k;
-    smooth[1] += (mouse[1] - smooth[1]) * k;
     heat += (1 - heat) * k * .5;  // the lava lights up over a few seconds
     render();
     // Lower the resolution while the device can't keep 24 frames per second
@@ -239,7 +236,7 @@
     if (show && !canvas.isConnected) { document.body.prepend(canvas); resize(); onScroll(); void canvas.offsetWidth; }  // reflow, so it fades in
     root.classList.toggle('chaos', show);
     if (!show || document.hidden) { stop(); return; }
-    if (reduced.matches) { stop(); heat = 1; scroll = progress; smooth = [0, 0]; render(); return; }
+    if (reduced.matches) { stop(); heat = 1; scroll = progress; render(); return; }
     if (!running) { running = true; last = 0; sample = 0; frames = 0; raf = requestAnimationFrame(tick); }
   }
   function stop() { running = false; cancelAnimationFrame(raf); }
@@ -251,7 +248,6 @@
 
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { resize(); onScroll(); if (!running) render(); }, { passive: true });
-  addEventListener('pointermove', e => { mouse = [(e.clientX / innerWidth - .5) * 2, (.5 - e.clientY / innerHeight) * 2]; }, { passive: true });
   document.addEventListener('visibilitychange', update);
   reduced.addEventListener('change', update);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; update(); });
