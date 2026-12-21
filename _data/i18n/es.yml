@@ -37,6 +37,8 @@ chaos_hint: 'Fondo volcánico (solo en tema oscuro)'
 install_app: Instalar app
 install_ios: 'Para instalarla, toca Compartir y luego “Agregar a inicio”.'
 install_done: ¡App instalada!
+install_kombat: Instalar el juego
+install_game_browser: Para instalar el juego, abre leydelcaos.com en tu navegador.
 search_placeholder: Canciones, eventos, bandas, merch…
 search_none: No se encontró nada
 search_close: Cerrar búsqueda

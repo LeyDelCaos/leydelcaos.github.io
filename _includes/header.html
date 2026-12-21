@@ -97,6 +97,8 @@
         {%- capture icon %}menu-icons/{{ item }}.svg{% endcapture %}
         {%- if item == "kombat" %}
     <a href="{{ kombat_url }}">{% include {{ icon }} %}<span>Kombat of Chaos</span></a>
+    {%- comment -%} Opens the game on its own Install app (only the game can install itself); main.js hands it to the browser inside the installed site {%- endcomment %}
+    <a href="{{ kombat_url }}?install" data-install-game>{% include menu-icons/install.svg %}<span>{{ t.install_kombat }}</span></a>
         {%- else %}
           {%- capture item_url %}/{{ item }}/{% endcapture %}
           {%- capture item_key %}nav_{{ item }}{% endcapture %}

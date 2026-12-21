@@ -37,6 +37,8 @@ chaos_hint: 'Volcanic background (dark theme only)'
 install_app: Install app
 install_ios: 'To install it, tap Share and then “Add to Home Screen”.'
 install_done: App installed!
+install_kombat: Install the game
+install_game_browser: To install the game, open leydelcaos.com in your browser.
 search_placeholder: Songs, shows, bands, merch…
 search_none: Nothing found
 search_close: Close search

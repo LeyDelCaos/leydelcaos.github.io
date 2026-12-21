@@ -494,11 +494,7 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
 // Settings shows only where that's possible, and on iPhone/iPad it explains how to do it by hand.
 (() => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-  const buttons = document.querySelectorAll('[data-install]');
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (!buttons.length || standalone) return;
-
-  const show = on => buttons.forEach(b => { b.hidden = !on; });
   let toast, timer;
   const notify = key => {
     if (!toast) {
@@ -512,6 +508,26 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
     clearTimeout(timer);
     timer = setTimeout(() => toast.classList.remove('show'), 4000);
   };
+
+  // "Install the game" (side menu) opens Kombat of Chaos on its own Install app. Inside the
+  // installed site the game would open in the site's window, where it can't be installed, so
+  // Android hands it to the browser and other systems say to open it there.
+  if (standalone) {
+    document.querySelectorAll('[data-install-game]').forEach(link => link.addEventListener('click', e => {
+      e.preventDefault();
+      if (/android/i.test(navigator.userAgent)) {
+        const url = new URL(link.href);
+        location.href = 'intent://' + url.host + url.pathname + url.search
+          + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url.href) + ';end';
+      } else {
+        notify('install_game_browser');
+      }
+    }));
+  }
+
+  const buttons = document.querySelectorAll('[data-install]');
+  if (!buttons.length || standalone) return;
+  const show = on => buttons.forEach(b => { b.hidden = !on; });
 
   let prompt = null;
   // Chrome, Edge, Samsung Internet…: keep the browser's install prompt for the button
