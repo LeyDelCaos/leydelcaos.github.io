@@ -1,0 +1,57 @@
+---
+layout: null
+---
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign L = site.data.languages[page.lang] -%}
+<!doctype html>
+<html lang="{{ L.html }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d0b0b">
+  <title>{{ t.offline_title }} · {{ site.title }}</title>
+  {%- comment -%}
+    Saved by sw.js and shown in place of a page that can't be reached, so it needs nothing from
+    the network: the styles are inline and the logo comes from the same cache.
+  {%- endcomment %}
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+      background: radial-gradient(circle at 50% 35%, #3a0d0f 0%, #0d0b0b max(55vmin, 300px)); color: #f2eaea;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+    main { max-width: 440px; }
+    img { width: min(320px, 80vw); height: auto; }
+    h1 { margin: 26px 0 8px; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 2rem; letter-spacing: .03em; text-transform: uppercase; }
+    p { margin: 0; color: #a89c9c; line-height: 1.55; }
+    a { display: inline-block; margin-top: 26px; padding: 12px 28px; border-radius: 4px; background: #e0262b; color: #fff;
+      font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+    a:hover { background: #ff3b3f; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="{{ '/assets/img/logo-original.webp' | relative_url }}" alt="Ley del Caos" width="1000" height="390">
+    <h1>{{ t.offline_title }}</h1>
+    <p>{{ t.offline_text }}</p>
+    <a href="">{{ t.offline_retry }}</a>
+  </main>
+</body>
+</html>

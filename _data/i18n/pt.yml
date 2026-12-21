@@ -31,6 +31,9 @@ settings_theme: Tema
 settings_language: Idioma
 settings_chaos: Modo Caos
 chaos_hint: 'Fundo vulcânico (só no tema escuro)'
+install_app: Instalar app
+install_ios: 'Para instalar, toque em Compartilhar e depois em “Adicionar à Tela de Início”.'
+install_done: App instalado!
 search_placeholder: Músicas, shows, bandas, merch…
 search_none: Nada encontrado
 search_close: Fechar busca
@@ -140,6 +143,9 @@ merch_lead: Merch oficial. Vista o caos.
 notfound_title: Perdido no caos
 notfound_text: Esta página não existe ou foi movida.
 go_home: Ir para o início
+offline_title: Sem conexão
+offline_text: Esta página precisa de internet. Verifique sua conexão e tente de novo.
+offline_retry: Tentar de novo
 released_on: Lançado em %day% de %month% de %year%
 remastered_in: Remasterizado em %year%
 track_of: Faixa %n% de

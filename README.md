@@ -26,6 +26,10 @@ The site is in English, Spanish and Portuguese (Brazil), each at its own address
 
 A switch in Settings draws a volcanic valley behind the page with WebGL (`assets/js/world.js`, no libraries). It starts on for desktops and off for phones, never runs in the light theme, waits for the home intro, shows a still frame to visitors who asked for reduced motion, and stops while the tab is hidden. The scene is based on Rafael Oteiza's ([RafaOteiza](https://github.com/RafaOteiza)) "Inferno World" page, used with his permission.
 
+## Install as an app
+
+The site can be installed as an app (`manifest.webmanifest`). `sw.js` doesn't cache the site, so pages always load fresh; it only keeps an offline page in each language (`_layouts/offline.html`) to show when a page can't be reached, which is what lets browsers offer installing. The Install app button in Settings shows only where the browser can install, and on iPhone and iPad it explains the Share menu. Kombat of Chaos has its own worker under `/kombat-of-chaos/`.
+
 ## License
 
 Distributed under the [Apache License 2.0](LICENSE).

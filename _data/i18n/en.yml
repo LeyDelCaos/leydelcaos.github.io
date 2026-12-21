@@ -31,6 +31,9 @@ settings_theme: Theme
 settings_language: Language
 settings_chaos: Chaos Mode
 chaos_hint: 'Volcanic background (dark theme only)'
+install_app: Install app
+install_ios: 'To install it, tap Share and then “Add to Home Screen”.'
+install_done: App installed!
 search_placeholder: Songs, shows, bands, merch…
 search_none: Nothing found
 search_close: Close search
@@ -140,6 +143,9 @@ merch_lead: Official merch. Wear the chaos.
 notfound_title: Lost in the chaos
 notfound_text: This page doesn't exist or was moved.
 go_home: Go home
+offline_title: You're offline
+offline_text: This page needs an internet connection. Check your connection and try again.
+offline_retry: Try again
 released_on: Released %month% %day%, %year%
 remastered_in: Remastered in %year%
 track_of: Track %n% of
