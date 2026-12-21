@@ -52,15 +52,31 @@ document.addEventListener('click', e => {
   paintBar();
 })();
 
-// ── Mobile menu ─────────────────────────────────────────
+// ── Side menu: opens from the right ─────────────────────
 (() => {
-  const btn = document.getElementById('menu-toggle');
-  const links = document.getElementById('nav-links');
-  if (!btn || !links) return;
-  const set = open => { links.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
-  btn.addEventListener('click', () => set(!links.classList.contains('open')));
-  links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  const menu = document.getElementById('site-menu');
+  const toggle = document.getElementById('menu-toggle');
+  const backdrop = document.querySelector('.menu-backdrop');
+  if (!menu || !toggle || !backdrop) return;
+  let closeTimer;
+  const open = () => {
+    clearTimeout(closeTimer);
+    menu.hidden = backdrop.hidden = false;
+    requestAnimationFrame(() => document.documentElement.classList.add('menu-open'));
+    toggle.setAttribute('aria-expanded', 'true');
+    menu.querySelector('.menu-links a')?.focus({ preventScroll: true });
+  };
+  const close = (focusBack = true) => {
+    if (menu.hidden) return;
+    document.documentElement.classList.remove('menu-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    closeTimer = setTimeout(() => { menu.hidden = backdrop.hidden = true; }, 250);
+    if (focusBack) toggle.focus({ preventScroll: true });
+  };
+  toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
+  document.querySelectorAll('[data-menu-close]').forEach(el => el.addEventListener('click', () => close()));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  menu.addEventListener('click', e => { if (e.target.closest('.menu-links a')) close(false); });
 })();
 
 // ── Settings menu: theme, Chaos Mode and language ───
@@ -69,10 +85,7 @@ document.addEventListener('click', e => {
   const panel = document.getElementById('settings-panel');
   if (!btn || !panel) return;
   const set = open => { panel.hidden = !open; btn.setAttribute('aria-expanded', open); };
-  btn.addEventListener('click', () => {
-    set(panel.hidden);
-    document.getElementById('nav-links')?.classList.remove('open');
-  });
+  btn.addEventListener('click', () => set(panel.hidden));
   document.addEventListener('click', e => { if (!e.target.closest('.settings')) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
@@ -384,7 +397,6 @@ document.addEventListener('click', e => {
     box.setAttribute('aria-label', t('search'));
     box.hidden = false;
     document.documentElement.classList.add('search-open');
-    document.getElementById('nav-links')?.classList.remove('open');
     input.focus();
     input.select();
     load().then(render);
@@ -454,7 +466,7 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
   setTimeout(() => { label.textContent = t('buy_instagram'); }, 4000);
 }));
 
-// ── A secret: the Konami code, or seven taps on the footer logo, opens Kombat of Chaos ──
+// ── Kombat of Chaos: besides its link in the menu, the Konami code or seven taps on the footer logo open it ──
 // The game lives in its own repository (LeyDelCaos/kombat-of-chaos), in the same languages.
 (() => {
   const GAME = 'https://leydelcaos.com/kombat-of-chaos';

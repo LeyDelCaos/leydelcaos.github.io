@@ -14,19 +14,19 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 {%- endcomment -%}
-{% assign nav = "band,music,shows,gallery,merch,contact,legal" | split: "," %}
-{%- comment -%} The theme, Chaos Mode and the language live in the settings menu {%- endcomment -%}
+{%- comment -%}
+  The top bar keeps the main sections; everything, those included, is in the side menu, which is
+  the only navigation on phones. The theme, Chaos Mode and the language live in the settings menu.
+{%- endcomment -%}
+{% assign nav = "band,music,merch,contact" | split: "," %}
+{%- assign kombat_url = '/kombat-of-chaos' | append: lp | append: '/' | relative_url -%}
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="{{ lp | append: '/' | relative_url }}">
       <img src="{{ '/assets/img/isologo.png' | relative_url }}" alt="" width="36" height="36">
       <span>{{ site.title }}</span>
     </a>
-    <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <span class="sr-only">{{ t.nav_menu }}</span>
-    </button>
-    <nav id="nav-links" class="nav-links">
+    <nav class="nav-links" aria-label="{{ t.nav_menu }}">
       {% for item in nav %}
         {% capture item_url %}/{{ item }}/{% endcapture %}
         {% capture item_key %}nav_{{ item }}{% endcapture %}
@@ -71,5 +71,38 @@
         </button>
       </div>
     </div>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" title="{{ t.nav_menu }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="sr-only">{{ t.nav_menu }}</span>
+    </button>
   </div>
 </header>
+{%- comment -%} Side menu: slides in from the right, as on Deivid21.dev {%- endcomment %}
+{%- assign groups = "band,music,shows,gallery|merch,kombat|contact,legal" | split: "|" %}
+<div class="menu-backdrop" data-menu-close hidden></div>
+<aside id="site-menu" class="site-menu" aria-label="{{ t.nav_menu }}" hidden>
+  <div class="menu-head">
+    <span class="menu-title">{{ t.nav_menu }}</span>
+    <button class="menu-close" type="button" data-menu-close aria-label="{{ t.menu_close }}" title="{{ t.menu_close }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="menu-links">
+    {%- for group in groups %}
+      {%- if forloop.index == 1 %}<p class="menu-section">{{ t.menu_band }}</p>
+      {%- elsif forloop.index == 2 %}<p class="menu-section">{{ t.menu_more }}</p>
+      {%- else %}<hr>{% endif %}
+      {%- assign items = group | split: "," %}
+      {%- for item in items %}
+        {%- capture icon %}menu-icons/{{ item }}.svg{% endcapture %}
+        {%- if item == "kombat" %}
+    <a href="{{ kombat_url }}">{% include {{ icon }} %}<span>Kombat of Chaos</span></a>
+        {%- else %}
+          {%- capture item_url %}/{{ item }}/{% endcapture %}
+          {%- capture item_key %}nav_{{ item }}{% endcapture %}
+    <a href="{{ lp | append: item_url | relative_url }}" {% if path == item_url %}class="active" aria-current="page"{% endif %}>{% include {{ icon }} %}<span>{{ t[item_key] }}</span></a>
+        {%- endif %}
+      {%- endfor %}
+    {%- endfor %}
+  </nav>
+</aside>
