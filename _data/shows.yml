@@ -347,47 +347,42 @@
   venue: Bar Óxido
   address: Purísima 282, Recoleta
   city: Santiago, RM, Chile
-  time: "16:00"
-  presale: "$6.000 CLP"
-  price: "$7.000 CLP"
   flyer: shows/2026-12-20-surdeathcore-og-night.webp
   more_flyers: [shows/2026-12-20-surdeathcore-og-night-ley-del-caos.webp]
-  tickets: "https://www.passline.com/eventos/surdeathcore-ognight"
-  sold_out: false
+  tickets: ""
   about: >-
-    A historic afternoon for Chilean deathcore. Bar Óxido hosts a gathering of brutality,
+    A historic afternoon for Chilean deathcore. Bar Óxido hosted a gathering of brutality,
     nostalgia and underground energy: a celebration of the old school and of the bands
     that keep the essence of extreme music alive.
   about_es: >-
-    ¡Una tarde histórica para el deathcore nacional! Bar Óxido será el punto de encuentro
-    para una jornada cargada de brutalidad, nostalgia y energía underground. Una celebración
-    de la vieja escuela y de las bandas que mantienen viva la esencia del sonido extremo.
+    Una tarde histórica para el deathcore nacional. Bar Óxido fue el punto de encuentro de
+    una jornada cargada de brutalidad, nostalgia y energía underground: una celebración de
+    la vieja escuela y de las bandas que mantienen viva la esencia del sonido extremo.
   about_pt: >-
-    Uma tarde histórica para o deathcore chileno! O Bar Óxido será o ponto de encontro de
-    uma jornada carregada de brutalidade, nostalgia e energia underground. Uma celebração da
+    Uma tarde histórica para o deathcore chileno. O Bar Óxido foi o ponto de encontro de
+    uma jornada carregada de brutalidade, nostalgia e energia underground: uma celebração da
     velha escola e das bandas que mantêm viva a essência do som extremo.
   lineup:
     - name: Betrayal Devours Cowards
-      note: Celebrating 16 years, with all the brutality they're known for
-      note_es: Celebrando sus 16 años de trayectoria, con toda la brutalidad que los caracteriza
-      note_pt: Comemorando seus 16 anos de trajetória, com toda a brutalidade que os caracteriza
+      note: Celebrated 16 years, with all the brutality they're known for
+      note_es: Celebró sus 16 años de trayectoria, con toda la brutalidad que los caracteriza
+      note_pt: Comemorou seus 16 anos de trajetória, com toda a brutalidade que os caracteriza
     - name: Duciel
-      note: Special reunion show, a chance to hear them live once again
-      note_es: Regresa con un show especial de reunión, una oportunidad imperdible
-      note_pt: Volta com um show especial de reunião, uma chance imperdível
+      note: Came back with a special reunion show
+      note_es: Regresó con un show especial de reunión
+      note_pt: Voltou com um show especial de reunião
     - name: Ley del Caos
-      note: Playing our classic EP Beffect (2008) to bring back the rawness of an era
-      note_es: Interpretando nuestro clásico EP Beffect (2008) para revivir la crudeza de una época
-      note_pt: Tocando nosso clássico EP Beffect (2008) para reviver a crueza de uma época
+      note: Played our classic EP Beffect (2008) to bring back the rawness of an era
+      note_es: Interpretamos nuestro clásico EP Beffect (2008) para revivir la crudeza de una época
+      note_pt: Tocamos nosso clássico EP Beffect (2008) para reviver a crueza de uma época
     - name: 303 ROUNDZ
-      note: New blood from La Serena! Coming down from the north of the country to join the night, bringing new connections, energy and brutality to the underground
-      note_es: ¡Nueva sangre desde La Serena! Llegando desde el norte del país para sumarse a esta velada, aportando nuevas conexiones, energía y brutalidad al underground
-      note_pt: Sangue novo de La Serena! Chegando do norte do país para somar a esta noite, trazendo novas conexões, energia e brutalidade ao underground
+      note: New blood from La Serena, down from the north of the country with new connections, energy and brutality for the underground
+      note_es: Sangre nueva desde La Serena, que llegó del norte del país con nuevas conexiones, energía y brutalidad para el underground
+      note_pt: Sangue novo de La Serena, que veio do norte do país com novas conexões, energia e brutalidade para o underground
     - name: Own Omnipresence
-      note: Joining the day with their classics, back on stage after a short break
-      note_es: Sumándose a esta jornada de rock con sus clásicos, volviendo a los escenarios después de una pequeña pausa
-      note_pt: Somando-se a esta jornada de rock com seus clássicos, de volta aos palcos depois de uma pequena pausa
-
+      note: Back on stage with their classics after a short break
+      note_es: Volvió a los escenarios con sus clásicos después de una pequeña pausa
+      note_pt: Voltou aos palcos com seus clássicos depois de uma pequena pausa
 - date: 2027-01-22
   name: Discopatia Fest
   note: Benefit show for Rubén's spine surgery
