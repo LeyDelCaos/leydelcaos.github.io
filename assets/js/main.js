@@ -466,6 +466,19 @@ document.querySelectorAll('[data-merch-order]').forEach(btn => btn.addEventListe
   setTimeout(() => { label.textContent = t('buy_instagram'); }, 4000);
 }));
 
+// ── A secret: seven taps in a row on the footer logo open Kombat of Chaos ──
+// The game lives in its own repository (LeyDelCaos/kombat-of-chaos), in the same languages.
+(() => {
+  const { langs = '', pageLang } = document.documentElement.dataset;
+  const prefix = (langs.split(',').find(p => p.startsWith(pageLang + ':')) || ':').split(':')[1];
+  let taps = 0, last = 0;
+  document.querySelector('.footer-logo')?.addEventListener('click', () => {
+    const now = Date.now();
+    taps = now - last < 600 ? taps + 1 : 1; last = now;
+    if (taps >= 7) location.href = 'https://leydelcaos.com/kombat-of-chaos' + prefix + '/';
+  });
+})();
+
 // ── Install as an app ───────────────────────────────────
 // The service worker (sw.js) lets browsers offer installing; the "Install app" button in
 // Settings shows only where that's possible, and on iPhone/iPad it explains how to do it by hand.
