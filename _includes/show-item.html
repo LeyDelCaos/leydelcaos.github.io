@@ -16,6 +16,7 @@
 {%- endcomment -%}
 {%- comment -%}
   Usage: {% include show-item.html show=s %}
+  home=true: on the home page, where the first show of the list is featured in big
   main.js moves shows whose date has passed to the past list.
 {%- endcomment -%}
 {% assign s = include.show %}
@@ -41,11 +42,12 @@
     {% assign flyer_thumb = flyer | replace: '.webp', '-thumb.webp' %}
     {%- comment -%} Opens the "More info" panel (main.js); without JS it opens the full flyer {%- endcomment %}
     <a class="show-flyer" href="{{ flyer | relative_url }}" target="_blank" rel="noopener" data-show-toggle aria-controls="{{ details_id }}" aria-expanded="false">
-      <img src="{{ flyer_thumb | relative_url }}" alt="{{ show_name }} {{ t.flyer_alt }}" width="120" height="155" loading="lazy">
+      <img src="{{ flyer_thumb | relative_url }}" alt="{{ show_name }} {{ t.flyer_alt }}" width="120" height="155" loading="lazy"{% if include.home %} srcset="{{ flyer_thumb | relative_url }} 320w, {{ flyer | relative_url }} 1200w" sizes="(max-width: 700px) 90vw, 340px"{% endif %}>
       <span class="show-flyer-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
     </a>
   {% endif %}
   <div class="show-info">
+    {% if include.home %}<span class="tag show-next">{{ t.next_show }}</span>{% endif %}
     {% capture show_link %}/shows/#{{ show_id }}{% endcapture %}
     <h3>{{ s.name | default: s.venue }} {% include copy-link.html href=show_link %}</h3>
     {% if s.note %}<p class="show-note">{% include tx.html o=s f="note" %}</p>{% endif %}

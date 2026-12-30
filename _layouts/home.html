@@ -17,7 +17,7 @@ layout: default
   See the License for the specific language governing permissions and
   limitations under the License.
 {%- endcomment -%}
-{%- comment -%} Home page (/, /es/, /pt/): hero, anniversary, upcoming shows and discography. {%- endcomment -%}
+{%- comment -%} Home page (/, /es/, /pt/): hero, anniversary, upcoming shows, merch, discography and gallery. {%- endcomment -%}
 {% include lang.html %}
 {%- comment -%} Intro: the logo opens big and shrinks into the hero logo (boot.js + main.js) {%- endcomment %}
 <div class="intro-overlay" data-intro aria-hidden="true">
@@ -65,17 +65,49 @@ layout: default
   <div class="container">
     <div class="section-head">
       <h2>{{ t.upcoming_shows }}</h2>
-      <a href="{{ lp | append: '/shows/' | relative_url }}">{{ t.all_shows }}</a>
     </div>
     {% assign shows = site.data.shows | sort: "date" %}
-    <ul class="shows" data-shows="upcoming" data-limit="3">
-      {% for s in shows %}{% include show-item.html show=s %}{% endfor %}
+    <ul class="shows shows-home" data-shows="upcoming" data-limit="3">
+      {% for s in shows %}{% include show-item.html show=s home=true %}{% endfor %}
     </ul>
     <p class="empty" data-shows-empty hidden>{{ t.no_shows }}</p>
+
+    {%- comment -%} Banner to the shows page, with the flyers of the latest past shows {%- endcomment %}
+    {% assign today = 'now' | date: '%Y%m%d' | plus: 0 %}
+    {% assign past_flyers = 0 %}
+    <a class="more-banner" href="{{ lp | append: '/shows/' | relative_url }}">
+      <span class="more-banner-covers" aria-hidden="true">
+        {% for s in shows reversed %}
+          {% assign show_day = s.date | date: '%Y%m%d' | plus: 0 %}
+          {% if show_day < today and s.flyer and past_flyers < 3 %}
+            {% assign past_flyers = past_flyers | plus: 1 %}<img src="{{ '/assets/img/' | append: s.flyer | replace: '.webp', '-thumb.webp' | relative_url }}" alt="" width="320" height="411" loading="lazy">
+          {% endif %}
+        {% endfor %}
+      </span>
+      <strong class="more-banner-title">{{ t.all_shows }}</strong>
+      <span class="btn">{{ t.show_more }}</span>
+    </a>
   </div>
 </section>
 
-{%- comment -%} Discography: the newest release featured, then the rest, newest first {%- endcomment -%}
+{%- comment -%} Merch: one card to the merch page, not its items; it mentions the presale while there is one {%- endcomment %}
+{% assign on_presale = site.data.merch | where_exp: "item", "item.presale" %}
+<section class="section">
+  <div class="container">
+    <a class="merch-card" href="{{ lp | append: '/merch/' | relative_url }}">
+      <span class="merch-card-word" aria-hidden="true">Merch</span>
+      <span class="merch-card-text">
+        <span class="merch-card-label">{{ t.merch_official }}</span>
+        <strong>{{ t.merch_slogan }}</strong>
+        {% if on_presale.size > 0 %}<span class="merch-card-note">{{ t.merch_presale_note }}</span>{% endif %}
+        <span class="btn">{{ t.see_merch }}</span>
+      </span>
+      <img src="{{ '/assets/img/merch/home-banner.webp' | relative_url }}" alt="" width="1000" height="609" loading="lazy">
+    </a>
+  </div>
+</section>
+
+{%- comment -%} Discography: the newest release featured, the four before it (newest first) and a banner to the rest {%- endcomment -%}
 {% assign releases = releases | sort: "date" | reverse %}
 {% assign latest = releases | first %}
 {% if latest %}
@@ -83,7 +115,6 @@ layout: default
   <div class="container">
     <div class="section-head">
       <h2>{{ t.discography }}</h2>
-      <a href="{{ lp | append: '/music/' | relative_url }}">{{ t.all_music }}</a>
     </div>
 
     <article class="release-featured">
@@ -105,9 +136,9 @@ layout: default
     </article>
 
     {% if releases.size > 1 %}
-    <p class="discography-label">{{ t.earlier_releases }}</p>
+    <p class="home-label">{{ t.earlier_releases }}</p>
     <div class="discography">
-      {% for r in releases offset: 1 limit: 6 %}
+      {% for r in releases offset: 1 limit: 4 %}
         {% assign r_cover = r.cover_small | default: r.cover %}
         <a class="disc-item" href="{{ lp | append: r.url | relative_url }}">
           <img src="{{ '/assets/img/' | append: r_cover | relative_url }}" alt="{{ r.title }} {{ t.cover_alt }}" width="480" height="480" loading="lazy">
@@ -117,6 +148,47 @@ layout: default
       {% endfor %}
     </div>
     {% endif %}
+
+    {%- comment -%} Banner to the music page, with the covers that didn't fit above {%- endcomment %}
+    <a class="more-banner" href="{{ lp | append: '/music/' | relative_url }}">
+      {% if releases.size > 5 %}
+      <span class="more-banner-covers" aria-hidden="true">
+        {% for r in releases offset: 5 limit: 3 %}{% assign r_cover = r.cover_small | default: r.cover %}<img src="{{ '/assets/img/' | append: r_cover | relative_url }}" alt="" width="480" height="480" loading="lazy">{% endfor %}
+      </span>
+      {% endif %}
+      <strong class="more-banner-title">{{ t.full_discography }}</strong>
+      <span class="btn">{{ t.all_music }}</span>
+    </a>
+  </div>
+</section>
+{% endif %}
+
+{%- comment -%} Gallery: the newest photos and music videos, and a banner to the rest {%- endcomment %}
+{% if site.data.gallery.size > 0 %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{ t.nav_gallery }}</h2>
+    </div>
+    <p class="home-label">{{ t.latest_photos }}</p>
+    <div class="gallery home-media">
+      {% for p in site.data.gallery limit: 3 %}
+        {% include gallery-item.html item=p index=forloop.index %}
+      {% endfor %}
+    </div>
+    <p class="home-label">{{ t.latest_videos }}</p>
+    <div class="video-gallery home-media">
+      {% for v in site.data.videos.music limit: 3 %}
+        {% include video-thumb.html video=v no_release=true %}
+      {% endfor %}
+    </div>
+    <a class="more-banner" href="{{ lp | append: '/gallery/' | relative_url }}">
+      <span class="more-banner-covers" aria-hidden="true">
+        {% for p in site.data.gallery offset: 3 limit: 3 %}{% assign thumb = p.thumb | default: p.src %}<img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="" width="600" height="600" loading="lazy">{% endfor %}
+      </span>
+      <strong class="more-banner-title">{{ t.full_gallery }}</strong>
+      <span class="btn">{{ t.show_more }}</span>
+    </a>
   </div>
 </section>
 {% endif %}
