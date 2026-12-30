@@ -42,6 +42,7 @@ layout: default
         <div class="card-body">
           <h3>{{ item_name }}</h3>
           {% if item.price != "" %}<p class="price">{{ item.price }}</p>{% endif %}
+          {% if item.presale %}<p class="merch-presale"><span>{{ t.presale }}</span> <strong>{{ item.presale }}</strong></p>{% endif %}
           {% if item.sizes %}
           <label class="merch-size"><span>{{ t.size }}</span>
             <select data-merch-size>

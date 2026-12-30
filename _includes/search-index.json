@@ -59,7 +59,9 @@
 {%- comment -%} Merch {%- endcomment -%}
 {%- for item in site.data.merch -%}
   {%- capture item_name %}{% include tx.html o=item f="name" %}{% endcapture -%}
-,{"k":"merch","t":{{ item_name | jsonify }},"s":{{ item.price | default: t.coming_soon | jsonify }},"u":{{ lp | append: '/merch/' | relative_url | jsonify }},"x":{{ item.sizes | join: ' ' | append: ' merch t-shirt polera camiseta cd disco' | jsonify }}}
+  {%- assign item_price = item.price | default: t.coming_soon -%}
+  {%- if item.presale %}{% assign item_price = t.presale | append: ' ' | append: item.presale %}{% endif -%}
+,{"k":"merch","t":{{ item_name | jsonify }},"s":{{ item_price | jsonify }},"u":{{ lp | append: '/merch/' | relative_url | jsonify }},"x":{{ item.sizes | join: ' ' | append: ' merch t-shirt polera camiseta cd disco' | jsonify }}}
 {%- endfor -%}
 
 {%- comment -%} Band members {%- endcomment -%}

@@ -17,6 +17,7 @@
 
 # Merch items, sold by direct message on Instagram (site.merch_instagram in _config.yml).
 # name / name_es / name_pt · price: shown as written (e.g. "$6.000 CLP")
+# presale: presale price, in its own box above "Coming soon"; remove it once the item is on sale (optional)
 # image: path under /assets/img/ (leave empty to show a placeholder)
 # sizes: list of sizes to choose from (optional) · size: the one selected by default
 # sizes_soon: sizes shown as "Coming soon", not selectable yet (optional)
@@ -40,17 +41,20 @@
   name_es: Polera Posesión Infernal
   name_pt: Camiseta Posesión Infernal
   price: ""
+  presale: "$10.000 CLP"
   image: merch/polera-posesion-infernal.webp
   available: false
 - name: Posesión Infernal T-shirt 2
   name_es: Polera Posesión Infernal 2
   name_pt: Camiseta Posesión Infernal 2
   price: ""
+  presale: "$10.000 CLP"
   image: merch/polera-posesion-infernal-2.webp
   available: false
 - name: Ley del Caos T-shirt
   name_es: Polera Ley del Caos
   name_pt: Camiseta Ley del Caos
   price: ""
+  presale: "$10.000 CLP"
   image: merch/polera-ley-del-caos.webp
   available: false
