@@ -60,6 +60,7 @@ body {
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;  /* short pages keep the footer at the bottom */
 }
 /* Chaos Mode (world.js): the volcanic scene sits behind the page, which turns see-through */
 .chaos-world { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
@@ -82,7 +83,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppe
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-main { min-height: 70vh; padding-bottom: 80px; }
+main { flex: 1 0 auto; width: 100%; padding-bottom: 80px; }
 
 /* ── Header ─────────────────────────────────────────── */
 .site-header {
@@ -799,7 +800,24 @@ a.card:hover { transform: translateY(-2px); }
 .placeholder { display: grid; place-items: center; aspect-ratio: 1; background: repeating-linear-gradient(45deg, var(--surface-high) 0 12px, var(--surface) 12px 24px); color: var(--muted); font-family: var(--display); font-size: 1.2rem; text-transform: uppercase; }
 
 /* ── Footer ─────────────────────────────────────────── */
-.site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 40px 0; }
+/* Embers glowing under the black: plain gradients, so nothing to load or blur while scrolling.
+   It stays dark on the light theme too, so the white logo and the glow read well. */
+.site-footer {
+  --text: #f2eaea; --muted: #cfc4c4; --accent: #e0262b; --accent-strong: #ff3b3f; --logo-filter: invert(0);
+  padding: 56px 0 64px; color: var(--text);
+  background:
+    radial-gradient(60% 90% at 20% 115%, rgba(224, 38, 43, .55), transparent),
+    radial-gradient(45% 80% at 75% 120%, rgba(255, 90, 30, .4), transparent),
+    #0d0b0b;
+}
+/* Chaos Mode: fades in over the volcanic scene instead of covering it */
+html.chaos .site-footer {
+  background:
+    radial-gradient(60% 90% at 20% 115%, rgba(224, 38, 43, .3), transparent),
+    linear-gradient(to bottom, transparent, rgba(13, 11, 11, .75) 45%);
+}
+.footer-inner p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent-strong); text-underline-offset: 3px; }
+.footer-inner p a:hover { color: #fff; text-decoration-thickness: 2px; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .footer-inner p { margin: 0 0 4px; }
 .footer-logo { display: block; width: 220px; height: auto; margin-bottom: 12px; filter: var(--logo-filter); }
