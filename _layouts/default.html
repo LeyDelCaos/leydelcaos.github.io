@@ -32,7 +32,9 @@
   {% include search.html %}
   {%- comment -%} Interface text of this page's language, for main.js {%- endcomment %}
   <script id="i18n-data" type="application/json">{{ t | jsonify }}</script>
+  {%- if site.chaos_mode %}
   <script src="{{ '/assets/js/world.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- endif %}
   <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

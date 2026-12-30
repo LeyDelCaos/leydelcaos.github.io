@@ -24,6 +24,8 @@ The site is in English, Spanish and Portuguese (Brazil), each at its own address
 
 ## Chaos Mode
 
+Hidden for now, as it isn't stable on every device: set `chaos_mode: true` in `_config.yml` to bring it back.
+
 A switch in Settings draws a volcanic valley behind the page with WebGL (`assets/js/world.js`, no libraries). It starts on for desktops and off for phones, never runs in the light theme, waits for the home intro, shows a still frame to visitors who asked for reduced motion, and stops while the tab is hidden. The scene is based on Rafael Oteiza's ([RafaOteiza](https://github.com/RafaOteiza)) "Inferno World" page, used with his permission.
 
 ## Install as an app

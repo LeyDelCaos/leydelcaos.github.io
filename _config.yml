@@ -66,6 +66,9 @@ video:
 # Instagram account that takes merch orders by direct message
 merch_instagram: leydelcaosmetal
 
+# Chaos Mode, the volcanic background (assets/js/world.js): false hides its switch and never loads it
+chaos_mode: false
+
 contact:
   email: "contact@leydelcaos.com"
 
