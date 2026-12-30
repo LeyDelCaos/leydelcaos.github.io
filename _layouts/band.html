@@ -22,24 +22,28 @@ layout: default
 {% assign this_year = 'now' | date: '%Y' | plus: 0 %}
 {% assign band_years = this_year | minus: site.copyright.since %}
 {% assign next_year = this_year | plus: 1 %}
-<section class="hero page-hero">
+<div class="band-top">
+<section class="hero page-hero band-hero">
   <div class="container">
-    <p class="eyebrow">{{ site.title }}</p>
-    <h1>{{ t.nav_band }}</h1>
-    <p class="lead">{{ t.band_lead | replace: '%since%', site.copyright.since }}</p>
+    <h1>{{ t.our_story }}</h1>
+    <img class="band-hero-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="{{ site.title }} logo" width="1600" height="1090">
   </div>
 </section>
 
-<div class="container band-body">
-  <figure class="band-photo">
-    <a href="{{ '/assets/img/band/band-hero.webp' | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="band-photo"><img src="{{ '/assets/img/band/band-hero.webp' | relative_url }}" alt="{{ t.band_photo_alt | replace: '%year%', this_year }}" width="900" height="1300" loading="lazy"></a>
-  </figure>
+{%- comment -%} The band across the whole page: the sharp photo over a blurred copy that fills the sides, fading into the header {%- endcomment %}
+<figure class="band-photo">
+  <img class="band-photo-bg" src="{{ '/assets/img/gallery/2026-band.webp' | relative_url }}" alt="" width="900" height="1600" aria-hidden="true">
+  <a href="{{ '/assets/img/gallery/2026-band.webp' | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="band-photo"><img src="{{ '/assets/img/gallery/2026-band.webp' | relative_url }}" alt="{{ t.band_photo_alt | replace: '%year%', this_year }}" width="900" height="1600"></a>
+</figure>
+</div>
 
+<div class="container band-body">
   <section>
     <div class="section-head"><h2>{{ t.members }}</h2></div>
     <div class="members">
       {% for m in site.data.members %}{% include member-card.html member=m %}{% endfor %}
     </div>
+    <p class="band-genre">{{ t.band_lead | replace: '%since%', site.copyright.since }}</p>
   </section>
 
   <section class="band-story">

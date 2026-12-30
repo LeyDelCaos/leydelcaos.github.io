@@ -427,9 +427,37 @@ a.card:hover { transform: translateY(-2px); }
 /* Band page */
 .prose .band-next { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; color: var(--accent); margin-top: 28px; }
 .band-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
-.band-photo { margin: 0 auto; max-width: 460px; }
+/* Header and photo blend into each other; dark on both themes, like the home's photo */
+.band-top { --text: #f2eaea; --logo-filter: invert(0); margin-bottom: 40px; color: var(--text); background: #0d0b0b; }
+.band-hero { z-index: 1; margin-bottom: 0; border-bottom: 0; background: radial-gradient(ellipse 70% 60% at 50% 0%, var(--accent-soft), transparent 70%); }
+/* The logo on the right, level with the title */
+.band-hero .container { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 32px; }
+.band-hero h1 { margin: 0; }
+.band-hero-logo { width: clamp(160px, 32vw, 400px); height: auto; margin-block: -32px; filter: var(--logo-filter) drop-shadow(0 0 40px var(--accent-soft)); }
+@media (max-width: 600px) { .band-hero .container { column-gap: 12px; } .band-hero-logo { width: 42vw; margin-block: 0; } }
+/* Genres and origin, closing the members */
+.band-genre { margin: 28px 0 0; font-family: var(--display); font-size: clamp(1.4rem, 3.4vw, 2.1rem); line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; text-align: center; text-wrap: balance; }
+/* The wall over their heads goes up behind the header and fades there; the bottom fades out */
+.band-photo {
+  --fade: linear-gradient(to bottom, transparent, #000 24%, #000 78%, transparent);
+  position: relative; isolation: isolate; overflow: hidden; margin: -120px 0 0;
+  -webkit-mask-image: var(--fade); mask-image: var(--fade);
+}
 .band-photo a { display: block; }
-.band-photo img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 24px 60px -30px var(--accent); }
+.band-photo a img { display: block; width: 100%; height: auto; margin: 0 auto; aspect-ratio: 9 / 15.4; object-fit: cover; object-position: 50% 0; }
+.band-photo-bg { display: none; }
+@media (min-width: 700px) {
+  .band-photo { margin-top: -190px; }
+  .band-photo a img {
+    width: auto; height: clamp(860px, 125vh, 1300px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .band-photo-bg {
+    display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 40%; filter: blur(48px) brightness(.5); transform: scale(1.15);
+  }
+}
 
 /* Releases */
 .release .meta { color: var(--muted); font-size: .85rem; }
