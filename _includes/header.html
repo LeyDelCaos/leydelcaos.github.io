@@ -29,7 +29,7 @@
       {% for item in nav %}
         {% capture item_url %}/{{ item }}/{% endcapture %}
         {% capture item_key %}nav_{{ item }}{% endcapture %}
-        <a href="{{ lp | append: item_url | relative_url }}" {% if path == item_url %}class="active" aria-current="page"{% endif %}>{{ t[item_key] }}</a>
+        <a href="{{ lp | append: item_url | relative_url }}" class="nav-{{ item }}{% if path == item_url %} active{% endif %}"{% if path == item_url %} aria-current="page"{% endif %}>{{ t[item_key] }}</a>
       {% endfor %}
     </nav>
     <button class="search-toggle" type="button" data-search-open aria-haspopup="dialog" title="{{ t.search }}">
@@ -95,7 +95,7 @@
         {%- capture icon %}menu-icons/{{ item }}.svg{% endcapture %}
         {%- capture item_url %}/{{ item }}/{% endcapture %}
         {%- capture item_key %}nav_{{ item }}{% endcapture %}
-    <a href="{{ lp | append: item_url | relative_url }}" {% if path == item_url %}class="active" aria-current="page"{% endif %}>{% include {{ icon }} %}<span>{{ t[item_key] }}</span></a>
+    <a href="{{ lp | append: item_url | relative_url }}" class="nav-{{ item }}{% if path == item_url %} active{% endif %}"{% if path == item_url %} aria-current="page"{% endif %}>{% include {{ icon }} %}<span>{{ t[item_key] }}</span></a>
       {%- endfor %}
     {%- endfor %}
   </nav>

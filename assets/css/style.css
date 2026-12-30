@@ -102,6 +102,11 @@ main { flex: 1 0 auto; width: 100%; padding-bottom: 80px; }
 }
 .nav-links > a:hover { color: var(--text); }
 .nav-links > a.active { color: var(--text); border-bottom-color: var(--accent); }
+/* Merch stands out: a red box in the bar, red text in the side menu */
+.nav-links > a.nav-merch { margin: 0 6px; padding: 6px 14px; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); transition: background .2s; }
+.nav-links > a.nav-merch:hover { background: var(--accent-strong); }
+.nav-links > a.nav-merch.active { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.menu-links a.nav-merch, .menu-links a.nav-merch .icon { color: var(--accent-strong); }
 .theme-toggle, .lang-toggle, .menu-toggle {
   background: var(--surface-high); border: 1px solid var(--border); border-radius: var(--radius);
   color: var(--muted); cursor: pointer; font: inherit;
