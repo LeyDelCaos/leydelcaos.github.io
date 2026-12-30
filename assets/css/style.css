@@ -459,6 +459,23 @@ a.card:hover { transform: translateY(-2px); }
   }
 }
 
+/* Music page: the newest cover behind the header and the first releases, fading into the page */
+.music-top { position: relative; isolation: isolate; overflow: hidden; }
+.music-bg {
+  position: absolute; z-index: -2; top: 0; left: 0; width: 100%; height: min(1250px, 100%); object-fit: cover; object-position: 60% 100%;
+  filter: blur(9px) saturate(1.9) contrast(1.1) brightness(.72); transform: scale(1.22); transform-origin: 50% 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+/* A shade behind the title, so it reads over any cover */
+.music-top::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 420px; pointer-events: none;
+  background: radial-gradient(ellipse 75% 64% at 0% 35%, color-mix(in srgb, var(--bg) 88%, transparent), transparent);
+}
+[data-theme="light"] .music-bg { filter: blur(12px) saturate(1.6) brightness(1.3); opacity: .55; }
+.music-top .page-hero { margin-bottom: 0; border-bottom: 0; background: none; }
+.music-top h1 { text-shadow: 0 2px 18px var(--bg); }
+.music-top .lead { color: var(--text); text-shadow: 0 1px 10px var(--bg); }
+
 /* Releases */
 .release .meta { color: var(--muted); font-size: .85rem; }
 .embed { width: 100%; border: 0; border-radius: var(--radius); background: var(--surface); }
