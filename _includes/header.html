@@ -16,7 +16,8 @@
 {%- endcomment -%}
 {%- comment -%}
   The top bar keeps the main sections; everything, those included, is in the side menu, which is
-  the only navigation on phones. The theme, Chaos Mode and the language live in the settings menu.
+  the only navigation on phones. The settings menu has the theme, the language, Install app and
+  Chaos Mode, when it's on in _config.yml.
 {%- endcomment -%}
 {% assign nav = "band,music,merch,contact" | split: "," %}
 <header class="site-header">
@@ -25,7 +26,7 @@
       <img src="{{ '/assets/img/isologo.png' | relative_url }}" alt="" width="36" height="36">
       <span>{{ site.title }}</span>
     </a>
-    <nav class="nav-links" aria-label="{{ t.nav_menu }}">
+    <nav class="nav-links" aria-label="{{ site.title }}">
       {% for item in nav %}
         {% capture item_url %}/{{ item }}/{% endcapture %}
         {% capture item_key %}nav_{{ item }}{% endcapture %}
@@ -78,21 +79,22 @@
     </button>
   </div>
 </header>
-{%- comment -%} Side menu: slides in from the right, as on Deivid21.dev {%- endcomment %}
-{%- assign groups = "band,music,shows,gallery|merch,contact,legal" | split: "|" %}
+{%- comment -%} Side menu: slides in from the right, as on Deivid21.dev. Each group: its title's key and its pages {%- endcomment %}
+{%- assign groups = "menu_band:band,music,shows,gallery|menu_more:merch,contact,legal" | split: "|" %}
 <div class="menu-backdrop" data-menu-close hidden></div>
-<aside id="site-menu" class="site-menu" aria-label="{{ t.nav_menu }}" hidden>
+<nav id="site-menu" class="site-menu" aria-label="{{ t.nav_menu }}" hidden>
   <div class="menu-head">
     <span class="menu-title">{{ t.nav_menu }}</span>
     <button class="menu-close" type="button" data-menu-close aria-label="{{ t.menu_close }}" title="{{ t.menu_close }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <nav class="menu-links">
+  <div class="menu-links">
     {%- for group in groups %}
-      {%- if forloop.index == 1 %}<p class="menu-section">{{ t.menu_band }}</p>
-      {%- else %}<p class="menu-section">{{ t.menu_more }}</p>{% endif %}
-      {%- assign items = group | split: "," %}
+      {%- assign parts = group | split: ":" %}
+      {%- assign group_key = parts[0] %}
+      {%- assign items = parts[1] | split: "," %}
+    <p class="menu-section">{{ t[group_key] }}</p>
       {%- for item in items %}
         {%- capture icon %}menu-icons/{{ item }}.svg{% endcapture %}
         {%- capture item_url %}/{{ item }}/{% endcapture %}
@@ -100,5 +102,5 @@
     <a href="{{ lp | append: item_url | relative_url }}" class="nav-{{ item }}{% if path == item_url %} active{% endif %}"{% if path == item_url %} aria-current="page"{% endif %}>{% include {{ icon }} %}<span>{{ t[item_key] }}</span></a>
       {%- endfor %}
     {%- endfor %}
-  </nav>
-</aside>
+  </div>
+</nav>

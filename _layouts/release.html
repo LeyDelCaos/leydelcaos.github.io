@@ -31,7 +31,7 @@ layout: default
 <section class="hero page-hero release-hero">
   {%- comment -%} The cover, blurred, behind the header {%- endcomment -%}
   {% assign hero_bg = r.cover_small | default: r.cover %}
-  {% if hero_bg and hero_bg != "" %}<img class="release-hero-bg" src="{{ '/assets/img/' | append: hero_bg | relative_url }}" alt="" aria-hidden="true">{% endif %}
+  {% if hero_bg and hero_bg != "" %}<img class="release-hero-bg" src="{{ '/assets/img/' | append: hero_bg | relative_url }}" alt="">{% endif %}
   <div class="container release-head">
     {% if r.cover and r.cover != "" %}
       {%- comment -%} The cover with its record peeking out behind it; the label is the small cover {%- endcomment %}
@@ -84,14 +84,7 @@ layout: default
         <ol class="tracklist">
           {% for track in r.tracks %}
             <li>
-              <span class="track-title">
-                {%- comment -%} The song's own page (lyrics, videos) when there is one {%- endcomment -%}
-                {% assign song = songs | where: "title", track.title | first %}
-                {% if song %}<a href="{{ lp | append: song.url | relative_url }}">{{ track.title }}</a>{% elsif track.page %}<a href="{{ lp | append: track.page | relative_url }}">{{ track.title }}</a>{% elsif track.spotify %}<a href="{{ track.spotify }}" target="_blank" rel="noopener">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}
-                {% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}
-                {% if track.explicit %}<span class="explicit" title="{{ t.explicit }}">E</span>{% endif %}
-                {% if track.physical_only %}<span class="tag tag-plain track-tag">{{ t.physical_only }}</span>{% endif %}
-              </span>
+              {% include track-title.html track=track %}
               {% if track.length %}<span class="track-length">{{ track.length }}</span>{% endif %}
             </li>
           {% endfor %}
@@ -101,42 +94,38 @@ layout: default
   </section>
   {% endif %}
 
-  {% if r.video %}
+  {%- comment -%}
+    Videos, all from _data/videos.yml: "video" in big, and a grid with the ones in "videos" or,
+    without that list, with every other video of this release (teasers, live…)
+  {%- endcomment -%}
+  {% assign main_video = nil %}{% assign video_ids = "" | split: "" %}
+  {% for group in site.data.videos %}{% for v in group[1] %}
+    {% if v.id == r.video %}{% assign main_video = v %}{% elsif v.release == r.slug %}{% assign video_ids = video_ids | push: v.id %}{% endif %}
+  {% endfor %}{% endfor %}
+  {% if r.videos %}{% assign video_ids = r.videos %}{% endif %}
+
+  {% if main_video %}
   <section class="release-video">
-    {% capture video_key %}video_{{ r.video_type | default: 'official' }}{% endcapture %}
+    {% capture video_key %}video_{{ main_video.type }}{% endcapture %}
     <h2 class="release-h2">{{ t[video_key] }}</h2>
-    {% include video-thumb.html id=r.video title=r.title type=r.video_type large=true %}
+    {% include video-thumb.html video=main_video large=true no_release=true %}
   </section>
   {% endif %}
 
-  {% if r.videos %}
+  {% if video_ids.size > 0 %}
   <section class="release-videos">
     <h2 class="release-h2">{{ t.videos }}</h2>
     <div class="video-gallery">
-      {% for v in r.videos %}{% include video-thumb.html video=v no_release=true %}{% endfor %}
+      {% for id in video_ids %}{% include video-thumb.html id=id no_release=true %}{% endfor %}
     </div>
   </section>
-  {% else %}
-    {%- comment -%} Otherwise: every other video of this release from _data/videos.yml (teasers, live…) {%- endcomment -%}
-    {% assign related = "" | split: "" %}
-    {% for group in site.data.videos %}{% for v in group[1] %}
-      {% if v.release == r.slug and v.id != r.video %}{% assign related = related | push: v %}{% endif %}
-    {% endfor %}{% endfor %}
-    {% if related.size > 0 %}
-    <section class="release-videos">
-      <h2 class="release-h2">{{ t.videos }}</h2>
-      <div class="video-gallery">
-        {% for v in related %}{% include video-thumb.html video=v no_release=true %}{% endfor %}
-      </div>
-    </section>
-    {% endif %}
   {% endif %}
 
   {% if r.making_of %}
   <section class="release-videos">
     <h2 class="release-h2">{{ t.making_of }}</h2>
     <div class="video-gallery">
-      {% for v in r.making_of %}{% include video-thumb.html video=v %}{% endfor %}
+      {% for id in r.making_of %}{% include video-thumb.html id=id no_release=true %}{% endfor %}
     </div>
   </section>
   {% endif %}
@@ -159,7 +148,8 @@ layout: default
       {% for track in r.tracks %}{% if track.about %}
         <li>
           {% assign song = songs | where: "title", track.title | first %}
-          <h3>{% if song %}<a class="release-link" href="{{ lp | append: song.url | relative_url }}">{{ track.title }}</a>{% elsif track.page %}<a class="release-link" href="{{ lp | append: track.page | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}{% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}</h3>
+          {% assign target = song.url | default: track.page %}
+          <h3>{% if target %}<a class="release-link" href="{{ lp | append: target | relative_url }}">{{ track.title }}</a>{% else %}{{ track.title }}{% endif %}{% if track.featuring %} <small class="track-ft">ft. {{ track.featuring }}</small>{% endif %}</h3>
           <p>{% include tx.html o=track f="about" %}</p>
         </li>
       {% endif %}{% endfor %}

@@ -33,7 +33,6 @@ links:
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_ktYWyzGmDaDYHUfZJi2OasjQGJniNrRVg"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_nfwjRjG1VaFuAEudhQnTZfK4ZRgMebZpM"
 video: hDaSYXmFdC0
-video_type: lyric
 tracks:
   - title: Tierra Bendita
     spotify: "https://open.spotify.com/track/3FvL20vF5WVJsBn83S5OWd"

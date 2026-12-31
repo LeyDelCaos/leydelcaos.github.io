@@ -40,7 +40,6 @@
 # passed its time, prices, ticket and WhatsApp buttons and map link are hidden, so they
 # aren't needed when adding a show that already happened.
 
-
 - date: 2009-01-01
   date_precision: year
   name: Escudo Power Party Vol. 20

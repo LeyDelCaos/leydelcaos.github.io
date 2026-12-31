@@ -36,20 +36,20 @@ panorama:
   - releases/un-nuevo-origen-panorama-2.webp
   - releases/un-nuevo-origen-panorama-3.webp
 videos:
-  - { id: Oaz9bmAwlIo, title: Origen, type: playthrough }
-  - { id: hDaSYXmFdC0, title: Tierra Bendita, type: lyric }
-  - { id: svN_PVg2WaA, title: "Posesión Infernal · Visual effect video", title_es: "Posesión Infernal · Video visual", title_pt: "Posesión Infernal · Vídeo de efeito visual", type: visual }
-  - { id: IM-RduRQ6Oc, title: Posesión Infernal, type: official }
-  - { id: cJTcDLG7SxY, title: Instintivo, type: official }
-  - { id: cCm7oaCr158, title: Psicosis, type: lyric }
-  - { id: WLp7RqpgGOQ, title: "Toque de Queda · Live at BTFU Show Road to X 2023", title_es: "Toque de Queda · En vivo en BTFU Show Road to X 2023", title_pt: "Toque de Queda · Ao vivo no BTFU Show Road to X 2023", type: live }
-  - { id: shXnkGulYMk, title: "Toque de Queda · Live at the album launch (ft. Juan Vejar)", title_es: "Toque de Queda · En vivo en el lanzamiento (ft. Juan Vejar)", title_pt: "Toque de Queda · Ao vivo no lançamento do álbum (ft. Juan Vejar)", type: live }
+  - Oaz9bmAwlIo
+  - hDaSYXmFdC0
+  - svN_PVg2WaA
+  - IM-RduRQ6Oc
+  - cJTcDLG7SxY
+  - cCm7oaCr158
+  - WLp7RqpgGOQ
+  - shXnkGulYMk
 making_of:
-  - { id: q68X-0rCIw4, title: "Guitars: Daniel Soto and Christian Román", title_es: "Guitarras: Daniel Soto y Christian Román", title_pt: "'Guitarras: Daniel Soto e Christian Román'", type: studio, year: 2022 }
-  - { id: wW8NFZek_xQ, title: "Drums: Christopher Aguilera", title_es: "Batería: Christopher Aguilera", title_pt: "'Bateria: Christopher Aguilera'", type: studio, year: 2022 }
-  - { id: pX3s45h0NOI, title: "Bass: Eduardo Correa", title_es: "Bajo: Eduardo Correa", title_pt: "'Baixo: Eduardo Correa'", type: studio, year: 2022 }
-  - { id: SM-rfn7m2r8, title: "Recording process · Chapter 1: drums", title_es: "Proceso de grabación · Capítulo 1: batería", title_pt: "'Processo de gravação · Capítulo 1: bateria'", type: studio, year: 2022 }
-  - { id: LYV_cPNadGA, title: "Recording process · Final chapter: vocals, bass and guitars", title_es: "Proceso de grabación · Capítulo final: voces, bajos y guitarras", title_pt: "'Processo de gravação · Capítulo final: vozes", baixo e guitarras', type: studio, year: 2023 }
+  - q68X-0rCIw4
+  - wW8NFZek_xQ
+  - pX3s45h0NOI
+  - SM-rfn7m2r8
+  - LYV_cPNadGA
 tracks:
   - title: Origen
     page: /music/origen/

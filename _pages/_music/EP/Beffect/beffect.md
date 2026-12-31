@@ -33,9 +33,9 @@ links:
   youtube_music: "https://music.youtube.com/playlist?list=OLAK5uy_kuxArioPbtg1fLOfLupfIDztX0GlmRZM4"
   youtube: "https://www.youtube.com/playlist?list=OLAK5uy_kqmAK3xH0qPGwLAHnzuyA15NSS2M0RsGM"
 videos:
-  - { id: t_KcCoGcRLY, title: Material Grotesco, type: official }
-  - { id: rAjGm2a-sEM, title: Material Grotesco, type: audio }
-  - { id: xbTq2fg6u7M, title: "Material Grotesco · Un Nuevo Origen launch, ft. Karol Araya and Nikolas Guzmán", title_es: "Material Grotesco · Lanzamiento de Un Nuevo Origen, ft. Karol Araya y Nikolas Guzmán", title_pt: "Material Grotesco · Lançamento de Un Nuevo Origen, ft. Karol Araya e Nikolas Guzmán", type: live }
+  - t_KcCoGcRLY
+  - rAjGm2a-sEM
+  - xbTq2fg6u7M
 tracks:
   - title: Apocalipsis776
   - title: Death Blast

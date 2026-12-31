@@ -16,7 +16,7 @@
 #
 
 # Streaming and social platforms: logo (file in _includes/icons/) and brand color.
-# Keys match the link names in releases.yml; social links in _config.yml use the "name".
+# Keys match the "links" of the releases in _pages/_music/; the links in _config.yml use the "name".
 
 spotify:       { name: Spotify,       icon: spotify,      color: "#1ED760" }
 youtube_music: { name: YouTube Music, icon: youtubemusic, color: "#FF0000" }

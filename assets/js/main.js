@@ -79,7 +79,7 @@ document.addEventListener('click', e => {
   menu.addEventListener('click', e => { if (e.target.closest('.menu-links a')) close(false); });
 })();
 
-// ── Settings menu: theme, Chaos Mode and language ───
+// ── Settings menu: theme, language, Install app and Chaos Mode ──
 (() => {
   const btn = document.querySelector('[data-settings-toggle]');
   const panel = document.getElementById('settings-panel');
@@ -423,35 +423,24 @@ document.addEventListener('click', e => {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') return close();
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-    if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) {
+    if ((e.key === '/' && !typing) || (e.key?.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) {
       e.preventDefault();
       open();
     }
   });
 })();
 
-// ── Copy link buttons (shows and release pages) ─────────
+// ── Copy buttons: a show's or release's link, and the contact email ──
 document.addEventListener('click', e => {
-  const btn = e.target.closest('.copy-link');
+  const btn = e.target.closest('.copy-link, .copy-email');
   if (!btn || !navigator.clipboard) return;
-  const url = new URL(btn.dataset.href, location.origin).href;
-  const label = btn.querySelector('.copy-tip');
-  navigator.clipboard.writeText(url).then(() => {
-    label.textContent = t('link_copied');
-    btn.classList.add('copied');
-    setTimeout(() => { label.textContent = t('copy_link'); btn.classList.remove('copied'); }, 1600);
-  }, () => {});
-});
-
-// ── Contact: copy the email address ─────────────────────
-document.addEventListener('click', e => {
-  const btn = e.target.closest('.copy-email');
-  if (!btn || !navigator.clipboard) return;
+  const isLink = btn.matches('.copy-link');
+  const text = isLink ? new URL(btn.dataset.href, location.origin).href : btn.dataset.email;
   const label = btn.querySelector('span');
-  navigator.clipboard.writeText(btn.dataset.email).then(() => {
-    label.textContent = t('email_copied');
+  navigator.clipboard.writeText(text).then(() => {
+    label.textContent = t(isLink ? 'link_copied' : 'email_copied');
     btn.classList.add('copied');
-    setTimeout(() => { label.textContent = t('copy_email'); btn.classList.remove('copied'); }, 1600);
+    setTimeout(() => { label.textContent = t(isLink ? 'copy_link' : 'copy_email'); btn.classList.remove('copied'); }, 1600);
   }, () => {});
 });
 

@@ -35,7 +35,7 @@ layout: default
     {% for code in site.languages %}{% assign tl = site.data.i18n[code] %}{% assign L = site.data.languages[code] %}
     <div class="notfound-lang" data-lang="{{ code }}" lang="{{ L.html }}">
       <h1>{{ tl.notfound_title }}</h1>
-      <p class="lead" style="margin-inline: auto">{{ tl.notfound_text }}</p>
+      <p class="lead">{{ tl.notfound_text }}</p>
       <div class="hero-actions">
         <a class="btn" href="{{ L.prefix | append: '/' | relative_url }}">{{ tl.go_home }}</a>
       </div>

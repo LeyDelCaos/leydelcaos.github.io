@@ -18,6 +18,6 @@
 
 source "https://rubygems.org"
 
-# Misma versión que usa GitHub Pages, para probar en local igual que en producción
+# The same version GitHub Pages uses, so a local build matches the live site
 gem "github-pages", group: :jekyll_plugins
 gem "webrick"

@@ -14,32 +14,21 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 
-  Usage: {% include video-thumb.html video=v %}
-  A YouTube video as its thumbnail; main.js plays it in the pop-up viewer on click.
-  video: { id, title, title_es / title_pt (optional), type, year (optional), release (optional) }
-  no_release=true hides the link to the release (on its own page)
-  Or, without a video hash: id=…, title=…, type=…
+  Usage: {% include video-thumb.html video=v %}, or id="…" to find it by its YouTube id
+  A video of _data/videos.yml as its thumbnail; main.js plays it in the pop-up viewer on click.
+  no_release=true hides the link to its release (on the release's own page)
   large=true: a big thumbnail (maxres, falling back to hq)
   group=…: its group in _data/videos.yml, for the gallery's filters (optional)
-  The year (and Spanish title) are looked up in _data/videos.yml when not given.
 {%- endcomment -%}
 {% assign v = include.video %}
-{% assign v_id = include.id | default: v.id %}
-{% assign v_title = include.title | default: v.title %}
-{% assign v_type = include.type | default: v.type | default: 'official' %}
-{%- comment -%} Year and translated title from _data/videos.yml, by the video's id {%- endcomment -%}
-{% assign v_year = v.year %}{% assign v_known = v %}
-{% for group in site.data.videos %}{% for known in group[1] %}{% if known.id == v_id %}
-  {% unless v_year %}{% assign v_year = known.year %}{% endunless %}
-  {% assign v_known = known %}
-{% endif %}{% endfor %}{% endfor %}
-{% unless include.title %}{% capture v_title %}{% include tx.html o=v_known f="title" %}{% endcapture %}{% if v_title == "" %}{% assign v_title = v.title %}{% endif %}{% endunless %}
-{% capture v_key %}video_{{ v_type }}{% endcapture %}
-{% assign hq = 'https://i.ytimg.com/vi/' | append: v_id | append: '/hqdefault.jpg' %}
+{% unless v %}{% for group in site.data.videos %}{% for known in group[1] %}{% if known.id == include.id %}{% assign v = known %}{% endif %}{% endfor %}{% endfor %}{% endunless %}
+{% capture v_title %}{% include tx.html o=v f="title" %}{% endcapture %}
+{% capture v_key %}video_{{ v.type }}{% endcapture %}
+{% assign hq = 'https://i.ytimg.com/vi/' | append: v.id | append: '/hqdefault.jpg' %}
 <figure{% if include.large %} class="video-large"{% endif %}{% if include.group %} data-group="{{ include.group }}"{% endif %}>
-  <button class="video-thumb" type="button" data-youtube="{{ v_id }}" aria-label="▶ {{ v_title }} · {{ t[v_key] }}">
+  <button class="video-thumb" type="button" data-youtube="{{ v.id }}" aria-label="▶ {{ v_title }} · {{ t[v_key] }}">
     {%- if include.large %}
-    <img src="https://i.ytimg.com/vi/{{ v_id }}/maxresdefault.jpg" data-fallback="{{ hq }}" alt="" width="1280" height="720" loading="lazy">
+    <img src="https://i.ytimg.com/vi/{{ v.id }}/maxresdefault.jpg" data-fallback="{{ hq }}" alt="" width="1280" height="720" loading="lazy">
     {%- else %}
     <img src="{{ hq }}" alt="" width="480" height="360" loading="lazy">
     {%- endif %}
@@ -47,7 +36,7 @@
   </button>
   <figcaption>
     <strong>{{ v_title }}</strong>
-    <span class="video-meta"><span>{{ t[v_key] }}</span>{% if v_year %} · {{ v_year }}{% endif %}
+    <span class="video-meta"><span>{{ t[v_key] }}</span>{% if v.year %} · {{ v.year }}{% endif %}
     {%- if v.release and include.no_release != true %} · <a href="{{ lp | append: '/music/' | append: v.release | append: '/' | relative_url }}">{{ t.video_release }}</a>{% endif %}</span>
   </figcaption>
 </figure>
