@@ -21,9 +21,9 @@ permalink: /songs/ley-del-caos/
 title: "Ley del Caos"
 album: un-nuevo-origen
 track: 5
-description: "Ley del Caos, by Ley del Caos: lyrics and videos. Track 5 of Un Nuevo Origen."
-description_es: 'Ley del Caos, de Ley del Caos: letra y videos. Tema 5 de Un Nuevo Origen.'
-description_pt: 'Ley del Caos, do Ley del Caos: letra e vídeos. Faixa 5 de Un Nuevo Origen.'
+description: "Ley del Caos, by Ley del Caos: lyrics and meaning. Track 5 of Un Nuevo Origen."
+description_es: 'Ley del Caos, de Ley del Caos: letra y significado. Tema 5 de Un Nuevo Origen.'
+description_pt: 'Ley del Caos, do Ley del Caos: letra e significado. Faixa 5 de Un Nuevo Origen.'
 image: og/un-nuevo-origen.jpg
 lyrics_by: Misael Parra
 note: "Based on chaos theory: machines and technology will destroy humanity, in a world that denies the spiritual existence of our ancestors."

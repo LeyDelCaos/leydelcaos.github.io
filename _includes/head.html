@@ -38,7 +38,8 @@
 {% endif %}
 {% if page_title == "" %}{% assign page_title = nil %}{% endif %}
 {% if page_desc == "" or page_desc == nil %}{% assign page_desc = t.pages.home.description | default: site.description %}{% endif %}
-<title>{% if page_title %}{{ page_title }} · {% endif %}{{ site.title }}</title>
+{% capture full_title %}{% if page_title %}{{ page_title }} · {% endif %}{{ site.title }}{% endcapture %}
+<title>{{ full_title }}</title>
 <meta name="description" content="{{ page_desc | strip | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 {%- comment -%} The same page in the other languages, for search engines {%- endcomment -%}
@@ -64,7 +65,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ page_title | default: site.title }} · {{ site.title }}">
+<meta property="og:image:alt" content="{{ full_title }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page_title | default: site.title }}">
 <meta name="twitter:description" content="{{ page_desc | strip | escape }}">
