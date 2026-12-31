@@ -266,7 +266,10 @@ html[data-theme="light"] .theme-toggle .ic-light { display: block; }
 }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .hero-home .hero-actions { justify-content: center; }
-.hero-home .social-icons { justify-content: center; margin-top: 24px; }
+/* Networks and music platforms: two groups with their title */
+.hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 32px; margin-top: 26px; }
+.hero-links-title { margin: 0 0 10px; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.hero-links .social-icons { justify-content: center; }
 .hero-home .btn-icon { background: rgba(0, 0, 0, .45); backdrop-filter: blur(4px); }
 
 /* Band photo behind the logo: the members on top, fading into the dark at the edges.
@@ -321,9 +324,10 @@ html[data-theme="light"] .theme-toggle .ic-light { display: block; }
   .hero-home.has-photo { align-items: center; text-align: left; padding: calc(48px + var(--bar)) 0 48px; }
   .hero-home.has-photo .container > * { max-width: 560px; }
   /* Logo as big as the screen height allows, so the buttons and networks fit without scrolling */
-  .hero-home.has-photo .hero-logo { width: clamp(320px, calc((100vh - 470px) * 1.47), 560px); margin: 0 0 12px -8px; }
+  .hero-home.has-photo .hero-logo { width: clamp(320px, calc((100vh - 540px) * 1.47), 560px); margin: 0 0 12px -8px; }
   .hero-home.has-photo .tagline { margin: 0; }
-  .hero-home .hero-actions, .hero-home .social-icons { justify-content: flex-start; }
+  .hero-home .hero-actions, .hero-links, .hero-links .social-icons { justify-content: flex-start; }
+  .hero-home.has-photo .hero-links { max-width: 620px; }
   .hero-photo {
     left: 68%; height: calc(100% - var(--bar));
     -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, #000 70%, transparent);

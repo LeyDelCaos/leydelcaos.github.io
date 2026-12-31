@@ -35,9 +35,18 @@ layout: default
       <a class="btn" href="{{ lp | append: '/music/' | relative_url }}">{{ t.btn_listen }}</a>
       <a class="btn btn-ghost" href="{{ lp | append: '/shows/' | relative_url }}">{{ t.btn_shows }}</a>
     </div>
-    {%- comment -%} Follow, listen and watch: logo-only, the full list is on the contact page {%- endcomment -%}
-    {% assign all_links = site.social | concat: site.streaming | concat: site.video %}
-    {% include social-links.html links=all_links icon_only=true %}
+    {%- comment -%} Networks (YouTube included) and music platforms, logo-only; with their names on the contact page {%- endcomment %}
+    {% assign networks = site.social | concat: site.video %}
+    <div class="hero-links">
+      <div>
+        <p class="hero-links-title">{{ t.follow_us }}</p>
+        {% include social-links.html links=networks icon_only=true %}
+      </div>
+      <div>
+        <p class="hero-links-title">{{ t.listen_on }}</p>
+        {% include social-links.html links=site.streaming icon_only=true %}
+      </div>
+    </div>
   </div>
 </section>
 

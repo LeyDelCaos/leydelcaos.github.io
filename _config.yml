@@ -47,7 +47,7 @@ default_lang: en
 
 # ── Links ────────────────────────────────────────────
 # Leave a link empty ("") to hide it everywhere on the site
-# social: "Follow us" · streaming: "Listen on" · video: "Watch us on"
+# social: "Follow us on" · streaming: "Listen on" · video: "Watch us on"
 social:
   - { name: Instagram, url: "https://www.instagram.com/leydelcaosmetal" }
   - { name: Facebook, url: "https://www.facebook.com/share/19wKpuECUV/" }
