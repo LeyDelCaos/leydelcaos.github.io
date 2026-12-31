@@ -19,12 +19,7 @@ layout: default
 {%- endcomment -%}
 {%- comment -%} Legal page: its text is in _includes/i18n/<lang>/legal.html. {%- endcomment -%}
 {% include lang.html %}
-<section class="hero page-hero">
-  <div class="container narrow">
-    <h1>{{ t.nav_legal }}</h1>
-    <p class="lead">{{ t.legal_lead }}</p>
-  </div>
-</section>
+{% include page-hero.html title=t.nav_legal lead=t.legal_lead image="bg/legal.webp" narrow=true %}
 
 <div class="container narrow">
   <article class="prose">

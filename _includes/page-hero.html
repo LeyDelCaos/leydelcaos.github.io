@@ -1,0 +1,41 @@
+{%- comment -%}
+  Copyright (C) 2006 - 2026 Ley del Caos
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Usage: {% include page-hero.html title=t.nav_shows lead=t.shows_lead image="bg/shows.webp" %}
+  Header of a section page over its background, which goes up behind the top bar and fades into
+  the page. The background is one of:
+  image=…: an image under /assets/img/, already blurred in its file (assets/img/bg/)
+  cover=…: a release's cover, blurred here
+  photos=…: records of _data/gallery.yml, as a wall of photos
+  narrow=true: same width as the text of the page (Contact, Legal)
+{%- endcomment -%}
+<div class="page-bg{% if include.cover %} is-cover{% elsif include.photos %} is-wall{% endif %}" aria-hidden="true">
+  {%- if include.photos %}
+  <div class="page-bg-wall">
+  {%- for p in include.photos limit: 10 %}{% assign thumb = p.thumb | default: p.src %}
+    <img src="{{ '/assets/img/' | append: thumb | relative_url }}" alt="" width="600" height="600">
+  {%- endfor %}
+  </div>
+  {%- else %}{% assign bg = include.image | default: include.cover %}
+  <img src="{{ '/assets/img/' | append: bg | relative_url }}" alt="" fetchpriority="high">
+  {%- endif %}
+</div>
+<section class="hero page-hero">
+  <div class="container{% if include.narrow %} narrow{% endif %}">
+    <h1>{{ include.title }}</h1>
+    {% if include.lead %}<p class="lead">{{ include.lead }}</p>{% endif %}
+  </div>
+</section>

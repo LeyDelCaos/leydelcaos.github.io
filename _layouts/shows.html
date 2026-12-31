@@ -19,17 +19,12 @@ layout: default
 {%- endcomment -%}
 {%- comment -%} Shows page: shows from _data/shows.yml; main.js splits upcoming and past by today's date. {%- endcomment -%}
 {% include lang.html %}
-<section class="hero page-hero">
-  <div class="container">
-    <h1>{{ t.nav_shows }}</h1>
-    <p class="lead">{{ t.shows_lead }}</p>
-  </div>
-</section>
+{% include page-hero.html title=t.nav_shows lead=t.shows_lead image="bg/shows.webp" %}
 
 {% assign shows = site.data.shows | sort: "date" %}
 <section class="container">
   <div class="section-head"><h2>{{ t.upcoming_shows }}</h2></div>
-  <ul class="shows" data-shows="upcoming">
+  <ul class="shows is-upcoming" data-shows="upcoming">
     {% for s in shows %}{% include show-item.html show=s %}{% endfor %}
   </ul>
   <p class="empty" data-shows-empty hidden>{{ t.no_shows }}</p>

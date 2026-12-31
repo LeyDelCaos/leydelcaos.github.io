@@ -85,7 +85,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppe
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-main { flex: 1 0 auto; width: 100%; padding-bottom: 80px; }
+main { position: relative; flex: 1 0 auto; width: 100%; padding-bottom: 80px; }
 
 /* ── Header ─────────────────────────────────────────── */
 .site-header {
@@ -229,6 +229,35 @@ html[data-theme="light"] .theme-toggle .ic-light { display: block; }
 .page-hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); }
 .lead { font-size: 1.12rem; color: var(--muted); max-width: 640px; }
 .hero-home .lead { margin-inline: auto; }
+/* Section pages (_includes/page-hero.html): their artwork behind the header and the first content,
+   fading into the page */
+.page-bg {
+  position: absolute; z-index: -1; inset: 0 0 auto; height: min(860px, 100%); overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+.page-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.62); }
+/* A shade behind the title, so it reads over any artwork */
+.page-bg::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 480px;
+  background: radial-gradient(ellipse 75% 64% at 0% 35%, color-mix(in srgb, var(--bg) 88%, transparent), transparent);
+}
+.page-bg + .page-hero { margin-bottom: 0; border-bottom: 0; background: none; }
+.page-bg + .page-hero h1 { text-shadow: 0 2px 18px var(--bg); }
+.page-bg + .page-hero .lead { color: var(--text); text-shadow: 0 1px 10px var(--bg); }
+/* Music: the newest cover, blurred here */
+.page-bg.is-cover { height: min(1250px, 100%); }
+.page-bg.is-cover img { object-position: 60% 100%; filter: blur(9px) saturate(1.9) contrast(1.1) brightness(.72); transform: scale(1.22); transform-origin: 50% 100%; }
+/* Gallery: a tilted wall with its own photos */
+.page-bg.is-wall { height: min(760px, 100%); }
+.page-bg-wall { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: -5% -4% 0; transform: rotate(-5deg); }
+.page-bg.is-wall img { height: auto; aspect-ratio: 1; border-radius: var(--radius); filter: grayscale(.35) brightness(.45) blur(1.5px); }
+@media (max-width: 700px) {
+  .page-bg-wall { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-inline: -8%; }
+  .page-bg-wall img:nth-child(n+10) { display: none; }  /* three full rows */
+}
+[data-theme="light"] .page-bg img { filter: saturate(1.2) brightness(1.25); opacity: .36; }
+[data-theme="light"] .page-bg.is-wall img { filter: grayscale(.2) blur(1.5px); }
+[data-theme="light"] .page-bg.is-cover img { filter: blur(12px) saturate(1.6) brightness(1.3); opacity: .55; }
 /* Blackletter slogan under the logo, same lettering as the band artwork */
 .tagline {
   font-family: "UnifrakturMaguntia", "Old English Text MT", serif;
@@ -454,23 +483,6 @@ a.card:hover { transform: translateY(-2px); }
   }
 }
 
-/* Music page: the newest cover behind the header and the first releases, fading into the page */
-.music-top { position: relative; isolation: isolate; overflow: hidden; }
-.music-bg {
-  position: absolute; z-index: -2; top: 0; left: 0; width: 100%; height: min(1250px, 100%); object-fit: cover; object-position: 60% 100%;
-  filter: blur(9px) saturate(1.9) contrast(1.1) brightness(.72); transform: scale(1.22); transform-origin: 50% 100%; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent);
-}
-/* A shade behind the title, so it reads over any cover */
-.music-top::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 480px; pointer-events: none;
-  background: radial-gradient(ellipse 75% 64% at 0% 35%, color-mix(in srgb, var(--bg) 88%, transparent), transparent);
-}
-[data-theme="light"] .music-bg { filter: blur(12px) saturate(1.6) brightness(1.3); opacity: .55; }
-.music-top .page-hero { margin-bottom: 0; border-bottom: 0; background: none; }
-.music-top h1 { text-shadow: 0 2px 18px var(--bg); }
-.music-top .lead { color: var(--text); text-shadow: 0 1px 10px var(--bg); }
-
 /* Releases */
 .release .meta { color: var(--muted); font-size: .85rem; }
 .embed { width: 100%; border: 0; border-radius: var(--radius); background: var(--surface); }
@@ -644,6 +656,9 @@ a.card:hover { transform: translateY(-2px); }
 .show-date .month { display: block; font-size: 1rem; letter-spacing: .1em; }
 .show-info h3 { font-size: 1.4rem; margin: 0 0 4px; }
 .show-info p { margin: 0; color: var(--muted); }
+/* On the shows page, the upcoming ones sit on a see-through panel over the artwork */
+.shows.is-upcoming { padding: 0 20px; border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); border-radius: var(--radius); background: color-mix(in srgb, var(--bg) 58%, transparent); }
+.shows.is-upcoming > .show:last-child { border-bottom: 0; }
 /* Address opens the map */
 .show-location { display: inline-flex; align-items: flex-start; gap: 6px; color: var(--muted); }
 .show-location .icon { width: 16px; height: 16px; flex: none; margin-top: .25em; color: var(--accent); }
@@ -734,13 +749,14 @@ a.card:hover { transform: translateY(-2px); }
 .lineup small { color: var(--muted); font-size: .82rem; line-height: 1.4; }
 .lineup li.is-us strong, .lineup li.is-us::before { color: var(--accent); }
 @media (max-width: 600px) {
-  .show { grid-template-columns: 64px 1fr; gap: 16px; }
+  .show { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
+  .shows.is-upcoming { padding: 0 10px; }
   .show-date .day { font-size: 2rem; }
   .show-date .wd-long { display: none; }
   .show-date .wd-short { display: inline; }
-  .show.has-flyer { grid-template-columns: 64px 1fr 84px; }
+  .show.has-flyer { grid-template-columns: 56px minmax(0, 1fr) 84px; }
   .show.has-flyer .show-flyer { grid-column: 3; grid-row: 1; width: 84px; align-self: start; }
-  .show.has-flyer.is-open { grid-template-columns: 64px 1fr; }
+  .show.has-flyer.is-open { grid-template-columns: 56px minmax(0, 1fr); }
   .show-flyer-zoom { width: 22px; height: 22px; right: 4px; bottom: 4px; }
   .show.has-flyer .show-info { grid-column: 2; grid-row: 1; }
   .show-action { grid-column: 2 / -1; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
@@ -954,6 +970,7 @@ html.chaos .site-footer {
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .footer-inner p { margin: 0 0 4px; }
 .footer-logo { width: 220px; height: auto; margin-bottom: 12px; filter: var(--logo-filter); }
+.social-links:not(.social-icons) .btn-app { background: color-mix(in srgb, var(--bg) 45%, transparent); }
 .social-links { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin: 0; padding: 0; }
 
 /* ── Long text pages (Legal) ────────────────────────── */

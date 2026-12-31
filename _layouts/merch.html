@@ -19,12 +19,7 @@ layout: default
 {%- endcomment -%}
 {%- comment -%} Merch page: items from _data/merch.yml, ordered by direct message on Instagram. {%- endcomment -%}
 {% include lang.html %}
-<section class="hero page-hero">
-  <div class="container">
-    <h1>{{ t.nav_merch }}</h1>
-    <p class="lead">{{ t.merch_lead }}</p>
-  </div>
-</section>
+{% include page-hero.html title=t.nav_merch lead=t.merch_lead image="bg/merch.webp" %}
 
 <section class="container">
   {% if site.data.merch.size > 0 %}

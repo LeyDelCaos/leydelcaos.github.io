@@ -19,11 +19,7 @@ layout: default
 {%- endcomment -%}
 {%- comment -%} Contact page: email, social networks and streaming platforms. {%- endcomment -%}
 {% include lang.html %}
-<section class="hero page-hero">
-  <div class="container narrow">
-    <h1>{{ t.nav_contact }}</h1>
-  </div>
-</section>
+{% include page-hero.html title=t.nav_contact image="bg/contact.webp" narrow=true %}
 
 <div class="container narrow contact-body">
   {% if site.contact.email != "" %}

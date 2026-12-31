@@ -21,27 +21,19 @@ layout: default
 {% include lang.html %}
 {% assign releases = releases | sort: "date" | reverse %}
 {% assign latest = releases | first %}
-{% assign music_bg = latest.cover_small | default: latest.cover %}
-<div class="music-top">
-  {%- comment -%} The newest release's cover, blurred, behind the header and the first releases {%- endcomment %}
-  {% if music_bg and music_bg != "" %}<img class="music-bg" src="{{ '/assets/img/' | append: music_bg | relative_url }}" alt="" width="480" height="480">{% endif %}
-  <section class="hero page-hero">
-    <div class="container">
-      <h1>{{ t.nav_music }}</h1>
-      <p class="lead">{{ t.music_lead }}</p>
-    </div>
-  </section>
+{% assign latest_cover = latest.cover_small | default: latest.cover %}
+{%- comment -%} The background is the newest release's cover {%- endcomment %}
+{% include page-hero.html title=t.nav_music lead=t.music_lead cover=latest_cover %}
 
-  <section class="container">
-    {% if releases.size > 0 %}
-      <div class="grid grid-wide">
-        {% for r in releases %}{% include release-card.html release=r %}{% endfor %}
-      </div>
-    {% else %}
-      <p class="empty">{{ t.coming_soon }}</p>
-    {% endif %}
-  </section>
-</div>
+<section class="container">
+  {% if releases.size > 0 %}
+    <div class="grid grid-wide">
+      {% for r in releases %}{% include release-card.html release=r %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">{{ t.coming_soon }}</p>
+  {% endif %}
+</section>
 
 {%- comment -%} Every album's or EP's songs, linked to their page (song page or single) {%- endcomment -%}
 {% assign albums = releases | where_exp: "r", "r.tracks.size > 1" %}

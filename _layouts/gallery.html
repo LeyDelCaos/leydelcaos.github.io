@@ -19,12 +19,7 @@ layout: default
 {%- endcomment -%}
 {%- comment -%} Gallery page: photo albums from _data/gallery.yml and videos from _data/videos.yml. {%- endcomment -%}
 {% include lang.html %}
-<section class="hero page-hero">
-  <div class="container">
-    <h1>{{ t.nav_gallery }}</h1>
-    <p class="lead">{{ t.gallery_lead }}</p>
-  </div>
-</section>
+{% include page-hero.html title=t.nav_gallery lead=t.gallery_lead photos=site.data.gallery %}
 
 <section class="section container">
   <div class="section-head"><h2>{{ t.photos }}</h2></div>
