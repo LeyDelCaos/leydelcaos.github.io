@@ -2,8 +2,8 @@
 layout: default
 ---
 {%- comment -%}
-  Copyright (C) 2006 - 2026 Ley del Caos
-  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+  Copyright (C) 2006 - 2027 Ley del Caos
+  Copyright (C) 2017 - 2027 Deivid Ignacio Parra (Deivid21)
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -50,16 +50,14 @@ layout: default
   </div>
 </section>
 
-{%- comment -%} Years since the band started; updates itself every January {%- endcomment -%}
-{% assign this_year = 'now' | date: '%Y' | plus: 0 %}
-{% assign band_years = this_year | minus: site.copyright.since %}
+{%- comment -%} The band's anniversary, from _config.yml {%- endcomment -%}
 <section class="anniversary">
   <div class="container anniversary-inner">
-    <div class="anniversary-number" aria-hidden="true">{{ band_years }}</div>
+    <div class="anniversary-number" aria-hidden="true">{{ site.anniversary.years }}</div>
     <div class="anniversary-text">
-      <p class="eyebrow">{{ site.copyright.since }} — {{ this_year }}</p>
+      <p class="eyebrow">{{ site.copyright.since }} — {{ site.anniversary.year }}</p>
       <h2>
-        <span class="sr-only">{{ band_years }}</span>
+        <span class="sr-only">{{ site.anniversary.years }}</span>
         <span class="anniversary-word">{{ t.anniversary_years }}</span>
         <span class="anniversary-sub">{{ t.anniversary_sub }}</span>
       </h2>

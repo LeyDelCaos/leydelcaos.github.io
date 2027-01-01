@@ -1,6 +1,6 @@
 #
-# Copyright (C) 2006 - 2026 Ley del Caos
-# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+# Copyright (C) 2006 - 2027 Ley del Caos
+# Copyright (C) 2017 - 2027 Deivid Ignacio Parra (Deivid21)
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -22,6 +22,10 @@ author: Ley del Caos
 copyright:
   name: Ley del Caos
   since: 2006
+# The anniversary, on the home and band pages. Fixed: it doesn't change with the year
+anniversary:
+  year: 2026
+  years: 20
 credits:
   name: Deivid Ignacio Parra (Deivid21)
   url: https://deivid21.dev

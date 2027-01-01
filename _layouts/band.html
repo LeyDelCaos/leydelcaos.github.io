@@ -2,8 +2,8 @@
 layout: default
 ---
 {%- comment -%}
-  Copyright (C) 2006 - 2026 Ley del Caos
-  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+  Copyright (C) 2006 - 2027 Ley del Caos
+  Copyright (C) 2017 - 2027 Deivid Ignacio Parra (Deivid21)
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -19,9 +19,6 @@ layout: default
 {%- endcomment -%}
 {%- comment -%} Band page: members and the band's story (_includes/i18n/<lang>/band-story.html). {%- endcomment -%}
 {% include lang.html %}
-{% assign this_year = 'now' | date: '%Y' | plus: 0 %}
-{% assign band_years = this_year | minus: site.copyright.since %}
-{% assign next_year = this_year | plus: 1 %}
 <div class="band-top">
   <img class="band-photo-bg" src="{{ '/assets/img/bg/band.webp' | relative_url }}" alt="" width="900" height="735">
   <section class="hero page-hero band-hero">
@@ -33,7 +30,7 @@ layout: default
 
   {%- comment -%} The band across the whole page: the sharp photo, fading at its edges into Un Nuevo Origen's artwork, blurred, which also fills the header {%- endcomment %}
   <figure class="band-photo">
-    <a href="{{ '/assets/img/gallery/2026-band.webp' | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="band-photo"><img src="{{ '/assets/img/gallery/2026-band.webp' | relative_url }}" alt="{{ t.band_photo_alt | replace: '%year%', this_year }}" width="900" height="1600"></a>
+    <a href="{{ '/assets/img/gallery/2026-band.webp' | relative_url }}" target="_blank" rel="noopener" data-lightbox-group="band-photo"><img src="{{ '/assets/img/gallery/2026-band.webp' | relative_url }}" alt="{{ t.band_photo_alt | replace: '%year%', site.anniversary.year }}" width="900" height="1600"></a>
   </figure>
 </div>
 
