@@ -26,6 +26,7 @@ The site is in English, Spanish and Portuguese (Brazil), each at its own address
 ## Page backgrounds and share banners
 
 - Each section page has the band's art or photos behind its header (`_includes/page-hero.html`). Music takes the newest release's cover and Gallery its own photos, by themselves; Shows, Merch, Contact, Legal and Band use the images in `assets/img/bg/`, already blurred.
+- The top bar and the panels it opens (side menu, settings and search) are glass: the page shows through them, blurred. Their tint is in the `--glass…` tokens of `style.css`, and the side menu has the giant of Un Nuevo Origen at the bottom (`assets/img/bg/menu.webp`).
 - `image:` in a page's front matter is its share banner, 1200×630, in `assets/img/og/`: `<page>-<lang>.jpg` for the section pages, one per language, and `<release>.jpg` for the music. The Shows ones carry the next show, so they are remade after each one.
 
 ## Chaos Mode
@@ -42,7 +43,7 @@ The site can be installed as an app (`manifest.webmanifest`). `sw.js` doesn't ca
 
 Distributed under the [Apache License 2.0](LICENSE).
 
-Copyright (C) 2006 - 2026 Ley del Caos\
-Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+Copyright (C) 2006 - 2027 Ley del Caos\
+Copyright (C) 2017 - 2027 Deivid Ignacio Parra (Deivid21)
 
 Band name, logo, photos and music are property of Ley del Caos and are not covered by this license.
